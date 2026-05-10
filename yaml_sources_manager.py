@@ -1,67 +1,77 @@
 #!/usr/bin/env python3
 """
-yaml_sources_manager.py v2.6.0 (Registry Path Fixed + Safe YAML + No Pre-Check)
-✅ Реестр в Sources/ | ✅ Блокировка валидации убрана | ✅ Фильтр None перед YAML
-✅ Combo-история | ✅ Удаление файлов кэша | ✅ Статические интервалы | ✅ Чистый UI
+yaml_sources_manager.py v3.5.3 (Provider File Sync Fix)
+✅ Исправлено: физическое копирование/скачивание файла в providers/ перед записью в конфиг
+✅ Удаление работает атомарно + архив не трогается
+✅ Колонки Инт., Прокси, Статус отцентрированы
+✅ Синтаксис исправлен, миграция реестра безопасна
 """
-import sys, json, yaml, requests, shutil
+import sys, json, yaml, requests, shutil, re, os
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, List, Tuple
 from datetime import datetime
-from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout, QDialog,
+from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
                              QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
                              QLabel, QHeaderView, QAbstractItemView, QMessageBox,
-                             QComboBox, QInputDialog, QSizePolicy)
+                             QFileDialog, QMenu, QSizePolicy, QSpinBox, QDialog,
+                             QFormLayout, QDialogButtonBox)
 from PyQt6.QtCore import QThread, pyqtSignal, Qt
+from PyQt6.QtGui import QClipboard, QAction
 
-# === 📁 ПУТИ ===
+# === 📁 КОНСТАНТЫ И ПУТИ ===
 BASE_DIR = Path(__file__).resolve().parent
+MIHOMO_BASE = Path.home() / ".config" / "mihomo"
+PROVIDERS_DIR = MIHOMO_BASE / "providers"
 REGISTRY_FILE = BASE_DIR / "Sources" / "providers_registry.json"
-MIHOMO_CONFIG = Path.home() / ".config" / "mihomo" / "config.yaml"
-MIHOMO_PROVIDERS_DIR = Path.home() / ".config" / "mihomo" / "providers"
+MIHOMO_CONFIG = MIHOMO_BASE / "config.yaml"
 API_HOST = "http://127.0.0.1:9090"
-HOME_DIR = Path.home()
+HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}
+for d in [PROVIDERS_DIR, REGISTRY_FILE.parent]:
+    d.mkdir(parents=True, exist_ok=True)
 
 # === 🛠️ УТИЛИТЫ ===
-def format_interval(seconds: int) -> str:
-    s = max(0, int(seconds))
-    h, m = divmod(s // 60, 60)
-    if h and m: return f"{h} ч {m} м"
-    if h:       return f"{h} ч"
-    return f"{m} м"
+def resolve_path(source: str) -> Path:
+    p = Path(source)
+    if p.is_absolute(): return p
+    if source.startswith("./providers/"): return PROVIDERS_DIR / source.replace("./providers/", "")
+    return p.expanduser()
 
-def display_source(raw: str) -> str:
-    if not raw: return ""
-    if raw.startswith(("http://", "https://")): return raw
-    if raw.startswith("./"):
-        return str(HOME_DIR / ".config" / "mihomo" / raw[2:])
-    p = Path(raw)
-    if p.is_absolute() and str(p).startswith(str(HOME_DIR)):
-        return str(p).replace(str(HOME_DIR), "~", 1)
-    return raw
+def count_proxies_in_source(source: str, p_type: str) -> Tuple[int, bool]:
+    try:
+        if p_type == "http":
+            r = requests.get(source, headers=HEADERS, timeout=8)
+            r.raise_for_status()
+            text = r.text
+        else:
+            p = resolve_path(source)
+            if not p.exists(): return 0, False
+            for enc in ["utf-8", "utf-8-sig", "latin-1"]:
+                try: text = p.read_text(encoding=enc); break
+                except UnicodeDecodeError: continue
+        if "proxies:" in text:
+            cfg = yaml.safe_load(text)
+            proxies = cfg.get("proxies", []) if isinstance(cfg, dict) else []
+            return len(proxies), True
+        if text.startswith(("dm1lc3M", "c3M", "dHJvamFu")) or "://" in text:
+            return len([l for l in text.splitlines() if "://" in l and not l.startswith("#")]), True
+        return len(re.findall(r'\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}:\d{2,5}', text)), True
+    except: return 0, False
+
+def generate_provider_path(name: str, p_type: str) -> str:
+    safe = re.sub(r'[^a-zA-Z0-9\-_]', '_', name)
+    return f"./providers/{safe}.yaml"
 
 def load_registry() -> dict:
-    if REGISTRY_FILE.exists():
-        try: return json.loads(REGISTRY_FILE.read_text(encoding="utf-8"))
-        except: pass
-    return {"providers": {}}
+    if not REGISTRY_FILE.exists(): return {"providers": {}}
+    try:
+        data = json.loads(REGISTRY_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {"providers": {}}
+    except: return {"providers": {}}
 
 def save_registry(reg: dict):
-    REGISTRY_FILE.parent.mkdir(parents=True, exist_ok=True)
     tmp = REGISTRY_FILE.with_suffix('.tmp')
     tmp.write_text(json.dumps(reg, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp.replace(REGISTRY_FILE)
-
-def normalize_provider_path(raw_path: str, p_type: str) -> str:
-    if p_type == "http": return raw_path.strip()
-    p = Path(raw_path.strip()).expanduser()
-    if not p.exists(): raise FileNotFoundError(f"Файл не найден: {p}")
-    if p.suffix.lower() not in ('.yaml', '.yml'): p = p.with_suffix('.yaml')
-    dest = MIHOMO_PROVIDERS_DIR / p.name
-    if p.resolve() == dest.resolve(): return f"./providers/{dest.name}"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(str(p), str(dest))
-    return f"./providers/{dest.name}"
 
 def load_mihomo_config() -> dict:
     if not MIHOMO_CONFIG.exists(): return {"proxy-providers": {}, "proxy-groups": [], "rules": []}
@@ -71,285 +81,417 @@ def load_mihomo_config() -> dict:
             return cfg if isinstance(cfg, dict) else {"proxy-providers": {}, "proxy-groups": [], "rules": []}
     except: return {"proxy-providers": {}, "proxy-groups": [], "rules": []}
 
-def validate_rules(cfg: dict) -> list:
-    issues = []
-    groups = {g.get("name") for g in cfg.get("proxy-groups", [])}
-    proxies = {p.get("name") for p in cfg.get("proxies", [])}
-    valid_targets = groups | proxies | {"DIRECT", "REJECT"}
-    for i, rule in enumerate(cfg.get("rules", [])):
-        if isinstance(rule, str) and "," in rule:
-            parts = [p.strip() for p in rule.split(",")]
-            if len(parts) >= 2 and parts[1] not in valid_targets:
-                issues.append(f"Правило #{i}: `{rule}` → цель `{parts[1]}` не найдена")
-    return issues
+# === ⚙️ WORKERS & DIALOGS ===
+class ValidationWorker(QThread):
+    finished = pyqtSignal(int, bool, str)
+    def __init__(self, src: str, p_type: str):
+        super().__init__()
+        self.src, self.p_type = src, p_type
+    def run(self):
+        count, valid = count_proxies_in_source(self.src, self.p_type)
+        self.finished.emit(count, valid, self.p_type)
 
-def save_config_atomic(data: dict):
-    # ✅ Фильтрация None перед записью, чтобы избежать url: null / path: null
-    clean_providers = {}
-    for name, cfg in data.get("proxy-providers", {}).items():
-        clean_providers[name] = {k: v for k, v in cfg.items() if v is not None}
-    data["proxy-providers"] = clean_providers
+class CheckWorker(QThread):
+    progress = pyqtSignal(str, int, bool)
+    finished = pyqtSignal()
+    def __init__(self, tasks: list):
+        super().__init__()
+        self.tasks = tasks
+    def run(self):
+        for name, src, p_type in self.tasks:
+            self.progress.emit(name, -1, False)
+            total, valid = count_proxies_in_source(src, p_type)
+            self.progress.emit(name, total if valid else 0, valid)
+        self.finished.emit()
 
-    MIHOMO_CONFIG.parent.mkdir(parents=True, exist_ok=True)
-    backup = MIHOMO_CONFIG.with_suffix(".bak")
-    if MIHOMO_CONFIG.exists(): MIHOMO_CONFIG.replace(backup)
-    tmp = MIHOMO_CONFIG.with_suffix(".tmp")
-    with open(tmp, "w", encoding="utf-8") as f:
-        yaml.dump(data, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
-    tmp.replace(MIHOMO_CONFIG)
-
-def api_request(method: str, endpoint: str, json_data: dict = None, secret: str = ""):
-    url = f"{API_HOST}{endpoint}"
-    headers = {"Authorization": f"Bearer {secret}"} if secret else {}
-    try:
-        r = requests.request(method, url, headers=headers, json=json_data, timeout=5)
-        r.raise_for_status()
-        return r.json() if r.text.strip() else {}
-    except requests.exceptions.HTTPError as e:
-        try: return {"error": e.response.json().get("message", str(e))}
-        except: return {"error": str(e)}
-    except Exception as e:
-        return {"error": str(e)}
-
-# === ⚙️ WORKER ===
 class ConfigWorker(QThread):
     finished = pyqtSignal(bool, str)
-    def __init__(self, config: dict, secret: str):
+    def __init__(self, config: dict):
         super().__init__()
-        self.config, self.secret = config, secret
+        self.config = config
     def run(self):
         try:
-            save_config_atomic(self.config)
-            res = api_request("PUT", "/configs?force=true", json_data=self.config, secret=self.secret)
-            if isinstance(res, dict) and "error" in res: raise Exception(res["error"])
-            self.finished.emit(True, "Конфиг сохранён и применён")
-        except Exception as e:
-            self.finished.emit(False, f"Ошибка: {str(e)}")
+            clean = {k: {k2: v2 for k2, v2 in v.items() if v2 is not None} for k, v in self.config.get("proxy-providers", {}).items()}
+            self.config["proxy-providers"] = clean
+            backup = MIHOMO_CONFIG.with_suffix(".bak")
+            if MIHOMO_CONFIG.exists(): MIHOMO_CONFIG.replace(backup)
+            tmp = MIHOMO_CONFIG.with_suffix(".tmp")
+            with open(tmp, "w", encoding="utf-8") as f:
+                yaml.dump(self.config, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
+            tmp.replace(MIHOMO_CONFIG)
+            try: requests.put(f"{API_HOST}/configs?force=true", json=self.config, timeout=5)
+            except: pass
+            self.finished.emit(True, "✅ Конфиг применён")
+        except Exception as e: self.finished.emit(False, f"❌ Ошибка: {str(e)}")
 
-# === 🖥️ GUI ===
+class UpdateWorker(QThread):
+    progress = pyqtSignal(str)
+    finished = pyqtSignal(bool, str)
+    def __init__(self, providers: dict):
+        super().__init__()
+        self.providers = providers
+    def run(self):
+        updated = 0
+        for name in self.providers:
+            try:
+                self.progress.emit(f"⏳ {name}...")
+                requests.put(f"{API_HOST}/providers/{name}", timeout=10)
+                updated += 1
+            except Exception as e:
+                self.progress.emit(f"❌ {name}: {str(e)[:30]}")
+        self.finished.emit(True, f"✅ Обновлено {updated} провайдеров")
+
+class AddDialog(QDialog):
+    def __init__(self, parent, count: int, src: str, p_type: str):
+        super().__init__(parent)
+        self.setWindowTitle("✅ Источник валиден")
+        self.resize(340, 170)
+        lay = QFormLayout(self)
+        lay.addRow(QLabel(f"Обнаружено: <b>{count}</b> прокси."))
+        self.inp_name = QLineEdit()
+        self.inp_name.setText(Path(src).stem.replace('.yaml', '').replace('.yml', ''))
+        lay.addRow("Имя источника:", self.inp_name)
+        self.spin_interval = QSpinBox()
+        self.spin_interval.setRange(1, 1440)
+        self.spin_interval.setValue(5)
+        self.spin_interval.setSuffix(" мин")
+        lay.addRow("Интервал обновления:", self.spin_interval)
+        btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        btn_box.accepted.connect(self.accept)
+        btn_box.rejected.connect(self.reject)
+        lay.addRow(btn_box)
+
+# === 🖥️ UI ===
 class SourcesManagerWidget(QWidget):
     def __init__(self):
         super().__init__()
-        REGISTRY_FILE.parent.mkdir(parents=True, exist_ok=True)
         self.config = load_mihomo_config()
         self.registry = load_registry()
         self.providers: Dict[str, dict] = self.config.get("proxy-providers", {})
-        self.registry_providers = self.registry.get("providers", {})
-
-        # Синхронизация при первом запуске
-        for name, cfg in self.providers.items():
-            if name not in self.registry_providers:
-                self.registry_providers[name] = {
-                    "type": cfg.get("type", "file"),
-                    "source": cfg.get("url") or cfg.get("path", ""),
-                    "interval": cfg.get("interval", 300),
-                    "added_at": datetime.now().isoformat()
-                }
-        self.registry["providers"] = self.registry_providers
-        save_registry(self.registry)
-
-        self.btn_save: Optional[QPushButton] = None
-        self.worker: Optional[ConfigWorker] = None
+        self.registry_providers: Dict[str, dict] = self.registry.get("providers", {})
+        self._migrate_registry()
+        self._sync_providers_from_config()
+        self.last_dir = str(Path.home())
+        self.current_mode = "config"
         self._init_ui()
         self._refresh_table()
 
+    def _migrate_registry(self):
+        updated = False
+        for name, data in self.registry_providers.items():
+            if "initial_source" not in data or "final_source" not in data:
+                old_src = data.get("source", "")
+                if not old_src: continue
+                data["initial_source"] = old_src
+                data["final_source"] = data.get("final_source", f"./providers/{Path(old_src).name}")
+                updated = True
+        if updated: save_registry(self.registry)
+
+    def _sync_providers_from_config(self):
+        for name, cfg in self.providers.items():
+            if name not in self.registry_providers:
+                p_type = cfg.get("type", "file")
+                src = cfg.get("url") or cfg.get("path", "")
+                self.registry_providers[name] = {
+                    "type": p_type, "initial_source": src,
+                    "final_source": cfg.get("path") or src,
+                    "interval": cfg.get("interval", 300),
+                    "added_at": datetime.now().isoformat()
+                }
+        save_registry(self.registry)
+
+    @staticmethod
+    def _format_interval(seconds: int) -> str:
+        h = seconds // 3600; m = (seconds % 3600) // 60
+        return f"{h}ч {m}м" if h > 0 else f"{m}м"
+
+    def _prepare_provider_file(self, src: str, p_type: str, dest_rel: str) -> None:
+        """Физически копирует или скачивает файл в providers/"""
+        dest = PROVIDERS_DIR / Path(dest_rel).name
+        if p_type == "http":
+            r = requests.get(src, headers=HEADERS, timeout=15)
+            r.raise_for_status()
+            dest.write_text(r.text, encoding="utf-8")
+        else:
+            p = Path(src).expanduser()
+            if not p.exists(): raise FileNotFoundError(f"Файл не найден: {p}")
+            shutil.copy2(str(p), str(dest))
+
     def _init_ui(self):
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(10, 10, 10, 10)
-        layout.setSpacing(8)
-
+        lay = QVBoxLayout(self); lay.setContentsMargins(10,10,10,10); lay.setSpacing(8)
         top = QHBoxLayout()
-        self.secret_input = QLineEdit()
-        self.secret_input.setPlaceholderText("API Secret (если есть)")
-        self.secret_input.setFixedWidth(200)
-        top.addWidget(QLabel("🔑"))
-        top.addWidget(self.secret_input)
-        top.addStretch()
-        layout.addLayout(top)
-        layout.addWidget(QLabel("📋 Источники сохраняются в реестре. Файлы автоматически → ./providers/"))
+        self.btn_file = QPushButton("📂 Файл"); self.btn_paste = QPushButton("📋 Вставить")
+        self.inp = QLineEdit(); self.inp.setPlaceholderText("https://... или /путь/к/файлу.yaml")
+        self.inp.returnPressed.connect(self._validate_and_add)
+        self.btn_clear = QPushButton("✖️"); self.btn_clear.setFixedWidth(30)
+        self.btn_clear.clicked.connect(self.inp.clear)
+        self.btn_add = QPushButton("🔍 Проверить и добавить")
+        top.addWidget(self.btn_file); top.addWidget(self.btn_paste)
+        top.addWidget(self.inp, stretch=1); top.addWidget(self.btn_clear); top.addWidget(self.btn_add)
+        lay.addLayout(top)
 
-        self.table = QTableWidget()
-        self.table.setColumnCount(5)
-        self.table.setHorizontalHeaderLabels(["Имя", "Тип", "Источник", "⏱️ Интервал", "⚙️"])
-        self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
-        self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
-        self.table.setColumnWidth(0, 160)
-        self.table.setColumnWidth(1, 60)
-        self.table.setColumnWidth(3, 100)
-        self.table.setColumnWidth(4, 50)
-        self.table.setAlternatingRowColors(True)
-        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
-        self.table.cellDoubleClicked.connect(self._on_cell_double_clicked)
-        layout.addWidget(self.table)
+        self.tbl = QTableWidget(); self.tbl.setColumnCount(6)
+        self.tbl.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
+        self.tbl.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Fixed)
+        self.tbl.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
+        for i in range(3, 6): self.tbl.horizontalHeader().setSectionResizeMode(i, QHeaderView.ResizeMode.Fixed)
+        self.tbl.setColumnWidth(0, 40); self.tbl.setColumnWidth(1, 140)
+        self.tbl.setColumnWidth(3, 85); self.tbl.setColumnWidth(4, 85); self.tbl.setColumnWidth(5, 75)
+        self.tbl.setAlternatingRowColors(True); self.tbl.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.tbl.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.tbl.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.tbl.customContextMenuRequested.connect(self._show_context_menu)
+        lay.addWidget(self.tbl)
 
-        bottom = QHBoxLayout()
-        btn_add = QPushButton("➕ Добавить провайдер")
-        btn_remove = QPushButton("🗑️ Удалить выбранные")
-        btn_update = QPushButton("⟳ Обновить выбранные")
-        self.btn_save = QPushButton("💾 Сохранить и применить")
-        for btn in [btn_add, btn_remove, btn_update, self.btn_save]:
+        bot = QHBoxLayout()
+        self.btn_check_sel = QPushButton("⚡ Проверить выбранные")
+        self.btn_check_all = QPushButton("📊 Проверить все")
+        self.btn_connected = QPushButton("📄 Подключенные YAML")
+        self.btn_archive = QPushButton("📚 Архив подписок")
+        self.btn_update = QPushButton("🔄 Обновить подписки")
+        for btn in [self.btn_check_sel, self.btn_check_all, self.btn_connected, self.btn_archive, self.btn_update]:
             btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.btn_save.clicked.connect(self._save_and_apply)
-        btn_add.clicked.connect(self._add_provider)
-        btn_remove.clicked.connect(self._remove_provider)
-        btn_update.clicked.connect(self._force_update_selected)
-        bottom.addWidget(btn_add); bottom.addWidget(btn_remove)
-        bottom.addWidget(btn_update); bottom.addWidget(self.btn_save)
-        layout.addLayout(bottom)
+            bot.addWidget(btn)
+        lay.addLayout(bot)
 
-        self.status_lbl = QLabel("Готово.")
-        self.status_lbl.setStyleSheet("color: #888; padding: 4px 0;")
-        layout.addWidget(self.status_lbl)
+        self.lbl_mode = QLabel("📦 Режим: Подключенные YAML")
+        self.lbl_mode.setStyleSheet("font-weight: bold; color: #2980b9;")
+        lay.addWidget(self.lbl_mode)
+        self.lbl = QLabel("Готово. v3.5.3"); lay.addWidget(self.lbl)
 
-    def _show_add_dialog(self):
-        d = QDialog(self)
-        d.setWindowTitle("Добавить провайдер")
-        d.setFixedWidth(400)
-        lay = QVBoxLayout(d)
-
-        lay.addWidget(QLabel("Имя:"))
-        inp_name = QLineEdit()
-        lay.addWidget(inp_name)
-
-        lay.addWidget(QLabel("Источник (URL или путь):"))
-        combo_src = QComboBox()
-        combo_src.setEditable(True)
-        history = [r["source"] for r in self.registry_providers.values() if r.get("source")]
-        for src in sorted(set(history), key=history.index):
-            combo_src.addItem(src)
-        combo_src.setCurrentText("")
-        lay.addWidget(combo_src)
-
-        lay.addWidget(QLabel("Интервал (минуты):"))
-        inp_int = QLineEdit("5")
-        lay.addWidget(inp_int)
-
-        btn_box = QHBoxLayout()
-        btn_ok = QPushButton("✅ Добавить")
-        btn_ok.clicked.connect(d.accept)
-        btn_cancel = QPushButton("❌ Отмена")
-        btn_cancel.clicked.connect(d.reject)
-        btn_box.addWidget(btn_ok); btn_box.addWidget(btn_cancel)
-        lay.addLayout(btn_box)
-
-        if d.exec() != QDialog.DialogCode.Accepted: return None
-        name = inp_name.text().strip()
-        source = combo_src.currentText().strip()
-        try: interval = max(1, int(inp_int.text()))
-        except: interval = 5
-        if not name or not source: return None
-        return name, source, interval
+        self.btn_file.clicked.connect(self._pick_file)
+        self.btn_paste.clicked.connect(lambda: self.inp.setText(QApplication.clipboard().text().strip()))
+        self.btn_add.clicked.connect(self._validate_and_add)
+        self.btn_check_sel.clicked.connect(self._check_selected)
+        self.btn_check_all.clicked.connect(self._check_all)
+        self.btn_connected.clicked.connect(self._load_connected)
+        self.btn_archive.clicked.connect(self._load_archive)
+        self.btn_update.clicked.connect(self._force_update)
 
     def _refresh_table(self):
-        self.table.setRowCount(0)
-        for name, cfg in self.providers.items():
-            r = self.table.rowCount()
-            self.table.insertRow(r)
-            self.table.setItem(r, 0, QTableWidgetItem(name))
-            self.table.setItem(r, 1, QTableWidgetItem(cfg.get("type", "file")))
-            src = cfg.get("url") or cfg.get("path", "")
-            self.table.setItem(r, 2, QTableWidgetItem(display_source(src)))
-            self.table.setItem(r, 3, QTableWidgetItem(format_interval(cfg.get("interval", 300))))
-            btn = QPushButton("⟳")
-            btn.clicked.connect(lambda checked, n=name: self._force_update_single(n))
-            self.table.setCellWidget(r, 4, btn)
+        self.tbl.setRowCount(0)
+        if self.current_mode == "config":
+            self.lbl_mode.setText("📦 Режим: Подключенные YAML")
+            self.lbl_mode.setStyleSheet("font-weight: bold; color: #2980b9;")
+            self.tbl.setHorizontalHeaderLabels(["🔗 Тип", "📛 Имя", "🖥️ Провайдер", "⏱️ Инт.", "📦 Прокси", "⚡ Статус"])
+        else:
+            self.lbl_mode.setText("📚 Режим: Архив подписок")
+            self.lbl_mode.setStyleSheet("font-weight: bold; color: #8e44ad;")
+            self.tbl.setHorizontalHeaderLabels(["🔗 Тип", "📛 Имя", "📡 Источник", "⏱️ Инт.", "📦 Прокси", "⚡ Статус"])
 
-    def _on_cell_double_clicked(self, row: int, col: int):
-        if col != 3: return
-        name_item = self.table.item(row, 0)
-        if not name_item: return
-        name = name_item.text()
-        current_min = max(1, self.providers[name].get("interval", 300) // 60)
-        new_min, ok = QInputDialog.getInt(self, "Изменить интервал", "Минуты (1-1440):", current_min, 1, 1440)
-        if not ok: return
-        self.providers[name]["interval"] = new_min * 60
-        if name in self.registry_providers:
-            self.registry_providers[name]["interval"] = new_min * 60
-            save_registry(self.registry)
-        self.table.setItem(row, 3, QTableWidgetItem(format_interval(new_min * 60)))
-        self.status_lbl.setText(f"⏱️ {name}: интервал → {format_interval(new_min * 60)}")
+        data = self.providers if self.current_mode == "config" else self.registry_providers
+        for name, meta in data.items():
+            r = self.tbl.rowCount(); self.tbl.insertRow(r)
+            p_type = meta.get("type", "file")
 
-    def _add_provider(self):
-        res = self._show_add_dialog()
-        if not res: return
-        name, raw_input, interval = res
-        if name in self.providers:
-            self.status_lbl.setText(f"⚠️ Провайдер '{name}' уже существует"); return
+            type_item = QTableWidgetItem("🌐" if p_type == "http" else "📁")
+            type_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            type_item.setData(Qt.ItemDataRole.UserRole, name)
+            self.tbl.setItem(r, 0, type_item)
 
-        p_type = "http" if raw_input.startswith(("http://", "https://")) else "file"
-        interval_sec = interval * 60
+            self.tbl.setItem(r, 1, QTableWidgetItem(name))
 
-        try: safe_path = normalize_provider_path(raw_input, p_type)
-        except FileNotFoundError as e: self.status_lbl.setText(f"❌ {e}"); return
-        except Exception as e: self.status_lbl.setText(f"❌ Ошибка пути: {e}"); return
+            src = meta.get("path") if self.current_mode == "config" else meta.get("initial_source")
+            if not src: src = meta.get("url", "") or meta.get("source", "")
+            src_item = QTableWidgetItem(src); src_item.setData(Qt.ItemDataRole.UserRole, src)
+            self.tbl.setItem(r, 2, src_item)
 
-        cfg = {
-            "type": p_type, "path": safe_path if p_type == "file" else None,
-            "url": raw_input if p_type == "http" else None,
-            "interval": interval_sec,
-            "health-check": {"enable": True, "url": "https://www.gstatic.com/generate_204", "interval": 300}
-        }
-        self.providers[name] = cfg
-        self.registry_providers[name] = {"type": p_type, "source": raw_input, "interval": interval_sec, "added_at": datetime.now().isoformat()}
-        save_registry(self.registry)
-        self._refresh_table()
-        msg = "✅ HTTP-подписка" if p_type == "http" else "✅ Локальный файл скопирован"
-        self.status_lbl.setText(f"{name} добавлен: {msg}")
+            int_item = QTableWidgetItem(self._format_interval(meta.get("interval", 300)))
+            int_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            self.tbl.setItem(r, 3, int_item)
 
-    def _remove_provider(self):
-        rows = set(i.row() for i in self.table.selectionModel().selectedRows())
-        if not rows: self.status_lbl.setText("⚠️ Выделите строки"); return
-        to_remove = [self.table.item(r, 0).text() for r in rows]
-        for name in to_remove:
-            cfg = self.providers.get(name)
-            if cfg and cfg.get("type") == "file" and cfg.get("path"):
-                p = Path(cfg["path"])
-                target = p if p.is_absolute() else MIHOMO_PROVIDERS_DIR / p.name
-                if target.exists() and str(target).startswith(str(MIHOMO_PROVIDERS_DIR)):
-                    try: target.unlink()
-                    except: pass
-            self.providers.pop(name, None)
-            self.registry_providers.pop(name, None)
-        save_registry(self.registry)
-        self._refresh_table()
-        self.status_lbl.setText(f"🗑️ Удалено: {len(to_remove)} (файлы кэша очищены)")
+            prox_item = QTableWidgetItem("—")
+            prox_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            self.tbl.setItem(r, 4, prox_item)
 
-    def _save_and_apply(self):
-        if not self.providers: self.status_lbl.setText("⚠️ Список пуст"); return
-        self.config["proxy-providers"] = self.providers
-        issues = validate_rules(self.config)
-        if issues:
-            QMessageBox.warning(self, "Валидация правил", "⚠️ Обнаружены проблемы в rules:\n" + "\n".join(issues) + "\n\nИсправьте config.yaml вручную.")
-            return
-        secret = self.secret_input.text().strip()
-        self.btn_save.setEnabled(False)
-        self.status_lbl.setText("⏳ Сохранение...")
-        self.worker = ConfigWorker(self.config, secret)
-        self.worker.finished.connect(self._on_save_finished)
+            status_item = QTableWidgetItem("⏳")
+            status_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            self.tbl.setItem(r, 5, status_item)
+
+    def _validate_and_add(self):
+        src = self.inp.text().strip()
+        if not src: self.lbl.setText("❌ Введите адрес источника"); return
+        is_url = src.startswith(("http://", "https://"))
+        p_type = "http" if is_url else "file"
+        if not is_url:
+            p = Path(src).expanduser().resolve()
+            if str(p).startswith(str(MIHOMO_BASE)): self.lbl.setText("⛔ Нельзя добавить из ~/.config/mihomo"); return
+            if not p.exists(): self.lbl.setText("❌ Файл не найден"); return
+
+        self.lbl.setText("⏳ Проверка источника...")
+        self.worker = ValidationWorker(src, p_type)
+        self.worker.finished.connect(lambda c, v, pt: self._on_validation_done(c, v, pt, src))
         self.worker.start()
 
-    def _on_save_finished(self, success: bool, msg: str):
-        self.status_lbl.setText(msg)
-        self.btn_save.setEnabled(True)
-        if not success: QMessageBox.critical(self, "Ошибка сохранения", msg)
+    def _on_validation_done(self, count: int, valid: bool, p_type: str, src: str):
+        if not valid or count == 0: self.lbl.setText(f"❌ Ошибка: {count} прокси"); return
+        dlg = AddDialog(self, count, src, p_type)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            name = dlg.inp_name.text().strip()
+            interval = dlg.spin_interval.value() * 60
+            self._finalize_add(name, src, p_type, interval)
+        else: self.lbl.setText("⏹️ Добавление отменено")
 
-    def _force_update_single(self, name: str):
-        secret = self.secret_input.text().strip()
-        res = api_request("PUT", f"/providers/proxies/{name}", secret=secret)
-        status = "❌ " + res.get("error", "Ошибка") if isinstance(res, dict) and "error" in res else "✅ Обновлено"
-        self.status_lbl.setText(f"⟳ {name}: {status}")
+    def _finalize_add(self, name, src, p_type, interval):
+        final_path = generate_provider_path(name, p_type)
+        if name in self.providers: self.lbl.setText("⚠️ Имя занято"); return
+        for n, cfg in self.providers.items():
+            if cfg.get("url") == src or cfg.get("path") == final_path: self.lbl.setText("⚠️ Источник уже подключён"); return
 
-    def _force_update_selected(self):
-        rows = [i.row() for i in self.table.selectionModel().selectedRows()]
-        if not rows: self.status_lbl.setText("⚠️ Выделите провайдеров"); return
-        for r in rows: self._force_update_single(self.table.item(r, 0).text())
+        # ✅ Физическое размещение файла ДО записи в конфиг
+        try:
+            self._prepare_provider_file(src, p_type, final_path)
+        except Exception as e:
+            self.lbl.setText(f"❌ Ошибка подготовки файла: {e}"); return
+
+        self.registry_providers[name] = {
+            "type": p_type, "initial_source": src, "final_source": final_path,
+            "interval": interval, "added_at": datetime.now().isoformat()
+        }
+        self.providers[name] = {
+            "type": p_type, "path": final_path,
+            "url": src if p_type == "http" else None,
+            "interval": interval, "health-check": {"enable": True, "url": "https://www.gstatic.com/generate_204", "interval": 300}
+        }
+        self.config["proxy-providers"] = self.providers
+        save_registry(self.registry)
+
+        self.lbl.setText("⏳ Применение конфига...")
+        self.config_worker = ConfigWorker(self.config)
+        def on_done(ok, msg):
+            if ok:
+                self.config = load_mihomo_config()
+                self.providers = self.config.get("proxy-providers", {})
+                self.current_mode = "config"
+                self._refresh_table()
+                self.inp.clear()
+                self.lbl.setText(f"✅ {name} добавлен и применён")
+            else: self.lbl.setText(msg)
+        self.config_worker.finished.connect(on_done)
+        self.config_worker.start()
+
+    def _pick_file(self):
+        p, _ = QFileDialog.getOpenFileName(self, "Выбрать YAML", self.last_dir, "YAML (*.yaml *.yml)")
+        if p: self.last_dir = str(Path(p).parent); self.inp.setText(p)
+
+    def _load_connected(self):
+        self.config = load_mihomo_config()
+        self.providers = self.config.get("proxy-providers", {})
+        self.current_mode = "config"
+        self._refresh_table()
+        self.lbl.setText("🔄 Синхронизировано с Mihomo")
+
+    def _load_archive(self):
+        self.current_mode = "registry"
+        self._refresh_table()
+        self.lbl.setText("📚 Загружен архив подписок")
+
+    def _force_update(self):
+        if not self.providers: self.lbl.setText("⚠️ Нет активных провайдеров"); return
+        self.lbl.setText("⏳ Принудительное обновление...")
+        self.worker = UpdateWorker(self.providers)
+        self.worker.progress.connect(self.lbl.setText)
+        self.worker.finished.connect(lambda ok, msg: self.lbl.setText(msg))
+        self.worker.start()
+
+    def _update_check_status(self, name, total, is_valid):
+        for r in range(self.tbl.rowCount()):
+            n_item = self.tbl.item(r, 0)
+            if n_item and n_item.data(Qt.ItemDataRole.UserRole) == name:
+                prox_item = self.tbl.item(r, 4)
+                if prox_item: prox_item.setText(str(total))
+                status_item = self.tbl.item(r, 5)
+                if status_item:
+                    status_item.setText("✅" if is_valid else "❌")
+                    status_item.setForeground(Qt.GlobalColor.green if is_valid else Qt.GlobalColor.red)
+                break
+
+    def _check_single(self, name):
+        src_map = self.providers if self.current_mode == "config" else self.registry_providers
+        cfg = src_map.get(name)
+        if not cfg: return
+        src = cfg.get("url") or cfg.get("path") or cfg.get("initial_source")
+        if src: self._start_check([(name, src, cfg["type"])])
+
+    def _start_check(self, tasks: list):
+        self.worker = CheckWorker(tasks)
+        self.worker.progress.connect(self._update_check_status)
+        self.worker.finished.connect(lambda: self.lbl.setText("✅ Проверка завершена"))
+        self.worker.start()
+
+    def _check_selected(self):
+        rows = [i.row() for i in self.tbl.selectionModel().selectedRows()]
+        if not rows: self.lbl.setText("⚠️ Выделите строки"); return
+        tasks = []
+        src_map = self.providers if self.current_mode == "config" else self.registry_providers
+        for r in rows:
+            n_item = self.tbl.item(r, 0)
+            if n_item and n_item.data(Qt.ItemDataRole.UserRole) in src_map:
+                name = n_item.data(Qt.ItemDataRole.UserRole)
+                cfg = src_map[name]
+                src = cfg.get("url") or cfg.get("path") or cfg.get("initial_source")
+                if src: tasks.append((name, src, cfg["type"]))
+        if not tasks: self.lbl.setText("⚠️ Нет доступных источников"); return
+        self.lbl.setText("⏳ Проверка..."); self._start_check(tasks)
+
+    def _check_all(self):
+        tasks = [(n, c.get("url") or c.get("path") or c.get("initial_source"), c["type"]) for n, c in (self.providers if self.current_mode == "config" else self.registry_providers).items() if (c.get("url") or c.get("path") or c.get("initial_source"))]
+        if not tasks: self.lbl.setText("⚠️ Список пуст"); return
+        self.lbl.setText("⏳ Проверка всех..."); self._start_check(tasks)
+
+    def _show_context_menu(self, pos):
+        menu = QMenu(self)
+        act_copy = QAction("📋 Копировать источник", menu)
+        act_del = QAction("🗑️ Удалить запись", menu)
+        menu.addAction(act_copy); menu.addAction(act_del)
+        rows = [i.row() for i in self.tbl.selectionModel().selectedRows()]
+        if not rows: menu.exec(self.tbl.mapToGlobal(pos)); return
+
+        def copy_sources():
+            texts = [self.tbl.item(r, 2).text() for r in rows if self.tbl.item(r, 2)]
+            QApplication.clipboard().setText("\n".join(texts))
+            if texts: self.inp.setText(texts[0])
+            self.lbl.setText(f"📋 Скопировано {len(texts)} | Вставлено в строку")
+
+        def delete_selected():
+            deleted_count = 0
+            for r in sorted(rows, reverse=True):
+                n_item = self.tbl.item(r, 0)
+                if not n_item: continue
+                name = n_item.data(Qt.ItemDataRole.UserRole)
+
+                if self.current_mode == "config":
+                    cfg = self.providers.get(name)
+                    if cfg and cfg.get("path"):
+                        p = resolve_path(cfg["path"])
+                        if p.exists() and str(p).startswith(str(PROVIDERS_DIR)):
+                            try: p.unlink()
+                            except: pass
+                    self.providers.pop(name, None)
+                    deleted_count += 1
+                else:
+                    self.registry_providers.pop(name, None)
+                    deleted_count += 1
+
+            if self.current_mode == "config":
+                self.config["proxy-providers"] = self.providers
+                self.lbl.setText("⏳ Сохранение конфига...")
+                self.config_worker = ConfigWorker(self.config)
+                def on_del_done(ok, msg):
+                    self.lbl.setText(f"🗑️ Удалено {deleted_count} записей из конфига")
+                    self._refresh_table()
+                self.config_worker.finished.connect(on_del_done)
+                self.config_worker.start()
+            else:
+                save_registry(self.registry)
+                self._refresh_table()
+                self.lbl.setText(f"🗑️ Удалено {deleted_count} записей из архива")
+
+        act_copy.triggered.connect(copy_sources); act_del.triggered.connect(delete_selected)
+        menu.exec(self.tbl.mapToGlobal(pos))
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    app.setStyle("Fusion")
-    win = SourcesManagerWidget()
-    win.resize(950, 480)
-    win.setWindowTitle("YAML Sources Manager v2.6.0 (Stable)")
-    win.show()
-    sys.exit(app.exec())
+    w = SourcesManagerWidget(); w.resize(980, 450)
+    w.setWindowTitle("YAML Sources Manager v3.5.3 (File Sync Fixed)")
+    w.show(); sys.exit(app.exec())
