@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-yaml_sources_manager.py v3.5.3 (Provider File Sync Fix)
+yaml_sources_manager.py v3.5.4 (Active Validation + Inspector Sync)
 ✅ Исправлено: физическое копирование/скачивание файла в providers/ перед записью в конфиг
 ✅ Удаление работает атомарно + архив не трогается
 ✅ Колонки Инт., Прокси, Статус отцентрированы
 ✅ Синтаксис исправлен, миграция реестра безопасна
 """
 import sys, json, yaml, requests, shutil, re, os
+import socket  # добавить к существующим import
 from pathlib import Path
 from typing import Dict, List, Tuple
 from datetime import datetime
@@ -124,22 +125,71 @@ class ConfigWorker(QThread):
             self.finished.emit(True, "✅ Конфиг применён")
         except Exception as e: self.finished.emit(False, f"❌ Ошибка: {str(e)}")
 
-class UpdateWorker(QThread):
+class CleanWorker(QThread):
     progress = pyqtSignal(str)
-    finished = pyqtSignal(bool, str)
-    def __init__(self, providers: dict):
+    finished = pyqtSignal(dict)
+    def __init__(self, providers: dict, providers_dir: Path):
         super().__init__()
         self.providers = providers
+        self.providers_dir = providers_dir
+        self.cache_file = BASE_DIR / "proxy" / "pool-proxy.json"
+        self.dead_file = BASE_DIR / "proxy" / "dead.txt"
+        (self.cache_file.parent).mkdir(parents=True, exist_ok=True)
+
     def run(self):
-        updated = 0
-        for name in self.providers:
-            try:
-                self.progress.emit(f"⏳ {name}...")
-                requests.put(f"{API_HOST}/providers/{name}", timeout=10)
-                updated += 1
-            except Exception as e:
-                self.progress.emit(f"❌ {name}: {str(e)[:30]}")
-        self.finished.emit(True, f"✅ Обновлено {updated} провайдеров")
+        dead_set = set()
+        if self.dead_file.exists():
+            dead_set = {l.strip() for l in self.dead_file.read_text().splitlines() if l.strip()}
+        cache = {}
+        if self.cache_file.exists():
+            try: cache = json.loads(self.cache_file.read_text(encoding="utf-8"))
+            except: pass
+
+        seen_ips = set()
+        stats = {"alive": 0, "dead": 0, "dup": 0, "rewritten": 0}
+
+        for name, cfg in self.providers.items():
+            p_path = resolve_path(cfg.get("path", ""))
+            if not p_path.exists(): continue
+            try: cfg_data = yaml.safe_load(p_path.read_text(encoding="utf-8")) or {}
+            except: continue
+
+            proxies = cfg_data.get("proxies", [])
+            if not isinstance(proxies, list): continue
+
+            valid_proxies = []
+            for p in proxies:
+                srv, port = p.get("server", ""), p.get("port", 0)
+                if not srv or not port: continue
+                self.progress.emit(f"⏳ {p.get('name', '?')}...")
+                try: ip = srv if re.match(r'^\d{1,3}\.', srv) else socket.gethostbyname(srv)
+                except: continue
+
+                key = f"{ip}:{port}"
+                if key in seen_ips: stats["dup"] += 1; continue
+                seen_ips.add(key)
+                if key in dead_set: stats["dead"] += 1; continue
+
+                try:
+                    with socket.create_connection((ip, port), timeout=2.0) as s: alive = True
+                except: alive = False
+
+                if alive:
+                    cache[p["name"]] = ip
+                    valid_proxies.append(p)
+                    stats["alive"] += 1
+                else:
+                    dead_set.add(key)
+                    stats["dead"] += 1
+
+            if len(valid_proxies) != len(proxies):
+                cfg_data["proxies"] = valid_proxies
+                p_path.write_text(yaml.dump(cfg_data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                stats["rewritten"] += 1
+
+        self.dead_file.write_text("\n".join(sorted(dead_set)) + "\n", encoding="utf-8")
+        self.cache_file.write_text(json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8")
+        self.finished.emit(stats)
 
 class AddDialog(QDialog):
     def __init__(self, parent, count: int, src: str, p_type: str):
@@ -248,7 +298,7 @@ class SourcesManagerWidget(QWidget):
         self.btn_check_all = QPushButton("📊 Проверить все")
         self.btn_connected = QPushButton("📄 Подключенные YAML")
         self.btn_archive = QPushButton("📚 Архив подписок")
-        self.btn_update = QPushButton("🔄 Обновить подписки")
+        self.btn_update = QPushButton("📞 Скрининг")
         for btn in [self.btn_check_sel, self.btn_check_all, self.btn_connected, self.btn_archive, self.btn_update]:
             btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             bot.addWidget(btn)
@@ -266,7 +316,7 @@ class SourcesManagerWidget(QWidget):
         self.btn_check_all.clicked.connect(self._check_all)
         self.btn_connected.clicked.connect(self._load_connected)
         self.btn_archive.clicked.connect(self._load_archive)
-        self.btn_update.clicked.connect(self._force_update)
+        self.btn_update.clicked.connect(self._clean_subscriptions)
 
     def _refresh_table(self):
         self.tbl.setRowCount(0)
@@ -405,6 +455,16 @@ class SourcesManagerWidget(QWidget):
                     status_item.setText("✅" if is_valid else "❌")
                     status_item.setForeground(Qt.GlobalColor.green if is_valid else Qt.GlobalColor.red)
                 break
+
+    def _clean_subscriptions(self):
+        if not self.providers: self.lbl.setText("⚠️ Нет активных провайдеров"); return
+        self.lbl.setText("⏳ Запуск зачистки, проверки и дедупликации...")
+        self.worker = CleanWorker(self.providers, PROVIDERS_DIR)
+        self.worker.progress.connect(self.lbl.setText)
+        self.worker.finished.connect(lambda s: self.lbl.setText(
+            f"✅ Готово. Живых: {s['alive']} | Мёртвых: {s['dead']} | Дублей: {s['dup']} | Файлов переписано: {s['rewritten']}"
+        ))
+        self.worker.start()
 
     def _check_single(self, name):
         src_map = self.providers if self.current_mode == "config" else self.registry_providers
