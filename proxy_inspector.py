@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """
-proxy_inspector.py v0.11.0 (Simplified & Pool-Proxy Driven)
-✅ Убраны: GeoIPCache, _extract_ip_from_name, кнопка верификации, regex
-✅ Добавлено: авто-создание pool-proxy.json, чтение IP из него
-✅ Таблица: фиксированные строки, GEO всегда зелёное при успехе, серое при отсутствии
+proxy_inspector.py v0.12.0 (Split Traffic + Independent Sort)
+✅ Колонка трафика разделена на ⬆️ Upload и ⬇️ Download
+✅ Независимая сортировка по каждой колонке по сырым байтам
+✅ Убрана цветовая индикация трафика (заменена на точную сортировку)
+✅ Сохранены: живучесть поллера, stateful view, URL-кодирование, zombie-фильтр
 """
 import sys, time, threading, json, requests
+from urllib.parse import quote
 from pathlib import Path
 from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
-                             QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
-                             QLabel, QHeaderView, QAbstractItemView, QMenu, QSizePolicy,
-                             QFrame)
+QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
+QLabel, QHeaderView, QAbstractItemView, QSizePolicy,
+QFrame)
 from PyQt6.QtCore import QThread, pyqtSignal, Qt
-from PyQt6.QtGui import QClipboard, QAction, QBrush, QColor, QFont
+from PyQt6.QtGui import QBrush, QColor, QFont
 
 # === 📡 КОНФИГУРАЦИЯ И ПУТИ ===
 API_BASE = "http://127.0.0.1:9090"
@@ -24,9 +26,8 @@ DIR_PROXY.mkdir(exist_ok=True)
 POOL_PROXY_FILE = DIR_PROXY / "pool-proxy.json"
 if not POOL_PROXY_FILE.exists():
     POOL_PROXY_FILE.write_text("{}", encoding="utf-8")
-
 GEO_API = "http://ip-api.com/json/"
-GEO_HEADERS = {"User-Agent": "MH-CONTROL/0.11.0"}
+GEO_HEADERS = {"User-Agent": "MH-CONTROL/0.12.0"}
 
 # === 🔧 УТИЛИТЫ ===
 def _fmt_bytes(b: int) -> str:
@@ -37,6 +38,7 @@ def _fmt_bytes(b: int) -> str:
 
 def _fmt_duration(iso: str) -> str:
     try:
+        if not iso: return "—"
         start = time.mktime(time.strptime(iso[:19], "%Y-%m-%dT%H:%M:%S"))
         diff = int(time.time() - start)
         m, s = divmod(diff, 60)
@@ -56,23 +58,48 @@ class ConnectionsWorker(QThread):
                 r = requests.get(f"{API_BASE}/connections", headers=HEADERS_API, timeout=3)
                 r.raise_for_status()
                 conns = r.json().get("connections") or []
+                if not conns:
+                    time.sleep(1.5)
+                    continue
                 rows = []
+                now_ts = time.time()
                 for c in conns:
                     m = c.get("metadata", {})
+                    if not isinstance(m, dict): m = {}
                     proc = m.get("process") or m.get("sourceIP", "?")
                     host = m.get("host") or m.get("destinationIP", "?")
-                    chains = c.get("chains", [])
+                    chains = c.get("chains") or []
                     proxy = chains[0] if chains else "DIRECT"
-                    up, down = c.get("upload", 0), c.get("download", 0)
-                    dur = _fmt_duration(c.get("start", ""))
-                    rows.append((proc, host, proxy, dur, f"↑{_fmt_bytes(up)} ↓{_fmt_bytes(down)}"))
+
+                    up = int(c.get("upload") or 0)
+                    down = int(c.get("download") or 0)
+
+                    raw_sec = 0.0
+                    try:
+                        start_iso = c.get("start", "")
+                        if start_iso:
+                            start_ts = time.mktime(time.strptime(start_iso[:19], "%Y-%m-%dT%H:%M:%S"))
+                            raw_sec = now_ts - start_ts
+                    except: pass
+
+                    # ✅ Zombie-фильтр: >5 сек без трафика отсекаются
+                    if up == 0 and down == 0 and raw_sec > 5.0: continue
+
+                    dur_str = _fmt_duration(c.get("start", ""))
+                    up_str = f"↑{_fmt_bytes(up)}"
+                    down_str = f"↓{_fmt_bytes(down)}"
+
+                    # ✅ Кортеж: 0-3 UI, 4-5 UI strings, 6 raw_up, 7 raw_down, 8 raw_sec
+                    rows.append((proc, host, proxy, dur_str, up_str, down_str, up, down, raw_sec))
                 self.data_ready.emit(rows)
             except requests.exceptions.ConnectionError:
-                self.error.emit("⏸️ API недоступен")
-                break
+                self.error.emit("⏸️ Ожидание API...")
+                time.sleep(3)
+                continue
             except Exception as e:
                 self.error.emit(f"⚠️ {str(e)}")
-                break
+                time.sleep(3)
+                continue
             time.sleep(2)
 
 class InspectorWorker(QThread):
@@ -83,23 +110,21 @@ class InspectorWorker(QThread):
         super().__init__()
         self.name, self.only_delay = name, only_delay
         self.stop_flag = stop_flag or threading.Event()
-
     def run(self):
         try:
             if not self.name or self.stop_flag.is_set(): return
+            safe_name = quote(self.name, safe='')
             if self.only_delay:
-                r = requests.get(f"{API_BASE}/proxies/{self.name}/delay?url=https://www.gstatic.com/generate_204&timeout=3000", headers=HEADERS_API, timeout=5)
+                r = requests.get(f"{API_BASE}/proxies/{safe_name}/delay?url=https://www.gstatic.com/generate_204&timeout=3000", headers=HEADERS_API, timeout=5)
                 r.raise_for_status()
                 self.finished.emit({"action": "ping", "delay": r.json().get("delay")})
                 return
 
-            # 1. Чтение IP из pool-proxy.json
             pool_data = {}
             try:
                 txt = POOL_PROXY_FILE.read_text(encoding="utf-8").strip()
                 pool_data = json.loads(txt) if txt else {}
             except: pool_data = {}
-
             ip = pool_data.get(self.name)
             if not ip:
                 self.finished.emit({
@@ -107,13 +132,11 @@ class InspectorWorker(QThread):
                     "alive": False, "udp": False, "xudp": False, "tfo": False,
                     "delay": None, "lat_avg": None, "lat_min": None, "lat_max": None,
                     "geo": {"ip": "—", "country_code": "—", "country_name": "—",
-                            "city": "—", "region": "—", "org": "—", "asn": "—",
-                            "status": "📭 Нет в pool-proxy.json"},
-                    "history": []
+                    "city": "—", "region": "—", "org": "—", "asn": "—",
+                    "status": "📭 Нет в pool-proxy.json"}, "history": []
                 })
                 return
 
-            # 2. GEO-запрос (прямой, т.к. IP уже верифицирован источником)
             self.progress.emit("🌐 Загрузка GEO...")
             geo = {"ip": ip, "country_code": "—", "country_name": "—", "city": "—",
                    "region": "—", "org": "—", "asn": "—", "status": "⏳ Загрузка..."}
@@ -124,27 +147,19 @@ class InspectorWorker(QThread):
                 if d.get("status") == "success":
                     asn = d.get("as", "")
                     geo = {
-                        "ip": d.get("query", ip),
-                        "country_code": d.get("countryCode", "—"),
-                        "country_name": d.get("country", "—"),
-                        "city": d.get("city", "—"),
-                        "region": d.get("regionName", "—"),
-                        "org": d.get("org") or d.get("isp", "—"),
-                        "asn": asn.split(" ")[0] if asn else "—",
-                        "status": "✅ Верифицировано"
+                        "ip": d.get("query", ip), "country_code": d.get("countryCode", "—"),
+                        "country_name": d.get("country", "—"), "city": d.get("city", "—"),
+                        "region": d.get("regionName", "—"), "org": d.get("org") or d.get("isp", "—"),
+                        "asn": asn.split(" ")[0] if asn else "—", "status": "✅ Верифицировано"
                     }
             except: geo["status"] = "⚠️ API недоступен"
 
-            # 3. Метаданные и пинг из Mihomo
             self.progress.emit("⏳ Загрузка меты...")
-            meta = requests.get(f"{API_BASE}/proxies/{self.name}", headers=HEADERS_API, timeout=5).json()
-
+            meta = requests.get(f"{API_BASE}/proxies/{safe_name}", headers=HEADERS_API, timeout=5).json()
             self.progress.emit("⏳ Тест задержки...")
-            dl = requests.get(f"{API_BASE}/proxies/{self.name}/delay?url=https://www.gstatic.com/generate_204&timeout=3000", headers=HEADERS_API, timeout=5).json().get("delay")
-
+            dl = requests.get(f"{API_BASE}/proxies/{safe_name}/delay?url=https://www.gstatic.com/generate_204&timeout=3000", headers=HEADERS_API, timeout=5).json().get("delay")
             hist = meta.get("history", [])
             valid = [h["delay"] for h in hist if h.get("delay", 0) > 0]
-
             self.finished.emit({
                 "action": "full", "name": meta.get("name", self.name), "type": meta.get("type","?").upper(),
                 "provider": meta.get("provider","—"), "alive": meta.get("alive", False),
@@ -167,6 +182,10 @@ class ProxyInspectorWidget(QWidget):
         self.inspector_worker = None
         self.current_data = {}
         self.current_proxy_name = ""
+        self.original_data = []
+        self.filter_proc = None
+        self.sort_col = None
+        self.sort_desc = False
         self._init_ui()
         self._start_conn_poller()
 
@@ -178,31 +197,45 @@ class ProxyInspectorWidget(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(10, 10, 10, 10)
         lay.setSpacing(8)
+
         top = QHBoxLayout()
+        btn_block = QHBoxLayout()
         self.btn_file = QPushButton("📂 Импорт")
         self.btn_paste = QPushButton("📋 Вставить")
         self.btn_add = QPushButton("➕ Авто")
+        btn_block.addWidget(self.btn_file)
+        btn_block.addWidget(self.btn_paste)
+        btn_block.addWidget(self.btn_add)
+        btn_widget = QWidget()
+        btn_widget.setLayout(btn_block)
         self.inp = QLineEdit()
         self.inp.setPlaceholderText("Имя прокси или оставьте пустым для авто-поиска")
-        top.addWidget(self.btn_file); top.addWidget(self.btn_paste); top.addWidget(self.btn_add)
+        top.addWidget(btn_widget, stretch=1)
         top.addWidget(self.inp, stretch=1)
         lay.addLayout(top)
 
         tables_layout = QHBoxLayout()
         tables_layout.setSpacing(10)
+
         self.conn_tbl = QTableWidget()
-        self.conn_tbl.setColumnCount(5)
-        self.conn_tbl.setHorizontalHeaderLabels(["🔄 Процесс", "🌐 Хост/Домен", "🔗 Прокси", "⏱️ Время", "📊 Трафик"])
+        self.conn_tbl.setColumnCount(6)
+        self.conn_tbl.setHorizontalHeaderLabels(["🔄 Процесс", "🌐 Хост/Домен", "🔗 Прокси", "⏱️ Время", "⬆️ Загрузка", "⬇️ Скачивание"])
         self.conn_tbl.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
         self.conn_tbl.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        for i in range(2, 5): self.conn_tbl.horizontalHeader().setSectionResizeMode(i, QHeaderView.ResizeMode.Fixed)
-        self.conn_tbl.setColumnWidth(0, 100); self.conn_tbl.setColumnWidth(2, 120)
-        self.conn_tbl.setColumnWidth(3, 70); self.conn_tbl.setColumnWidth(4, 90)
+        self.conn_tbl.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
+        self.conn_tbl.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.Fixed)
+        for i in range(4, 6): self.conn_tbl.horizontalHeader().setSectionResizeMode(i, QHeaderView.ResizeMode.Fixed)
+        self.conn_tbl.setColumnWidth(0, 100)
+        self.conn_tbl.setColumnWidth(2, 120)
+        self.conn_tbl.setColumnWidth(3, 70)
+        self.conn_tbl.setColumnWidth(4, 85)
+        self.conn_tbl.setColumnWidth(5, 85)
         self.conn_tbl.setAlternatingRowColors(True)
         self.conn_tbl.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.conn_tbl.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
-        self.conn_tbl.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        self.conn_tbl.customContextMenuRequested.connect(self._show_conn_context_menu)
+        self.conn_tbl.horizontalHeader().sectionClicked.connect(self._on_header_clicked)
+        self.conn_tbl.cellClicked.connect(self._on_conn_click)
+
         tables_layout.addWidget(self.conn_tbl, stretch=1)
 
         right_side = QVBoxLayout()
@@ -224,8 +257,6 @@ class ProxyInspectorWidget(QWidget):
         self.details_tbl.setAlternatingRowColors(True)
         self.details_tbl.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.details_tbl.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
-        self.details_tbl.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        self.details_tbl.customContextMenuRequested.connect(self._show_details_context_menu)
         right_side.addWidget(self.details_tbl, stretch=1)
         tables_layout.addLayout(right_side, stretch=1)
         lay.addLayout(tables_layout)
@@ -242,7 +273,7 @@ class ProxyInspectorWidget(QWidget):
             bot.addWidget(btn)
         lay.addLayout(bot)
 
-        self.lbl = QLabel("🟢 Готово. v0.11.0 (Simplified)")
+        self.lbl = QLabel("🟢 Готово. v0.12.0 (Split Traffic + Sort)")
         self.lbl.setWordWrap(True)
         self.lbl.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
         lay.addWidget(self.lbl)
@@ -256,7 +287,6 @@ class ProxyInspectorWidget(QWidget):
         self.btn_working.clicked.connect(self._ping_only)
         self.btn_yaml.clicked.connect(self._save_json)
         self.inp.returnPressed.connect(self._start_inspect)
-        self.conn_tbl.cellClicked.connect(self._on_conn_click)
 
     def _start_conn_poller(self):
         self.stop_flag.clear()
@@ -266,30 +296,83 @@ class ProxyInspectorWidget(QWidget):
         self.conn_worker.start()
 
     def _update_conn_table(self, rows: list):
+        if rows:
+            self.original_data = rows
+        self._apply_view_state()
+        if self.original_data:
+            self.lbl.setText(f"🌐 Активных сессий: {len(self.original_data)} | Обновлено: {time.strftime('%H:%M:%S')}")
+
+    def _apply_view_state(self):
+        if not self.original_data:
+            self.conn_tbl.setRowCount(0)
+            return
+        data = self.original_data[:]
+        if self.filter_proc:
+            data = [r for r in data if r[0] == self.filter_proc]
+        if self.sort_col is not None:
+            # ✅ Индексы сырых значений в кортеже: up=6, down=7, sec=8
+            if self.sort_col == 0: data.sort(key=lambda x: x[0].lower(), reverse=self.sort_desc)
+            elif self.sort_col == 1: data.sort(key=lambda x: x[1].lower(), reverse=self.sort_desc)
+            elif self.sort_col == 3: data.sort(key=lambda x: x[8], reverse=self.sort_desc)
+            elif self.sort_col == 4: data.sort(key=lambda x: x[6], reverse=self.sort_desc)  # Upload
+            elif self.sort_col == 5: data.sort(key=lambda x: x[7], reverse=self.sort_desc)  # Download
+        self._render_conn_table(data)
+        dir_arrow = "↓" if self.sort_desc else "↑"
+        col_names = ["Процесс", "Хост", "Прокси", "Время", "Загрузка", "Скачивание"]
+        status = f"🎯 Фильтр: {self.filter_proc} | Сортировка: {col_names[self.sort_col]} {dir_arrow}" if self.sort_col else "🎯 Критерии отбора: не заданы"
+        self.lbl_compliance.setText(status)
+
+    def _render_conn_table(self, rows: list):
         self.conn_tbl.setRowCount(0)
-        for proc, host, proxy, dur, traffic in rows:
+        for proc, host, proxy, dur_str, up_str, down_str, *_ in rows:
             r = self.conn_tbl.rowCount()
             self.conn_tbl.insertRow(r)
             self.conn_tbl.setItem(r, 0, QTableWidgetItem(proc))
             self.conn_tbl.setItem(r, 1, QTableWidgetItem(host))
             pi = QTableWidgetItem(proxy)
-            if proxy != "DIRECT": pi.setForeground(QBrush(QColor("#2980b9")))
+            if proxy in ("DIRECT", "REJECT"):
+                pi.setForeground(QBrush(QColor("#7f8c8d")))
+            else:
+                pi.setForeground(QBrush(QColor("#2980b9")))
             self.conn_tbl.setItem(r, 2, pi)
-            self.conn_tbl.setItem(r, 3, QTableWidgetItem(dur))
-            self.conn_tbl.setItem(r, 4, QTableWidgetItem(traffic))
-        if rows: self.lbl.setText(f"🌐 Активных сессий: {len(rows)} | Обновлено: {time.strftime('%H:%M:%S')}")
+            self.conn_tbl.setItem(r, 3, QTableWidgetItem(dur_str))
+            self.conn_tbl.setItem(r, 4, QTableWidgetItem(up_str))
+            self.conn_tbl.setItem(r, 5, QTableWidgetItem(down_str))
+
+    def _on_header_clicked(self, logical_index: int):
+        if not self.original_data: return
+        if self.sort_col == logical_index:
+            self.sort_desc = not self.sort_desc
+        else:
+            self.sort_col = logical_index
+            self.sort_desc = logical_index in (3, 4, 5)  # Убывание по умолчанию для метрик
+
+        if logical_index == 0:
+            self.filter_proc = None
+            self.sort_desc = False
+        self._apply_view_state()
 
     def _on_conn_click(self, row, col):
+        proc_item = self.conn_tbl.item(row, 0)
         proxy_item = self.conn_tbl.item(row, 2)
         if not proxy_item: return
         name = proxy_item.text()
-        if name in ("DIRECT", "REJECT", "—"):
-            self.lbl.setText("⚠️ Трафик идёт напрямую или заблокирован")
+        if col == 0 and proc_item:
+            self.filter_proc = proc_item.text()
+            self.sort_col = None
+            self._apply_view_state()
             return
-        self.inp.setText(name)
-        self.lbl.setText(f"⏳ Загрузка данных для {name}...")
-        self._set_buttons(False, True)
-        self._fetch_worker(name)
+        if col == 1:
+            self.lbl.setText("⏳ Заглушка: фильтрация по хосту в разработке")
+            return
+        if col == 2:
+            if name in ("DIRECT", "REJECT", "—"):
+                self.lbl.setText("⚠️ Трафик идёт напрямую или заблокирован")
+                return
+            self.inp.setText(name)
+            self.lbl.setText(f"⏳ Загрузка данных для {name}...")
+            self._set_buttons(False, True)
+            self._fetch_worker(name)
 
     def _auto_detect_and_fetch(self):
         self.stop_flag.clear()
@@ -336,17 +419,13 @@ class ProxyInspectorWidget(QWidget):
             self._update_delay_cell(data['delay'])
             self.lbl.setText(f"✅ Пинг обновлён: {time.strftime('%H:%M:%S')}")
             return
-
         self.current_data = data
         self.current_proxy_name = data.get("name", "")
         self.details_tbl.setRowCount(0)
-
         g = data.get("geo", {})
         is_verified = g.get("status", "").startswith("✅")
         geo_color = "#27ae60" if is_verified else "#95a5a6"
-
         opts = " ".join(filter(None, ["🌊UDP" if data.get("udp") else "", "🌀XUDP" if data.get("xudp") else "", "🔥TFO" if data.get("tfo") else ""])) or "—"
-
         rows = [
             ("🏷️ Имя прокси", data["name"]), ("📡 Тип", data.get("type", "—")),
             ("📦 Провайдер", data.get("provider", "—")),
@@ -361,20 +440,17 @@ class ProxyInspectorWidget(QWidget):
             ("🌐 Outbound IP", g.get("ip", "—")),
             ("🔍 Статус GEO", g.get("status", "Не определено"))
         ]
-
         hist = data.get("history", [])
         if hist:
             hist_str = "\n".join([f"• {h.get('time','?').replace('T',' ')[:16]} | {h.get('delay',0)} мс" for h in hist[-5:]])
             rows.append(("📈 Последние тесты", hist_str))
         else: rows.append(("📈 История", "📭 Нет данных"))
-
         for param, value in rows:
             r = self.details_tbl.rowCount(); self.details_tbl.insertRow(r)
             p_item = QTableWidgetItem(param)
             p_item.setForeground(QBrush(QColor("#2980b9"))); p_item.setFont(QFont("", 10, QFont.Weight.Bold))
             self.details_tbl.setItem(r, 0, p_item)
             v_item = QTableWidgetItem(str(value)); v_item.setTextAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
-
             if "пинг" in param.lower() and "N/A" not in str(value):
                 self._color_cell_by_ping(v_item, value)
             elif "Статус GEO" in param:
@@ -383,7 +459,6 @@ class ProxyInspectorWidget(QWidget):
                 v_item.setForeground(QBrush(QColor("#27ae60")))
             elif param in ("🌍 Страна", "🏙️ Город", "🏢 ISP/Org", "🔗 ASN", "🌐 Outbound IP"):
                 v_item.setForeground(QBrush(QColor("#95a5a6")))
-
             self.details_tbl.setItem(r, 1, v_item)
         self.lbl.setText(f"✅ Данные загружены. Обновлено: {time.strftime('%H:%M:%S')}")
 
@@ -405,6 +480,8 @@ class ProxyInspectorWidget(QWidget):
     def _clear(self):
         self.conn_tbl.setRowCount(0); self.details_tbl.setRowCount(0)
         self.current_data = {}; self.current_proxy_name = ""; self.inp.clear()
+        self.original_data = []
+        self.filter_proc = None; self.sort_col = None
         self.lbl_compliance.setText("🎯 Критерии отбора: не заданы")
         self.lbl.setText("🗑️ Очищено. Поллер соединений активен.")
 
@@ -434,23 +511,10 @@ class ProxyInspectorWidget(QWidget):
         self.btn_working.setEnabled(search); self.btn_yaml.setEnabled(search)
         self.btn_stop.setEnabled(stop)
 
-    def _show_conn_context_menu(self, pos):
-        menu = QMenu(self)
-        menu.addAction("📋 Копировать прокси", lambda: self._stub())
-        menu.addAction("🔍 Инспектировать", lambda: self._stub())
-        menu.exec(self.conn_tbl.mapToGlobal(pos))
-
-    def _show_details_context_menu(self, pos):
-        menu = QMenu(self)
-        menu.addAction("📋 Копировать значение", lambda: self._stub())
-        menu.exec(self.details_tbl.mapToGlobal(pos))
-
-    def _stub(self): self.lbl.setText("⏳ Заглушка: логика в разработке")
-
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     w = ProxyInspectorWidget()
     w.resize(1100, 540)
-    w.setWindowTitle("MH-CONTROL Inspector v0.11.0 (Simplified)")
+    w.setWindowTitle("MH-CONTROL Inspector v0.12.0 (Split Traffic)")
     w.show()
     sys.exit(app.exec())
