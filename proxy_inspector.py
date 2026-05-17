@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """
-proxy_inspector.py v0.12.0 (Split Traffic + Independent Sort)
-✅ Колонка трафика разделена на ⬆️ Upload и ⬇️ Download
-✅ Независимая сортировка по каждой колонке по сырым байтам
-✅ Убрана цветовая индикация трафика (заменена на точную сортировку)
-✅ Сохранены: живучесть поллера, stateful view, URL-кодирование, zombie-фильтр
+proxy_inspector.py v0.14.1 (Table Cosmetics + Min Width Constraint)
+✅ Колонки переименованы: ⬆️ Трафик / ⬇️ Трафик
+✅ Колонки Время/Трафик сжаты до 70px
+✅ Минимальная ширина левой таблицы зафиксирована (565px) — поля не скрываются
+✅ Резиновая колонка Хост/Домен косвенно ограничена минимумом ~120px
+✅ Сохранены: split-трафик, независимая сортировка, zombie-фильтр, stateful view, контекстное меню, SVG-флаги
 """
-import sys, time, threading, json, requests
+import sys, time, threading, json, requests, webbrowser
 from urllib.parse import quote
 from pathlib import Path
 from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
 QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
 QLabel, QHeaderView, QAbstractItemView, QSizePolicy,
-QFrame)
+QFrame, QMenu, QGridLayout)
 from PyQt6.QtCore import QThread, pyqtSignal, Qt
-from PyQt6.QtGui import QBrush, QColor, QFont
+from PyQt6.QtGui import QBrush, QColor, QFont, QAction, QPainter, QPixmap
+from PyQt6.QtSvg import QSvgRenderer
 
 # === 📡 КОНФИГУРАЦИЯ И ПУТИ ===
 API_BASE = "http://127.0.0.1:9090"
@@ -27,7 +29,18 @@ POOL_PROXY_FILE = DIR_PROXY / "pool-proxy.json"
 if not POOL_PROXY_FILE.exists():
     POOL_PROXY_FILE.write_text("{}", encoding="utf-8")
 GEO_API = "http://ip-api.com/json/"
-GEO_HEADERS = {"User-Agent": "MH-CONTROL/0.12.0"}
+GEO_HEADERS = {"User-Agent": "MH-CONTROL/0.14.1"}
+FLAGS_DIR = BASE_DIR / "assets" / "flags"
+
+# 🌐 Сервисы для анализа хостов/доменов/IP. {} подставит значение ячейки.
+HOST_CHECK_SERVICES = {
+    "🇷🇺 Be1.ru (Анализ)": "https://be1.ru/stat/{}",
+    "🇷🇺 Check-Host.cc": "https://check-host.cc/ru?host={}",
+    "🌐 VirusTotal": "https://www.virustotal.com/gui/search/{}",
+    "🌐 WHOIS": "https://who.is/whois/{}",
+    "🇨🇳 Chinaz (站长工具)": "https://ip.chinaz.com/{}",
+    "🇨🇳 IP.cn": "https://www.ip.cn/ip/{}.html"
+}
 
 # === 🔧 УТИЛИТЫ ===
 def _fmt_bytes(b: int) -> str:
@@ -82,14 +95,11 @@ class ConnectionsWorker(QThread):
                             raw_sec = now_ts - start_ts
                     except: pass
 
-                    # ✅ Zombie-фильтр: >5 сек без трафика отсекаются
                     if up == 0 and down == 0 and raw_sec > 5.0: continue
 
                     dur_str = _fmt_duration(c.get("start", ""))
                     up_str = f"↑{_fmt_bytes(up)}"
                     down_str = f"↓{_fmt_bytes(down)}"
-
-                    # ✅ Кортеж: 0-3 UI, 4-5 UI strings, 6 raw_up, 7 raw_down, 8 raw_sec
                     rows.append((proc, host, proxy, dur_str, up_str, down_str, up, down, raw_sec))
                 self.data_ready.emit(rows)
             except requests.exceptions.ConnectionError:
@@ -133,7 +143,7 @@ class InspectorWorker(QThread):
                     "delay": None, "lat_avg": None, "lat_min": None, "lat_max": None,
                     "geo": {"ip": "—", "country_code": "—", "country_name": "—",
                     "city": "—", "region": "—", "org": "—", "asn": "—",
-                    "status": "📭 Нет в pool-proxy.json"}, "history": []
+                    "status": "📭 Нет в pool-proxy.json"}, "port": "—", "ipv6": "—", "history": []
                 })
                 return
 
@@ -158,15 +168,21 @@ class InspectorWorker(QThread):
             meta = requests.get(f"{API_BASE}/proxies/{safe_name}", headers=HEADERS_API, timeout=5).json()
             self.progress.emit("⏳ Тест задержки...")
             dl = requests.get(f"{API_BASE}/proxies/{safe_name}/delay?url=https://www.gstatic.com/generate_204&timeout=3000", headers=HEADERS_API, timeout=5).json().get("delay")
+
             hist = meta.get("history", [])
             valid = [h["delay"] for h in hist if h.get("delay", 0) > 0]
+
+            proxy_port = meta.get("port", "—")
+            server = str(meta.get("server", "—"))
+            ipv6 = server if ":" in server else "—"
+
             self.finished.emit({
                 "action": "full", "name": meta.get("name", self.name), "type": meta.get("type","?").upper(),
                 "provider": meta.get("provider","—"), "alive": meta.get("alive", False),
                 "udp": meta.get("udp", False), "xudp": meta.get("xudp", False), "tfo": meta.get("tfo", False),
                 "delay": dl, "lat_avg": int(sum(valid)/len(valid)) if valid else None,
                 "lat_min": min(valid) if valid else None, "lat_max": max(valid) if valid else None,
-                "geo": geo, "history": hist[-10:]
+                "geo": geo, "port": proxy_port, "ipv6": ipv6, "history": hist[-10:]
             })
         except requests.exceptions.ConnectionError:
             self.error.emit("❌ API Mihomo недоступен")
@@ -192,6 +208,20 @@ class ProxyInspectorWidget(QWidget):
     def closeEvent(self, event):
         self.stop_flag.set()
         super().closeEvent(event)
+
+    def _load_flag(self, code: str):
+        """Загружает SVG-флаг по country_code. Fallback на un.svg"""
+        svg_path = FLAGS_DIR / f"{code.lower()}.svg"
+        if not svg_path.exists():
+            svg_path = FLAGS_DIR / "un.svg"
+        if svg_path.exists():
+            renderer = QSvgRenderer(str(svg_path))
+            pixmap = QPixmap(self.lbl_flag.size())
+            pixmap.fill(Qt.GlobalColor.transparent)
+            painter = QPainter(pixmap)
+            renderer.render(painter)
+            painter.end()
+            self.lbl_flag.setPixmap(pixmap)
 
     def _init_ui(self):
         lay = QVBoxLayout(self)
@@ -219,34 +249,74 @@ class ProxyInspectorWidget(QWidget):
 
         self.conn_tbl = QTableWidget()
         self.conn_tbl.setColumnCount(6)
-        self.conn_tbl.setHorizontalHeaderLabels(["🔄 Процесс", "🌐 Хост/Домен", "🔗 Прокси", "⏱️ Время", "⬆️ Загрузка", "⬇️ Скачивание"])
+        # ✅ Переименование колонок трафика
+        self.conn_tbl.setHorizontalHeaderLabels(["🔄 Процесс", "🌐 Хост/Домен", "🔗 Прокси", "⏱️ Время", "⬆️ Трафик", "⬇️ Трафик"])
         self.conn_tbl.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
         self.conn_tbl.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        self.conn_tbl.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
-        self.conn_tbl.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.Fixed)
-        for i in range(4, 6): self.conn_tbl.horizontalHeader().setSectionResizeMode(i, QHeaderView.ResizeMode.Fixed)
+        for i in range(2, 6): self.conn_tbl.horizontalHeader().setSectionResizeMode(i, QHeaderView.ResizeMode.Fixed)
+
         self.conn_tbl.setColumnWidth(0, 100)
         self.conn_tbl.setColumnWidth(2, 120)
         self.conn_tbl.setColumnWidth(3, 70)
-        self.conn_tbl.setColumnWidth(4, 85)
-        self.conn_tbl.setColumnWidth(5, 85)
+        for i in range(4, 6): self.conn_tbl.setColumnWidth(i, 75)
+
+        # ✅ Жёсткий минимум ширины левой таблицы (100+120+120+70+70+70 + рамки)
+        self.conn_tbl.setMinimumWidth(590)
+
         self.conn_tbl.setAlternatingRowColors(True)
         self.conn_tbl.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.conn_tbl.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.conn_tbl.horizontalHeader().sectionClicked.connect(self._on_header_clicked)
         self.conn_tbl.cellClicked.connect(self._on_conn_click)
 
+        self.conn_tbl.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.conn_tbl.customContextMenuRequested.connect(self._show_host_menu)
+
         tables_layout.addWidget(self.conn_tbl, stretch=1)
 
+        # === ПРАВАЯ ПАНЕЛЬ ===
         right_side = QVBoxLayout()
         right_side.setSpacing(6)
-        self.compliance_frame = QFrame()
-        comp_lay = QHBoxLayout(self.compliance_frame)
-        comp_lay.setContentsMargins(10, 6, 10, 6)
-        self.lbl_compliance = QLabel("🎯 Критерии отбора: не заданы")
-        self.lbl_compliance.setStyleSheet("color: #555; font-size: 13px;")
-        comp_lay.addWidget(self.lbl_compliance, stretch=1)
-        right_side.addWidget(self.compliance_frame)
+
+        self.info_frame = QFrame()
+        info_lay = QGridLayout(self.info_frame)
+        info_lay.setContentsMargins(10, 4, 10, 4)
+        info_lay.setHorizontalSpacing(16)
+        info_lay.setVerticalSpacing(2)
+
+        info_lay.setColumnStretch(0, 0)
+        info_lay.setColumnStretch(1, 1)
+        info_lay.setColumnStretch(2, 0)
+
+        self.lbl_ipv4_title = QLabel("IPv4")
+        self.lbl_ipv4_title.setStyleSheet("color: #ffffff; font-size: 12pt; font-weight: normal;")
+        self.lbl_ipv4_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        info_lay.addWidget(self.lbl_ipv4_title, 0, 0)
+
+        self.lbl_ping_title = QLabel("пинг")
+        self.lbl_ping_title.setStyleSheet("color: #ffffff; font-size: 12pt; font-weight: normal;")
+        self.lbl_ping_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        info_lay.addWidget(self.lbl_ping_title, 0, 1)
+
+        self.lbl_ipv4_val = QLabel("000.000.000.000")
+        self.lbl_ipv4_val.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lbl_ipv4_val.setFont(QFont("DejaVu Sans Mono", 20, QFont.Weight.Bold))
+        self.lbl_ipv4_val.setStyleSheet("color: #222222;")
+        info_lay.addWidget(self.lbl_ipv4_val, 1, 0)
+
+        self.lbl_ping_val = QLabel("0000")
+        self.lbl_ping_val.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lbl_ping_val.setFont(QFont("DejaVu Sans Mono", 20, QFont.Weight.Bold))
+        self.lbl_ping_val.setStyleSheet("color: #222222;")
+        info_lay.addWidget(self.lbl_ping_val, 1, 1)
+
+        self.lbl_flag = QLabel()
+        self.lbl_flag.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lbl_flag.setFixedSize(90, 68)
+        self._load_flag("un")
+        info_lay.addWidget(self.lbl_flag, 0, 2, 2, 1, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight)
+
+        right_side.addWidget(self.info_frame)
 
         self.details_tbl = QTableWidget()
         self.details_tbl.setColumnCount(2)
@@ -273,7 +343,7 @@ class ProxyInspectorWidget(QWidget):
             bot.addWidget(btn)
         lay.addLayout(bot)
 
-        self.lbl = QLabel("🟢 Готово. v0.12.0 (Split Traffic + Sort)")
+        self.lbl = QLabel("🟢 Готово. v0.14.1 (Table Cosmetics)")
         self.lbl.setWordWrap(True)
         self.lbl.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
         lay.addWidget(self.lbl)
@@ -310,17 +380,18 @@ class ProxyInspectorWidget(QWidget):
         if self.filter_proc:
             data = [r for r in data if r[0] == self.filter_proc]
         if self.sort_col is not None:
-            # ✅ Индексы сырых значений в кортеже: up=6, down=7, sec=8
             if self.sort_col == 0: data.sort(key=lambda x: x[0].lower(), reverse=self.sort_desc)
             elif self.sort_col == 1: data.sort(key=lambda x: x[1].lower(), reverse=self.sort_desc)
             elif self.sort_col == 3: data.sort(key=lambda x: x[8], reverse=self.sort_desc)
-            elif self.sort_col == 4: data.sort(key=lambda x: x[6], reverse=self.sort_desc)  # Upload
-            elif self.sort_col == 5: data.sort(key=lambda x: x[7], reverse=self.sort_desc)  # Download
+            elif self.sort_col == 4: data.sort(key=lambda x: x[6], reverse=self.sort_desc)
+            elif self.sort_col == 5: data.sort(key=lambda x: x[7], reverse=self.sort_desc)
         self._render_conn_table(data)
+
         dir_arrow = "↓" if self.sort_desc else "↑"
-        col_names = ["Процесс", "Хост", "Прокси", "Время", "Загрузка", "Скачивание"]
+        col_names = ["Процесс", "Хост", "Прокси", "Время", "⬆️ Трафик", "⬇️ Трафик"]
         status = f"🎯 Фильтр: {self.filter_proc} | Сортировка: {col_names[self.sort_col]} {dir_arrow}" if self.sort_col else "🎯 Критерии отбора: не заданы"
-        self.lbl_compliance.setText(status)
+        if not self.inspector_worker or not self.inspector_worker.isRunning():
+            self.lbl.setText(status)
 
     def _render_conn_table(self, rows: list):
         self.conn_tbl.setRowCount(0)
@@ -345,8 +416,7 @@ class ProxyInspectorWidget(QWidget):
             self.sort_desc = not self.sort_desc
         else:
             self.sort_col = logical_index
-            self.sort_desc = logical_index in (3, 4, 5)  # Убывание по умолчанию для метрик
-
+            self.sort_desc = logical_index in (3, 4, 5)
         if logical_index == 0:
             self.filter_proc = None
             self.sort_desc = False
@@ -356,15 +426,14 @@ class ProxyInspectorWidget(QWidget):
         proc_item = self.conn_tbl.item(row, 0)
         proxy_item = self.conn_tbl.item(row, 2)
         if not proxy_item: return
+
         name = proxy_item.text()
         if col == 0 and proc_item:
             self.filter_proc = proc_item.text()
             self.sort_col = None
             self._apply_view_state()
             return
-        if col == 1:
-            self.lbl.setText("⏳ Заглушка: фильтрация по хосту в разработке")
-            return
+        if col == 1: return
         if col == 2:
             if name in ("DIRECT", "REJECT", "—"):
                 self.lbl.setText("⚠️ Трафик идёт напрямую или заблокирован")
@@ -373,6 +442,23 @@ class ProxyInspectorWidget(QWidget):
             self.lbl.setText(f"⏳ Загрузка данных для {name}...")
             self._set_buttons(False, True)
             self._fetch_worker(name)
+
+    def _show_host_menu(self, pos):
+        item = self.conn_tbl.itemAt(pos)
+        if not item or item.column() != 1: return
+
+        host_val = item.text().strip()
+        if not host_val or host_val in ("?", "—", "DIRECT", "REJECT"): return
+
+        menu = QMenu(self)
+        menu.addAction(f"🔍 Анализировать: {host_val}").setEnabled(False)
+        menu.addSeparator()
+
+        for label, url_template in HOST_CHECK_SERVICES.items():
+            act = menu.addAction(label)
+            act.triggered.connect(lambda _, u=url_template, h=host_val: webbrowser.open(u.format(h)))
+
+        menu.exec(self.conn_tbl.mapToGlobal(pos))
 
     def _auto_detect_and_fetch(self):
         self.stop_flag.clear()
@@ -419,32 +505,59 @@ class ProxyInspectorWidget(QWidget):
             self._update_delay_cell(data['delay'])
             self.lbl.setText(f"✅ Пинг обновлён: {time.strftime('%H:%M:%S')}")
             return
+
         self.current_data = data
         self.current_proxy_name = data.get("name", "")
         self.details_tbl.setRowCount(0)
+
         g = data.get("geo", {})
         is_verified = g.get("status", "").startswith("✅")
         geo_color = "#27ae60" if is_verified else "#95a5a6"
         opts = " ".join(filter(None, ["🌊UDP" if data.get("udp") else "", "🌀XUDP" if data.get("xudp") else "", "🔥TFO" if data.get("tfo") else ""])) or "—"
+
+        ip_raw = g.get("ip", "—")
+        if ":" in ip_raw:
+            ipv4_val, ipv6_val = "—", ip_raw
+        else:
+            ipv4_val, ipv6_val = ip_raw, data.get("ipv6", "—")
+
+        self.lbl_ipv4_val.setText(ipv4_val if ipv4_val != "—" else "000.000.000.000")
+        self.lbl_ipv4_val.setStyleSheet(f"color: {'#27ae60' if ipv4_val != '—' else '#222222'};")
+        self._load_flag(g.get("country_code", "un"))
+
+        ping_val = data.get("lat_avg") or data.get("delay")
+        ping_str = f"{int(ping_val):04d}" if ping_val is not None else "0000"
+        self.lbl_ping_val.setText(ping_str)
+        if ping_val is not None:
+            if ping_val < 100: color = "#27ae60"
+            elif ping_val < 250: color = "#f39c12"
+            else: color = "#c0392b"
+        else:
+            color = "#222222"
+        self.lbl_ping_val.setStyleSheet(f"color: {color};")
+
+        hist = data.get("history", [])
+        hist_str = "\n".join([f"• {h.get('time','?').replace('T',' ')[:16]} | {h.get('delay',0)} мс" for h in hist[-5:]]) if hist else "📭 Нет данных"
+
         rows = [
-            ("🏷️ Имя прокси", data["name"]), ("📡 Тип", data.get("type", "—")),
-            ("📦 Провайдер", data.get("provider", "—")),
-            ("🟢 Статус", "🟢 Alive" if data.get("alive") else "🔴 Down"),
-            ("🔧 Опции", opts),
-            ("⚡ Текущий пинг", f"{data.get('delay', '—')} мс" if data.get('delay') is not None else "⚪ N/A"),
-            ("📉 Средний пинг", f"{data.get('lat_avg', '—')} мс" if data.get('lat_avg') else "⚪ N/A"),
             ("🌍 Страна", f"{g.get('country_code', '—')} {g.get('country_name', '—')}"),
             ("🏙️ Город", f"{g.get('city', '—')}, {g.get('region', '—')}"),
-            ("🏢 ISP/Org", g.get("org", "—")),
+            ("🏢 Организация", g.get("org", "—")),
+            ("📡 Провайдер", data.get("provider", "—")),
+            ("🔍 Статус ГЕО", g.get("status", "Не определено")),
+            ("🟢 Статус", "🟢 Alive" if data.get("alive") else "🔴 Down"),
+            ("📡 Тип", data.get("type", "—")),
+            ("🔧 Опции", opts),
             ("🔗 ASN", f"AS{g.get('asn', '—')}"),
-            ("🌐 Outbound IP", g.get("ip", "—")),
-            ("🔍 Статус GEO", g.get("status", "Не определено"))
+            ("📈 Последние тесты", hist_str),
+            ("📉 Средний пинг", f"{data.get('lat_avg', '—')} мс" if data.get('lat_avg') else "⚪ N/A"),
+            ("⚡ Текущий пинг", f"{data.get('delay', '—')} мс" if data.get('delay') is not None else "⚪ N/A"),
+            ("🌐 IPv4", ipv4_val),
+            ("🌐 IPv6", ipv6_val),
+            ("🔌 Порт", str(data.get("port", "—"))),
+            ("🏷️ Имя прокси", data.get("name", "—"))
         ]
-        hist = data.get("history", [])
-        if hist:
-            hist_str = "\n".join([f"• {h.get('time','?').replace('T',' ')[:16]} | {h.get('delay',0)} мс" for h in hist[-5:]])
-            rows.append(("📈 Последние тесты", hist_str))
-        else: rows.append(("📈 История", "📭 Нет данных"))
+
         for param, value in rows:
             r = self.details_tbl.rowCount(); self.details_tbl.insertRow(r)
             p_item = QTableWidgetItem(param)
@@ -453,13 +566,14 @@ class ProxyInspectorWidget(QWidget):
             v_item = QTableWidgetItem(str(value)); v_item.setTextAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
             if "пинг" in param.lower() and "N/A" not in str(value):
                 self._color_cell_by_ping(v_item, value)
-            elif "Статус GEO" in param:
+            elif "Статус ГЕО" in param:
                 v_item.setForeground(QBrush(QColor(geo_color)))
-            elif is_verified and param in ("🌍 Страна", "🏙️ Город", "🏢 ISP/Org", "🔗 ASN", "🌐 Outbound IP"):
+            elif is_verified and param in ("🌍 Страна", "🏙️ Город", "🏢 Организация", "🔗 ASN", "🌐 IPv4", "🌐 IPv6"):
                 v_item.setForeground(QBrush(QColor("#27ae60")))
-            elif param in ("🌍 Страна", "🏙️ Город", "🏢 ISP/Org", "🔗 ASN", "🌐 Outbound IP"):
+            elif param in ("🌍 Страна", "🏙️ Город", "🏢 Организация", "🔗 ASN", "🌐 IPv4", "🌐 IPv6"):
                 v_item.setForeground(QBrush(QColor("#95a5a6")))
             self.details_tbl.setItem(r, 1, v_item)
+
         self.lbl.setText(f"✅ Данные загружены. Обновлено: {time.strftime('%H:%M:%S')}")
 
     def _on_ping_done(self, data):
@@ -482,7 +596,13 @@ class ProxyInspectorWidget(QWidget):
         self.current_data = {}; self.current_proxy_name = ""; self.inp.clear()
         self.original_data = []
         self.filter_proc = None; self.sort_col = None
-        self.lbl_compliance.setText("🎯 Критерии отбора: не заданы")
+
+        self.lbl_ipv4_val.setText("000.000.000.000")
+        self.lbl_ipv4_val.setStyleSheet("color: #222222;")
+        self.lbl_ping_val.setText("0000")
+        self.lbl_ping_val.setStyleSheet("color: #222222;")
+        self._load_flag("un")
+
         self.lbl.setText("🗑️ Очищено. Поллер соединений активен.")
 
     def _save_json(self):
@@ -515,6 +635,6 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
     w = ProxyInspectorWidget()
     w.resize(1100, 540)
-    w.setWindowTitle("MH-CONTROL Inspector v0.12.0 (Split Traffic)")
+    w.setWindowTitle("MH-CONTROL Inspector v0.14.1 (Table Cosmetics)")
     w.show()
     sys.exit(app.exec())
