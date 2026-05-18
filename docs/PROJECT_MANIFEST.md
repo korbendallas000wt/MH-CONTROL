@@ -5,12 +5,15 @@
 Модульное приложение на PyQt6 для управления Mihomo (Clash Meta) на Manjaro Linux.
 Агрегирует прокси, управляет подписками, настраивает правила и мониторит трафик через единый GUI с вкладками.
 
-АРХИТЕКТУРА (5 модулей):
-1. proxy_manager_module.py [ГОТОВ] — Сбор, валидация, скоринг прокси из внешних/локальных источников. Вход: URL/файлы. Выход: pool.json + cleaned-proxies.yaml.
-2. yaml_sources_manager.py [ГОТОВ] — Управление proxy-providers Mihomo. Добавление/удаление/обновление подписок. Вход: yaml-файл/URL. Выход: правка config.yaml + вызов API.
-3. settings_manager.py [В ПЛАНЕ] — Единый интерфейс настроек Mihomo: правила, DNS, геоданные, логирование, режимы работы. Синхронизация config.yaml <-> GUI <-> API.
-4. proxy_selector.py [В ПЛАНЕ] — Ручной выбор прокси из ~100 рабочих IP. Таблица с фильтрами по стране, типу, пингу, скорости. Вход: pool.json. Выход: выбор прокси -> запись в конфиг.
-5. proxy_inspector.py [✅ ГОТОВ v0.14.1] — Live-мониторинг + инспектор. Raw-data архитектура, split-трафик, Stateful View, приборная панель, SVG-флаги, контекстное меню хостов. Вход: имя прокси. Выход: детализация + JSON. Ограничения: порт из API, GEO IPv6.
+АРХИТЕКТУРА (5 модулей + ядро):
+1. proxy_manager_module.py [✅ ГОТОВ v2.0.1] — Агрегатор прокси с автодетектом форматов, batch-записью в БД, TCP-скринингом. Вход: источники. Выход: master_proxy_db.json + cleaned-proxies.yaml.
+2. yaml_sources_manager.py [⛔ DEPRECATED v3.6.0] — Логика перенесена в SearchWorker. Управление конфигами вынесено в утилиты.
+3. settings_manager.py [В ПЛАНЕ] — Единый интерфейс настроек Mihomo: правила, DNS, геоданные. Синхронизация config.yaml <-> GUI <-> API.
+4. proxy_selector.py [✅ ГОТОВ v0.2.1] — Ручной выбор прокси из БД с фильтрами (страна/тип/пинг), live-верификация, пакетный flush, экспорт YAML.
+5. proxy_inspector.py [🔄 В МИГРАЦИИ v0.14.1] — Live-мониторинг + инспектор. Требуется патч на core/db_proxy (замена pool-proxy.json).
+ЯДРО:
+- core/db_proxy.py [✅ ГОТОВ v0.1.0] — Единый слой данных: атомарная запись, потокобезопасный кэш, fallback, batch-операции.
+- core/ (планируется): api_client.py, path_resolver.py, logger.py.
 
 ОБЩИЕ КОНТРАКТЫ И ПУТИ:
 - Mihomo конфиг: ~/.config/mihomo/config.yaml

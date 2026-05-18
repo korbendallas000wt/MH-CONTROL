@@ -2,11 +2,15 @@
 
 Приложение для управления прокси-подписками и агрегации прокси-листов в экосистеме Mihomo.
 
-## Модули
-
-- proxy_manager_module.py (v1.4.1) — сбор, валидация и скоринг прокси → генерация cleaned-proxies.yaml
-- yaml_sources_manager.py v3.5.4 — менеджер подписок Mihomo с активной валидацией нод (TCP-тест), дедупликацией по IP:port, атомарной правкой YAML и интеграцией с proxy_inspector (pool-proxy.json).
-- proxy_inspector.py v0.14.1 — live-мониторинг соединений с split-трафиком, Stateful View, приборной панелью (IPv4/пинг/SVG-флаг), контекстным меню хостов и защитой от скрытия полей.
+## 🧩 Статус модулей
+| Модуль | Версия | Статус |
+|--------|--------|--------|
+| proxy_manager_module.py | v2.0.1 | ✅ DB-First, batch-запись, автодетект форматов |
+| proxy_selector.py | v0.2.1 | ✅ Live-верификация, пакетный flush, фильтры |
+| proxy_inspector.py | v0.14.1 | 🔄 Миграция на core/db_proxy |
+| settings_manager.py | — | 📋 В плане |
+| yaml_sources_manager.py | v3.6.0 | ⛔ Deprecated (логика перенесена) |
+| core/db_proxy.py | v0.1.0 | ✅ Единый слой данных |
 
 ## Структура проекта
 
