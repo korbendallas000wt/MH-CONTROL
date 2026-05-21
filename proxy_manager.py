@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-proxy_manager_module.py v2.0.0 (DB-First Architecture)
-✅ Удалена зависимость от pool.json
-✅ Интеграция с core/db_proxy.py (load_master_db, update_proxy)
-✅ ScreeningWorker заменил YAMLWorker (TCP-чек, скоринг, экспорт)
-✅ Сохранена UI-структура, обновлены коннекты и воркеры
+proxy_manager.py v2.0.3 (Grab Links from Browser + WebEngine Fix)
+✅ ScreeningWorker удалён, кнопка скрининга отключена
+✅ Кнопка "*Поиск HTML*" открывает встроенный браузер
+✅ Кнопка "🕸️ Забрать ссылки" выгружает все href со страницы в таблицу
+✅ Импорт WebEngine вынесен наверх с безопасным флагом
+✅ Интеграция с core/db_proxy.py сохранена
 """
 import sys, re, json, base64, urllib.parse, socket, threading, yaml, shutil
 from pathlib import Path
@@ -13,11 +14,22 @@ from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
 from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
-                             QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
-                             QLabel, QHeaderView, QAbstractItemView, QMessageBox,
-                             QFileDialog, QMenu, QSizePolicy)
+QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
+QLabel, QHeaderView, QAbstractItemView, QMessageBox,
+QFileDialog, QMenu, QSizePolicy)
 from PyQt6.QtCore import QThread, pyqtSignal, Qt
 from PyQt6.QtGui import QClipboard, QAction
+
+# ============================================================================
+# 🌐 БЕЗОПАСНАЯ ИНИЦИАЛИЗАЦИЯ WEBENGINE
+# ============================================================================
+WEBENGINE_AVAILABLE = False
+try:
+    from PyQt6.QtWebEngineWidgets import QWebEngineView
+    from PyQt6.QtCore import QUrl
+    WEBENGINE_AVAILABLE = True
+except Exception:
+    pass
 
 # ============================================================================
 # 📁 КОНТРАКТЫ И ПУТИ
@@ -27,13 +39,12 @@ DIR_PROXY = BASE_DIR / "proxy"
 DIR_GEN = BASE_DIR / "generated"
 DIR_SOURCES = BASE_DIR / "Sources"
 for d in [DIR_PROXY, DIR_GEN, DIR_SOURCES]: d.mkdir(parents=True, exist_ok=True)
-
 FILE_BLACK = DIR_PROXY / "black.txt"
 FILE_DEAD = DIR_PROXY / "dead.txt"
 FILE_REGISTRY = DIR_SOURCES / "sources_registry.json"
 FILE_YAML_EXPORT = DIR_GEN / "cleaned-proxies.yaml"
 MIHOMO_TARGET = Path.home() / ".config" / "mihomo" / "cleaned-proxies.yaml"
-HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x8664)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}
 IP_PORT_RE = re.compile(r'(\d{1,3}(?:\.\d{1,3}){3})[:\s]+(\d{2,5})')
 
 # ============================================================================
@@ -85,7 +96,7 @@ def register_source(reg: dict, src: str, new_count: int) -> dict:
             return reg
     new_id = reg["next_id"]
     reg["sources"][str(new_id)] = {"url": src, "added_at": datetime.now().isoformat(),
-                                   "total_scrapes": 1, "success_count": 1 if new_count > 0 else 0, "last_yield": new_count}
+    "total_scrapes": 1, "success_count": 1 if new_count > 0 else 0, "last_yield": new_count}
     reg["next_id"] += 1
     return reg
 
@@ -99,8 +110,8 @@ def parse_uri_line(line: str) -> Optional[Dict]:
         if line.startswith('vmess://'):
             c = json.loads(base64.b64decode(line.replace('vmess://', '').strip() + '=='))
             return {'name': c.get('ps', 'vmess'), 'type': 'vmess', 'server': c.get('add'), 'port': int(c.get('port')),
-                    'uuid': c.get('id'), 'alterId': int(c.get('aid', 0)), 'cipher': c.get('scy', 'auto'),
-                    'network': c.get('net', 'tcp'), 'tls': c.get('tls') == 'tls', 'udp': True}
+            'uuid': c.get('id'), 'alterId': int(c.get('aid', 0)), 'cipher': c.get('scy', 'auto'),
+            'network': c.get('net', 'tcp'), 'tls': c.get('tls') == 'tls', 'udp': True}
         if line.startswith('ss://'):
             rest = line.replace('ss://', '').strip()
             if '#' in rest: rest, _ = rest.rsplit('#', 1)
@@ -135,12 +146,10 @@ class SearchWorker(QThread):
     row_done = pyqtSignal(int, int, int, int, int)
     progress = pyqtSignal(str)
     finished = pyqtSignal(dict)
-
     def __init__(self, tasks: list, black: set, dead: set, stop_flag: threading.Event):
         super().__init__()
         self.tasks, self.black, self.dead = tasks, black.copy(), dead.copy()
         self.stop_flag = stop_flag
-
     def run(self):
         stats = []
         for idx, (src, is_url) in enumerate(self.tasks):
@@ -149,28 +158,20 @@ class SearchWorker(QThread):
                 content = requests.get(src, headers=HEADERS, timeout=12).text if is_url else Path(src).read_text(encoding="utf-8")
                 proxies_map = {}
                 raw_candidates = set()
-
-                # === 🛡️ РОБУСТНЫЙ YAML-ПАРСИНГ ===
-                # Отсекаем только явный мусор: HTML, base64, чистый JSON-массив
                 stripped_head = content.lstrip()[:500].lower()
                 is_obvious_garbage = any(
                     stripped_head.startswith(tag) or tag in stripped_head[:50]
                     for tag in ('<!doctype', '<html', '<meta', 'dm1lc3m', 'c3M6Ly', 'dHJvamFu')
                 )
-                # JSON-массив в корне ([{...}]) — не Mihomo-формат
                 if not is_obvious_garbage and stripped_head.lstrip().startswith('[') and ']' in stripped_head[:100]:
                     is_obvious_garbage = True
-
                 if not is_obvious_garbage:
                     try:
                         cfg = yaml.safe_load(content)
                         proxy_list = []
-                        if isinstance(cfg, list):
-                            proxy_list = cfg
+                        if isinstance(cfg, list): proxy_list = cfg
                         elif isinstance(cfg, dict):
-                            # Mihomo: либо прямой список в корне, либо в ключе 'proxies'
                             proxy_list = cfg.get('proxies', []) or (list(cfg.values())[0] if len(cfg)==1 and isinstance(list(cfg.values())[0], list) else [])
-
                         for p in proxy_list:
                             if not isinstance(p, dict): continue
                             srv, port = p.get('server'), p.get('port')
@@ -188,34 +189,25 @@ class SearchWorker(QThread):
                                 }
                     except Exception as e:
                         self.progress.emit(f"⚠️ YAML skip: {str(e)[:20]}")
-
-                # === 🔍 FALLBACK: RAW IP:PORT ИЛИ URI ===
                 if not proxies_map:
                     for m in IP_PORT_RE.finditer(content): raw_candidates.add(f"{m.group(1)}:{m.group(2)}")
                     for line in content.splitlines():
                         if line.strip().startswith(("vmess://", "ss://", "trojan://")): raw_candidates.add(line.strip())
-
-                # === 🔄 ОБЪЕДИНЕНИЕ И ПАКЕТНАЯ ЗАПИСЬ ===
                 candidates = {}
-                if proxies_map:
-                    candidates.update(proxies_map)
+                if proxies_map: candidates.update(proxies_map)
                 else:
                     for raw in raw_candidates:
                         slug = _make_slug(raw)
                         candidates[slug] = None
-
                 db = load_master_db()
                 new, dup, blk, dead_s = 0, 0, 0, 0
                 batch = {}
-
                 for slug, patch in candidates.items():
                     raw = slug.replace('_', '.', 3).rsplit('_', 1)
                     raw = f"{raw[0]}:{raw[1]}" if len(raw)==2 else slug
-
                     if raw in self.black: blk += 1; continue
                     if raw in self.dead: dead_s += 1; continue
                     if slug in db: dup += 1; continue
-
                     if patch is None:
                         if raw.startswith(("vmess://", "ss://", "trojan://")):
                             p = parse_uri_line(raw)
@@ -223,15 +215,12 @@ class SearchWorker(QThread):
                         else:
                             m = IP_PORT_RE.match(raw)
                             patch = {"type": _extract_type(raw), "status": "pending", "score": 0,
-                                     "ip": m.group(1) if m else None, "port": int(m.group(2)) if m else None}
-                        patch["source"] = src
-
+                            "ip": m.group(1) if m else None, "port": int(m.group(2)) if m else None}
+                    patch["source"] = src
                     patch["last_check"] = datetime.now().isoformat()
                     batch[slug] = patch
                     new += 1
-
                 if batch: batch_update_proxy(batch)
-
                 stats.append({"src": src, "new": new, "dup": dup, "blk": blk, "dead": dead_s})
                 self.row_done.emit(idx, new, dup, blk, dead_s)
                 self.progress.emit(f"✅ {Path(src).name if not is_url else src.split('/')[-1][:30]}")
@@ -240,71 +229,7 @@ class SearchWorker(QThread):
                 stats.append({"src": src, "new": 0, "dup": 0, "blk": 0, "dead": 0})
         self.finished.emit({"tasks": stats})
 
-class ScreeningWorker(QThread):
-    progress = pyqtSignal(str)
-    finished = pyqtSignal(dict)
-
-    def run(self):
-        db = load_master_db()
-        if not db: self.progress.emit("📭 БД пуста"); self.finished.emit({"valid":0,"invalid":0,"dead":0}); return
-
-        # 🔁 БЫЛО: чтение pool-proxy.json и парсинг YAML провайдеров
-        # ✅ СТАЛО: прямой доступ к master_proxy_db.json
-        candidates = [slug for slug, d in db.items() if d.get("status") in ("pending", "unknown", "alive")]
-        total = len(candidates)
-        self.progress.emit(f"📦 Загружено из БД: {total} кандидатов. Начинаю TCP/HTTP скрининг...")
-
-        valid_proxies, invalid, dead_list = [], 0, set()
-        processed = 0
-
-        def check_and_score(slug: str):
-            nonlocal processed
-            meta = db[slug]
-            ip, port = meta.get("ip"), meta.get("port")
-
-            if ip and port:
-                t = tcp_check(ip, port, 1.5)
-                if t:
-                    score = meta.get("score", 0) + 5
-                    update_proxy(slug, {"status": "alive", "network": t, "score": score})
-                    return {"name": slug, "type": t, "server": ip, "port": port, "udp": True}, True
-                else:
-                    update_proxy(slug, {"status": "dead", "score": meta.get("score", 0) - 2})
-                    dead_list.add(f"{ip}:{port}")
-                    return None, False
-            elif meta.get("type") in ("vmess", "ss", "trojan"):
-                p = parse_uri_line(slug if slug.startswith("vmess") else f"{meta.get('type')}://placeholder")
-                if p and p.get("server"):
-                    update_proxy(slug, {"status": "parsed", "score": meta.get("score", 0) + 2})
-                    return p, True
-                return None, False
-            processed += 1
-            if processed % 200 == 0: self.progress.emit(f"⏳ Скрининг: {processed}/{total}")
-            return None, False
-
-        with ThreadPoolExecutor(max_workers=24) as ex:
-            futs = {ex.submit(check_and_score, s): s for s in candidates}
-            for f in as_completed(futs):
-                res, is_valid = f.result()
-                if res: valid_proxies.append(res)
-                else: invalid += 1
-
-        # Обновляем dead.txt и экспортируем YAML
-        if dead_list:
-            existing_dead = load_set(FILE_DEAD)
-            existing_dead.update(dead_list)
-            save_set(FILE_DEAD, existing_dead)
-
-        if valid_proxies:
-            with open(FILE_YAML_EXPORT, 'w', encoding='utf-8') as out:
-                yaml.dump({'proxies': valid_proxies}, out, allow_unicode=True, sort_keys=False, default_flow_style=False)
-            shutil.copy2(FILE_YAML_EXPORT, MIHOMO_TARGET)
-            trigger_mihomo_update()
-            self.progress.emit(f"💾 YAML сохранён и скопирован в mihomo/")
-        else:
-            self.progress.emit("📭 Валидных прокси не найдено.")
-
-        self.finished.emit({"valid": len(valid_proxies), "invalid": invalid, "dead": len(dead_list)})
+# 🔽 ScreeningWorker УДАЛЁН ПОЛНОСТЬЮ
 
 # ============================================================================
 # 🖥️ UI
@@ -348,12 +273,14 @@ class ProxyManagerWidget(QWidget):
         bot = QHBoxLayout()
         self.btn_search = QPushButton("🔍 Поиск"); self.btn_stop = QPushButton("🛑 Стоп")
         self.btn_clear = QPushButton("🗑️ Очистить"); self.btn_working = QPushButton("⭐ Рабочие URL")
-        self.btn_yaml = QPushButton("📞 Скрининг / YAML")
+        self.btn_html = QPushButton("*Поиск HTML*")
+        self.btn_grab = QPushButton("🕸️ Забрать ссылки")  # 🔀 НОВАЯ КНОПКА
         self.btn_stop.setEnabled(False)
-        for btn in [self.btn_search, self.btn_stop, self.btn_clear, self.btn_working, self.btn_yaml]:
+        for btn in [self.btn_search, self.btn_stop, self.btn_clear, self.btn_working, self.btn_html, self.btn_grab]:
             btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed); bot.addWidget(btn)
         lay.addLayout(bot)
-        self.lbl = QLabel("🟡 Готово. v2.0.0 (DB-First)"); lay.addWidget(self.lbl)
+
+        self.lbl = QLabel("🟡 Готово. v2.0.3 (Grab Links)"); lay.addWidget(self.lbl)
 
         self.btn_file.clicked.connect(self._pick_file)
         self.btn_paste.clicked.connect(lambda: self.inp.setText(QApplication.clipboard().text().strip()))
@@ -362,7 +289,8 @@ class ProxyManagerWidget(QWidget):
         self.btn_stop.clicked.connect(self._stop_search)
         self.btn_clear.clicked.connect(self._clear)
         self.btn_working.clicked.connect(self._load_working)
-        self.btn_yaml.clicked.connect(self._start_screening)
+        self.btn_html.clicked.connect(self._start_html_search)
+        self.btn_grab.clicked.connect(self._grab_links)  # 🔀 КОННЕКТ НОВОЙ КНОПКИ
 
     def _add_source(self, path=None):
         src = path or self.inp.text().strip()
@@ -383,7 +311,7 @@ class ProxyManagerWidget(QWidget):
     def _start_search(self):
         if not self.tasks: QMessageBox.information(self, "Инфо", "Список пуст"); return
         self.stop_flag.clear()
-        for btn in [self.btn_search, self.btn_clear, self.btn_working, self.btn_yaml]: btn.setEnabled(False)
+        for btn in [self.btn_search, self.btn_clear, self.btn_working]: btn.setEnabled(False)
         self.btn_stop.setEnabled(True); self.lbl.setText("⏳ Поиск и запись в БД...")
         self.worker = SearchWorker(self.tasks, self.black, self.dead, self.stop_flag)
         self.worker.row_done.connect(self._update_row)
@@ -410,23 +338,68 @@ class ProxyManagerWidget(QWidget):
             for i, v in enumerate([n,d,b,ds], 2): self.tbl.setItem(idx, i, QTableWidgetItem(str(v)))
 
     def _finalize_search(self, data):
-        for btn in [self.btn_search, self.btn_clear, self.btn_working, self.btn_yaml]: btn.setEnabled(True)
+        for btn in [self.btn_search, self.btn_clear, self.btn_working]: btn.setEnabled(True)
         self.btn_stop.setEnabled(False)
         for t in data["tasks"]: self.registry = register_source(self.registry, t["src"], t.get("new",0))
         save_registry(self.registry)
         self.lbl.setText(f"💾 Поиск завершён. Данные в master_proxy_db.json")
 
-    def _start_screening(self):
-        for btn in [self.btn_search, self.btn_clear, self.btn_working, self.btn_yaml]: btn.setEnabled(False)
-        self.lbl.setText("📞 Запуск скрининга и генерации YAML...")
-        self.screen_worker = ScreeningWorker()
-        self.screen_worker.progress.connect(self.lbl.setText)
-        self.screen_worker.finished.connect(self._screening_done)
-        self.screen_worker.start()
+    def _start_html_search(self):
+        query = self.inp.text().strip()
+        if not query:
+            self.lbl.setText("⚠️ Введите запрос в поле ввода")
+            return
+        if not WEBENGINE_AVAILABLE:
+            QMessageBox.warning(self, "Зависимость", "Модуль PyQt6-WebEngine не найден.\nУстановите: pip install PyQt6-WebEngine")
+            self.lbl.setText("⚠️ QtWebEngine недоступен")
+            return
+        if not hasattr(self, "_browser"):
+            self._browser = QWebEngineView()
+            self._browser.setWindowTitle("🔍 MH-CONTROL HTML Search")
+            self._browser.resize(1024, 768)
+        url = f"https://www.google.com/search?q={urllib.parse.quote_plus(query)}"
+        self._browser.load(QUrl(url))
+        self._browser.show()
+        self._browser.raise_()
+        self._browser.activateWindow()
+        self.lbl.setText(f"🌐 Открыт поиск по: {query}")
 
-    def _screening_done(self, stats):
-        for btn in [self.btn_search, self.btn_clear, self.btn_working, self.btn_yaml]: btn.setEnabled(True)
-        self.lbl.setText(f"✅ Скрининг завершён: {stats['valid']} валидных, {stats['invalid']} отказ, {stats['dead']} в dead")
+    def _grab_links(self):  # 🔀 ЛОГИКА ЗАБОРА ССЫЛОК
+        if not hasattr(self, "_browser"):
+            self.lbl.setText("⚠️ Сначала открой поиск (*Поиск HTML*)")
+            return
+        # Простой JS для сбора всех href со страницы
+        js_code = """
+        (function() {
+            var links = [];
+            var anchors = document.querySelectorAll('a[href]');
+            for(var i=0; i<anchors.length; i++) { links.push(anchors[i].href); }
+            return links;
+        })()
+        """
+        self._browser.page().runJavaScript(js_code, self._on_links_received)
+
+    def _on_links_received(self, urls):  # 🔀 ОБРАБОТКА РЕЗУЛЬТАТА
+        if not urls or not isinstance(urls, list):
+            self.lbl.setText("⚠️ Ссылки не найдены или страница не загружена")
+            return
+        added = 0
+        for u in urls:
+            # Распаковка Google-редиректов: /url?q=REAL_URL&sa=...
+            if '/url?' in u:
+                try:
+                    parsed = urllib.parse.urlparse(u)
+                    qs = urllib.parse.parse_qs(parsed.query)
+                    if 'url' in qs: u = qs['url'][0]
+                except: pass
+            # Базовая очистка мусора (внутренние ссылки, скрипты, якоря)
+            u = u.strip()
+            if not u.startswith(('http://', 'https://')): continue
+            if any(b in u for b in ('google.com/search', 'accounts.google', 'policies.google', 'support.google')): continue
+            if any(t[0] == u for t in self.tasks): continue
+            self._add_source(u)
+            added += 1
+        self.lbl.setText(f"🕸️ Забрано и добавлено {added} ссылок из выдачи")
 
     def _show_context_menu(self, pos):
         row = self.tbl.rowAt(pos.y())
@@ -444,5 +417,5 @@ class ProxyManagerWidget(QWidget):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     w = ProxyManagerWidget(); w.resize(850, 420)
-    w.setWindowTitle("Proxy Manager v2.0.0 (DB-First)")
+    w.setWindowTitle("Proxy Manager v2.0.3 (Grab Links)")
     w.show(); sys.exit(app.exec())

@@ -5,15 +5,13 @@
 Модульное приложение на PyQt6 для управления Mihomo (Clash Meta) на Manjaro Linux.
 Агрегирует прокси, управляет подписками, настраивает правила и мониторит трафик через единый GUI с вкладками.
 
-АРХИТЕКТУРА (5 модулей + ядро):
-1. proxy_manager_module.py [✅ ГОТОВ v2.0.1] — Агрегатор прокси с автодетектом форматов, batch-записью в БД, TCP-скринингом. Вход: источники. Выход: master_proxy_db.json + cleaned-proxies.yaml.
-2. yaml_sources_manager.py [⛔ DEPRECATED v3.6.0] — Логика перенесена в SearchWorker. Управление конфигами вынесено в утилиты.
-3. settings_manager.py [В ПЛАНЕ] — Единый интерфейс настроек Mihomo: правила, DNS, геоданные. Синхронизация config.yaml <-> GUI <-> API.
-4. proxy_selector.py [✅ ГОТОВ v0.2.1] — Ручной выбор прокси из БД с фильтрами (страна/тип/пинг), live-верификация, пакетный flush, экспорт YAML.
-5. proxy_inspector.py [🔄 В МИГРАЦИИ v0.14.1] — Live-мониторинг + инспектор. Требуется патч на core/db_proxy (замена pool-proxy.json).
+АРХИТЕКТУРА (модули + ядро):
+1. proxy_manager.py [✅ ГОТОВ v2.0.3] — Агрегатор источников. Только добавляет новые записи со статусом pending/unknown. Выход: batch_update_proxy() → master_proxy_db.json.
+2. proxy_selector.py [✅ ГОТОВ v0.3.0] — Интерактивная верификация: три режима (Новые/Выбранные/ГЕО), GEO-batch, усреднение пинга, умный flush. Контракт: load_master_db() → фильтрация → update_proxy().
+3. proxy_inspector.py [🔄 В МИГРАЦИИ v0.14.1] — Лёгкий фоновый опрос через Mihomo API (/connections, /proxies/{name}/delay). Без TCP/GEO. Требуется патч на чтение из master_proxy_db.json.
+4. settings_manager.py [В ПЛАНЕ] — Управление расписанием: кулдауны, ночной рефреш, автоочистка dead, приоритизация. Вызов db_proxy через внутренние таймеры.
 ЯДРО:
-- core/db_proxy.py [✅ ГОТОВ v0.1.0] — Единый слой данных: атомарная запись, потокобезопасный кэш, fallback, batch-операции.
-- core/ (планируется): api_client.py, path_resolver.py, logger.py.
+- core/db_proxy.py [✅ ГОТОВ v0.2.0] — Единый шлюз: атомарная запись, потокобезопасный кэш, fallback при повреждении, batch-операции. Все модули пишут только через его методы.
 
 ОБЩИЕ КОНТРАКТЫ И ПУТИ:
 - Mihomo конфиг: ~/.config/mihomo/config.yaml
