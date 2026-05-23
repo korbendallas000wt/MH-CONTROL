@@ -7,7 +7,7 @@
 
 АРХИТЕКТУРА (модули + ядро):
 1. proxy_manager.py [✅ ГОТОВ v2.0.3] — Агрегатор источников. Только добавляет новые записи со статусом pending/unknown. Выход: batch_update_proxy() → master_proxy_db.json.
-2. proxy_selector.py [✅ ГОТОВ v0.3.0] — Интерактивная верификация: три режима (Новые/Выбранные/ГЕО), GEO-batch, усреднение пинга, умный flush. Контракт: load_master_db() → фильтрация → update_proxy().
+2. proxy_selector.py [✅ ГОТОВ v0.4.1] — Интерактивная верификация: 3 режима, GEO-batch, усреднение пинга, умный flush, Safe-Write детекция типов, фильтрация по колонкам, экспорт с валидацией типов. Контракт: load_master_db() → фильтрация → batch_update_proxy().
 3. proxy_inspector.py [🔄 В МИГРАЦИИ v0.14.1] — Лёгкий фоновый опрос через Mihomo API (/connections, /proxies/{name}/delay). Без TCP/GEO. Требуется патч на чтение из master_proxy_db.json.
 4. settings_manager.py [В ПЛАНЕ] — Управление расписанием: кулдауны, ночной рефреш, автоочистка dead, приоритизация. Вызов db_proxy через внутренние таймеры.
 ЯДРО:

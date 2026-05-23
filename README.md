@@ -6,7 +6,7 @@
 | Модуль | Версия | Статус |
 |--------|--------|--------|
 | proxy_manager_module.py | v2.0.1 | ✅ DB-First, batch-запись, автодетект форматов |
-| proxy_selector.py | v0.3.0 | ✅ Три режима проверки, GEO-batch, усреднение пинга, умный flush, sync-кэш
+| proxy_selector.py | v0.4.1 | ✅ UI-рефакторинг, фильтрация по колонкам, Safe-Write детекция типов, умный экспорт YAML
 | proxy_inspector.py | v0.14.1 | 🔄 Миграция на core/db_proxy |
 | settings_manager.py | — | 📋 В плане |
 | yaml_sources_manager.py | v3.6.0 | ⛔ Deprecated (логика перенесена) |
