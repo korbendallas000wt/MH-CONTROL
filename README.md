@@ -5,12 +5,12 @@
 ## 🧩 Статус модулей
 | Модуль | Версия | Роль |
 |--------|--------|------|
-| main_window.py | v1.0.0-dev | Оркестратор вкладок, статус-бар, stop_flag, шина сигналов |
-| proxy_manager.py | v2.0.5 | Ingress-агрегатор, HTML-grab, Safe-Enrichment, защита runtime-полей |
-| proxy_selector.py | v0.7.0 | Верификация (3 режима), GEO-batch, фильтрация колонок, экспорт YAML |
-| proxy_inspector.py | v0.17.0 | Live-мониторинг сессий, GEO-diff, пинг-история, статус по трафику |
-| core/db_proxy.py | v0.2.0 | Единый слой БД: атомарная запись, кэш, batch, fallback |
-| core/gui_utils.py | v1.0.0 | Переиспользуемые UI-компоненты (ColumnFilterDialog) |
+| main_window.py | v1.0.2 | ✅ Диспетчер вкладок, панель управления, мониторинг Mihomo |
+| proxy_manager.py | v2.0.5 | ✅ Ingress-агрегатор, инкрементальное обогащение |
+| proxy_selector.py | v0.7.0 | ✅ Верификация, фильтрация колонок, экспорт YAML |
+| proxy_inspector.py | v0.17.0 | ✅ Live-мониторинг, GEO-diff, тултип истории пинга |
+| core/db_proxy.py | v0.2.0 | ✅ Единый слой БД, атомарная запись, кэш |
+| core/gui_utils.py | v1.0.0 | ✅ Переиспользуемые UI-компоненты |
 
 ## 📁 Структура проекта
 
