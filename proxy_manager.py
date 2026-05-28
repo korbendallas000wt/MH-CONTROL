@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """
-proxy_manager.py v2.0.3 (Grab Links from Browser + WebEngine Fix)
+proxy_manager.py v2.0.5 (Safe Type Enrichment + Dash Fallback)
 ✅ ScreeningWorker удалён, кнопка скрининга отключена
 ✅ Кнопка "*Поиск HTML*" открывает встроенный браузер
 ✅ Кнопка "🕸️ Забрать ссылки" выгружает все href со страницы в таблицу
-✅ Импорт WebEngine вынесен наверх с безопасным флагом
+✅ Инкрементальное обогащение: пустые поля в БД заполняются при повторном скрапинге
+✅ Provider извлекается из домена источника (www. убирается, поддомены сохраняются)
+✅ Поле type защищено от перезаписи, если уже содержит конкретный тип. Прочерк "-" = неизвестно
+✅ Защита runtime-полей (geo, ping, status, score) от перезаписи менеджером
 ✅ Интеграция с core/db_proxy.py сохранена
 """
 import sys, re, json, base64, urllib.parse, socket, threading, yaml, shutil
@@ -13,6 +16,7 @@ from typing import Set, List, Dict, Optional
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
+from urllib.parse import urlparse
 from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
 QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
 QLabel, QHeaderView, QAbstractItemView, QMessageBox,
@@ -75,7 +79,17 @@ def _extract_type(raw: str) -> str:
     if raw.startswith("vmess://"): return "vmess"
     if raw.startswith("ss://"): return "ss"
     if raw.startswith("trojan://"): return "trojan"
-    return "tcp"
+    return "-"  # 🔀 Прочерк вместо догадки "tcp"
+
+def _extract_provider(src: str, is_url: bool) -> str:
+    """Извлекает домен источника. Убирает www., сохраняет поддомены и расширения файлов."""
+    if is_url:
+        netloc = urlparse(src).netloc.lower()
+        if netloc.startswith("www."): netloc = netloc[4:]
+        return netloc or "unknown"
+    stem = Path(src).stem
+    suffix = Path(src).suffix.lstrip('.')
+    return f"{stem}.{suffix}" if suffix else stem
 
 def load_registry() -> dict:
     if FILE_REGISTRY.exists():
@@ -151,6 +165,13 @@ class SearchWorker(QThread):
         self.tasks, self.black, self.dead = tasks, black.copy(), dead.copy()
         self.stop_flag = stop_flag
     def run(self):
+        # 🔒 Поля, которые менеджер НИКОГДА не перезаписывает
+        PROTECTED = {
+            "status", "alive", "delay", "latency", "lat_avg", "lat_min", "lat_max",
+            "ping_samples", "history", "geo", "last_check", "score",
+            "udp", "xudp", "tfo", "tls", "source"
+        }
+
         stats = []
         for idx, (src, is_url) in enumerate(self.tasks):
             if self.stop_flag.is_set(): break
@@ -178,13 +199,13 @@ class SearchWorker(QThread):
                             if srv and port:
                                 slug = _make_slug(f"{srv}:{port}")
                                 proxies_map[slug] = {
-                                    "type": p.get("type", "unknown"), "ip": str(srv), "port": int(port),
+                                    "type": p.get("type", "-"), "ip": str(srv), "port": int(port),
                                     "uuid": p.get("uuid"), "password": p.get("password"),
                                     "cipher": p.get("cipher"), "network": p.get("network", "tcp"),
                                     "tls": bool(p.get("tls")), "udp": bool(p.get("udp", True)),
                                     "alterId": int(p.get("alterId", 0)), "sni": p.get("sni"),
                                     "ws-opts": p.get("ws-opts"), "skip-cert-verify": p.get("skip-cert-verify"),
-                                    "provider": src.split('/')[-1].split('.')[0] if is_url else Path(src).stem,
+                                    "provider": _extract_provider(src, is_url),
                                     "status": "pending", "score": 0
                                 }
                     except Exception as e:
@@ -207,7 +228,8 @@ class SearchWorker(QThread):
                     raw = f"{raw[0]}:{raw[1]}" if len(raw)==2 else slug
                     if raw in self.black: blk += 1; continue
                     if raw in self.dead: dead_s += 1; continue
-                    if slug in db: dup += 1; continue
+
+                    # 1. Парсим patch заранее, если он ещё None
                     if patch is None:
                         if raw.startswith(("vmess://", "ss://", "trojan://")):
                             p = parse_uri_line(raw)
@@ -215,11 +237,34 @@ class SearchWorker(QThread):
                         else:
                             m = IP_PORT_RE.match(raw)
                             patch = {"type": _extract_type(raw), "status": "pending", "score": 0,
-                            "ip": m.group(1) if m else None, "port": int(m.group(2)) if m else None}
-                    patch["source"] = src
-                    patch["last_check"] = datetime.now().isoformat()
+                                     "ip": m.group(1) if m else None, "port": int(m.group(2)) if m else None}
+                        patch["provider"] = _extract_provider(src, is_url)
+                        patch["source"] = src
+                        patch["last_check"] = datetime.now().isoformat()
+
+                    # 2. Проверка на дубль / инкрементальное обогащение
+                    if slug in db:
+                        existing = db[slug]
+                        enrich = {}
+                        for k, v in patch.items():
+                            if k in PROTECTED: continue
+                            # 🔀 Специальная защита type: не перезаписываем, если уже есть конкретный тип
+                            if k == "type" and existing.get("type") not in (None, "", "-"):
+                                continue
+                            # Обогащаем только если новое значение не прочерк, а в базе пусто/прочерк
+                            if v is not None and v != "-":
+                                curr = existing.get(k)
+                                if curr is None or curr == "" or curr == "-":
+                                    enrich[k] = v
+                        if enrich:
+                            batch[slug] = enrich
+                        dup += 1
+                        continue
+
+                    # 3. Новая запись
                     batch[slug] = patch
                     new += 1
+
                 if batch: batch_update_proxy(batch)
                 stats.append({"src": src, "new": new, "dup": dup, "blk": blk, "dead": dead_s})
                 self.row_done.emit(idx, new, dup, blk, dead_s)
@@ -274,13 +319,13 @@ class ProxyManagerWidget(QWidget):
         self.btn_search = QPushButton("🔍 Поиск"); self.btn_stop = QPushButton("🛑 Стоп")
         self.btn_clear = QPushButton("🗑️ Очистить"); self.btn_working = QPushButton("⭐ Рабочие URL")
         self.btn_html = QPushButton("*Поиск HTML*")
-        self.btn_grab = QPushButton("🕸️ Забрать ссылки")  # 🔀 НОВАЯ КНОПКА
+        self.btn_grab = QPushButton("🕸️ Забрать ссылки")
         self.btn_stop.setEnabled(False)
         for btn in [self.btn_search, self.btn_stop, self.btn_clear, self.btn_working, self.btn_html, self.btn_grab]:
             btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed); bot.addWidget(btn)
         lay.addLayout(bot)
 
-        self.lbl = QLabel("🟡 Готово. v2.0.3 (Grab Links)"); lay.addWidget(self.lbl)
+        self.lbl = QLabel("🟡 Готово. v2.0.5 (Safe Type)"); lay.addWidget(self.lbl)
 
         self.btn_file.clicked.connect(self._pick_file)
         self.btn_paste.clicked.connect(lambda: self.inp.setText(QApplication.clipboard().text().strip()))
@@ -290,7 +335,7 @@ class ProxyManagerWidget(QWidget):
         self.btn_clear.clicked.connect(self._clear)
         self.btn_working.clicked.connect(self._load_working)
         self.btn_html.clicked.connect(self._start_html_search)
-        self.btn_grab.clicked.connect(self._grab_links)  # 🔀 КОННЕКТ НОВОЙ КНОПКИ
+        self.btn_grab.clicked.connect(self._grab_links)
 
     def _add_source(self, path=None):
         src = path or self.inp.text().strip()
@@ -364,11 +409,10 @@ class ProxyManagerWidget(QWidget):
         self._browser.activateWindow()
         self.lbl.setText(f"🌐 Открыт поиск по: {query}")
 
-    def _grab_links(self):  # 🔀 ЛОГИКА ЗАБОРА ССЫЛОК
+    def _grab_links(self):
         if not hasattr(self, "_browser"):
             self.lbl.setText("⚠️ Сначала открой поиск (*Поиск HTML*)")
             return
-        # Простой JS для сбора всех href со страницы
         js_code = """
         (function() {
             var links = [];
@@ -379,20 +423,18 @@ class ProxyManagerWidget(QWidget):
         """
         self._browser.page().runJavaScript(js_code, self._on_links_received)
 
-    def _on_links_received(self, urls):  # 🔀 ОБРАБОТКА РЕЗУЛЬТАТА
+    def _on_links_received(self, urls):
         if not urls or not isinstance(urls, list):
             self.lbl.setText("⚠️ Ссылки не найдены или страница не загружена")
             return
         added = 0
         for u in urls:
-            # Распаковка Google-редиректов: /url?q=REAL_URL&sa=...
             if '/url?' in u:
                 try:
                     parsed = urllib.parse.urlparse(u)
                     qs = urllib.parse.parse_qs(parsed.query)
                     if 'url' in qs: u = qs['url'][0]
                 except: pass
-            # Базовая очистка мусора (внутренние ссылки, скрипты, якоря)
             u = u.strip()
             if not u.startswith(('http://', 'https://')): continue
             if any(b in u for b in ('google.com/search', 'accounts.google', 'policies.google', 'support.google')): continue
@@ -417,5 +459,5 @@ class ProxyManagerWidget(QWidget):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     w = ProxyManagerWidget(); w.resize(850, 420)
-    w.setWindowTitle("Proxy Manager v2.0.3 (Grab Links)")
+    w.setWindowTitle("Proxy Manager v2.0.5 (Safe Type)")
     w.show(); sys.exit(app.exec())

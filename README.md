@@ -3,45 +3,48 @@
 Приложение для управления прокси-подписками и агрегации прокси-листов в экосистеме Mihomo.
 
 ## 🧩 Статус модулей
-| Модуль | Версия | Статус |
-|--------|--------|--------|
-| proxy_manager_module.py | v2.0.1 | ✅ DB-First, batch-запись, автодетект форматов |
-| proxy_selector.py | v0.4.1 | ✅ UI-рефакторинг, фильтрация по колонкам, Safe-Write детекция типов, умный экспорт YAML
-| proxy_inspector.py | v0.14.1 | 🔄 Миграция на core/db_proxy |
-| settings_manager.py | — | 📋 В плане |
-| yaml_sources_manager.py | v3.6.0 | ⛔ Deprecated (логика перенесена) |
-| core/db_proxy.py | v0.1.0 | ✅ Единый слой данных |
+| Модуль | Версия | Роль |
+|--------|--------|------|
+| main_window.py | v1.0.0-dev | Оркестратор вкладок, статус-бар, stop_flag, шина сигналов |
+| proxy_manager.py | v2.0.5 | Ingress-агрегатор, HTML-grab, Safe-Enrichment, защита runtime-полей |
+| proxy_selector.py | v0.7.0 | Верификация (3 режима), GEO-batch, фильтрация колонок, экспорт YAML |
+| proxy_inspector.py | v0.17.0 | Live-мониторинг сессий, GEO-diff, пинг-история, статус по трафику |
+| core/db_proxy.py | v0.2.0 | Единый слой БД: атомарная запись, кэш, batch, fallback |
+| core/gui_utils.py | v1.0.0 | Переиспользуемые UI-компоненты (ColumnFilterDialog) |
 
 ## 📁 Структура проекта
 
 Repo/
-├── proxy_manager.py          ✅ Агрегатор источников (ingress), HTML-поиск, Grab Links
-├── proxy_selector.py         ✅ Интерактивная верификация: 3 режима, GEO-batch, усреднение пинга
-├── proxy_inspector.py        🔄 Live-мониторинг + инспектор (миграция на core/db_proxy)
-├── settings_manager.py       📋 В плане: управление расписанием, кулдауны, автоочистка
+├── main_window.py            ✅ Оркестратор (QTabWidget + статус-бар)
+├── proxy_manager.py          ✅ Агрегатор источников
+├── proxy_selector.py         ✅ Верификация и экспорт
+├── proxy_inspector.py        ✅ Мониторинг сессий
 ├── core/
-│   └── db_proxy.py           ✅ Единый шлюз данных: атомарная запись, кэш, fallback, batch-операции
-├── assets/
-│   └── flags/*.svg           ✅ Векторные флаги (280+ стран) для UI
+│   ├── db_proxy.py           ✅ Слой данных (master_proxy_db.json)
+│   └── gui_utils.py          ✅ UI-утилиты (фильтры, диалоги)
+├── assets/flags/             ✅ SVG-флаги (280+)
 ├── docs/
 │   ├── CHANGELOG.md          ✅ История версий
-│   └── PROJECT_MANIFEST.md   ✅ Архитектурная памятка, контракты модулей
+│   └── PROJECT_MANIFEST.md   ✅ Контракты и архитектура
 ├── README.md                 ✅ Этот файл
-├── .gitignore                ✅ Исключает рантайм-данные из репо
-├── .git/                     ✅ Git-данные
-└── (игнорируется .gitignore)
-    ├── proxy/                ❌ master_proxy_db.json, кэш, black.txt, dead.txt (рантайм)
-    ├── generated/            ❌ cleaned-proxies.yaml, mihomo-pool.yaml (артефакты)
-    └── Sources/*.json        ❌ пользовательские реестры (sources_registry.json и др.)
+├── .gitignore                ✅ Исключает рантайм-данные
+└── (игнорируется)
+    ├── proxy/                ❌ master_proxy_db.json, black.txt, dead.txt
+    ├── generated/            ❌ YAML-экспорты, артефакты
+    └── Sources/              ❌ Реестры источников
     
-## Запуск
+## 🛠️ Запуск
 
-Зависимости:
-  pip install pyyaml requests PyQt6
+# Зависимости
+pip install pyyaml requests PyQt6 PyQt6-WebEngine
 
-Запуск модулей:
-  python proxy_manager_module.py
-  python yaml_sources_manager.py
+# Запуск единого приложения
+python main_window.py
+
+# Отдельные модули (только для отладки)
+python proxy_manager.py
+python proxy_selector.py
+python proxy_inspector.py
 
 ## Git-воркфлоу
 
