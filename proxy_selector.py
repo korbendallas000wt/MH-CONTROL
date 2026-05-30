@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """
-proxy_selector.py v0.7.0 (UI Refactor + Overwrite Toggle + Unified Disable)
-✅ ColumnFilterDialog импортируется из core.gui_utils.py
-✅ Чекбокс "Перезапись" вынесен в строку статуса (рядом с lbl)
-✅ Кнопки внизу растянуты на всю ширину
-✅ При запуске проверки блокируются ВСЕ кнопки управления (верхние и нижние), кроме "Стоп"
-✅ Колонки: Статус, Имя, Тип, GEO..., Пинг, Источник, Опции, Порт, IPv4
-✅ Логика Overwrite: снят = только пустые поля, отмечен = полная перезапись
+proxy_selector.py v0.7.1 (Safe created_at + Preserve Filters + Date Column)
+✅ 1. Защита поля created_at от перезаписи в _safe_patch
+✅ 2. Сохранение фильтров и выделения после проверки (_apply_filters вместо _refresh)
+✅ 3. Добавлена колонка "📅 Дата" (width=110)
+✅ 4. Рендер даты YYYY-MM-DD в таблице и при обновлениях
 """
 import sys, json, socket, re, requests, threading, yaml, time
 from pathlib import Path
@@ -38,7 +36,6 @@ DIR_GEN = BASE_DIR / "generated"
 DIR_GEN.mkdir(parents=True, exist_ok=True)
 FILE_EXPORT = DIR_GEN / "custom-preset.yaml"
 IP_PORT_RE = re.compile(r'(\d{1,3}(?:\.\d{1,3}){3})[:\s]+(\d{2,5})')
-
 VALID_MIHOMO_TYPES = {'http', 'socks5', 'ss', 'vmess', 'trojan', 'vless', 'ssr', 'snell', 'tuic', 'hysteria2', 'hysteria', 'direct', 'reject'}
 
 class SortableItem(QTableWidgetItem):
@@ -86,6 +83,7 @@ class VerificationWorker(QThread):
         meta = self.db.get(slug, {})
         filtered = {}
         for k, v in patch.items():
+            if k == "created_at": continue  # ✅ ЗАЩИТА ОТ ПЕРЕЗАПИСИ
             old = meta.get(k)
             if old in self.empty_vals:
                 filtered[k] = v
@@ -123,21 +121,19 @@ class VerificationWorker(QThread):
             except Exception:
                 patch["status"] = "dead"; patch["latency"] = None
                 with self.stats_lock: self.stats["dead"] += 1
-
             if not meta.get("geo", {}).get("country"):
                 try:
                     r = requests.get(f"http://ip-api.com/json/{ip}", timeout=3)
                     if r.status_code == 200 and r.json().get("status") == "success":
                         g = r.json()
                         patch["geo"] = {"country": g["country"], "city": g["city"], "code": g["countryCode"],
-                                        "region": g.get("regionName"), "org": g.get("org"),
-                                        "asn": g.get("as", "").split(" ")[0] if g.get("as") else None}
+                                      "region": g.get("regionName"), "org": g.get("org"),
+                                      "asn": g.get("as", "").split(" ")[0] if g.get("as") else None}
                         with self.stats_lock: self.stats["geo_ok"] += 1
                     else:
                         with self.stats_lock: self.stats["geo_fail"] += 1
                 except Exception:
                     with self.stats_lock: self.stats["geo_fail"] += 1
-
             try:
                 start = time.time()
                 requests.get("http://gstatic.com/generate_204", proxies={"http": f"http://{ip}:{port}"}, timeout=2)
@@ -153,11 +149,9 @@ class VerificationWorker(QThread):
                 with self.stats_lock: self.stats["checked"] += 1
             except Exception:
                 patch["latency"] = 9999
-
             safe_p = self._safe_patch(slug, patch)
             if safe_p: return slug, safe_p
             return None
-
         with ThreadPoolExecutor(max_workers=16) as ex:
             futs = {ex.submit(verify_proxy, s): s for s in self.candidates}
             for i, f in enumerate(as_completed(futs), 1):
@@ -184,7 +178,6 @@ class VerificationWorker(QThread):
             if safe_p:
                 self.proxy_updated.emit(slug, safe_p)
                 with self.stats_lock: self.stats["typed"] += 1
-
         with ThreadPoolExecutor(max_workers=20) as ex:
             futs = [ex.submit(detect_type, s) for s in self.candidates]
             for i, f in enumerate(as_completed(futs), 1):
@@ -211,8 +204,8 @@ class VerificationWorker(QThread):
                 if n >= 50: n = 0; avg = latency
                 else: n += 1
                 patch = {"latency": latency, "latency_avg": round(new_avg, 1),
-                         "latency_min": min(meta.get("latency_min", 9999), latency),
-                         "latency_max": max(meta.get("latency_max", 0), latency), "ping_samples": n}
+                          "latency_min": min(meta.get("latency_min", 9999), latency),
+                          "latency_max": max(meta.get("latency_max", 0), latency), "ping_samples": n}
                 safe_p = self._safe_patch(slug, patch)
                 if safe_p:
                     self.proxy_updated.emit(slug, safe_p)
@@ -246,14 +239,14 @@ class VerificationWorker(QThread):
                     res = results[idx]; patch = {}
                     if res.get("status") == "success":
                         patch["geo"] = {"country": res["country"], "city": res["city"], "code": res["countryCode"],
-                                        "region": res.get("regionName"), "org": res.get("org"),
-                                        "asn": res.get("as", "").split(" ")[0] if res.get("as") else None}
+                                      "region": res.get("regionName"), "org": res.get("org"),
+                                      "asn": res.get("as", "").split(" ")[0] if res.get("as") else None}
                     else:
                         with self.stats_lock: self.stats["geo_fail"] += 1
                     for slug in ip_to_slugs.get(ip, []):
                         safe_p = self._safe_patch(slug, patch)
                         if safe_p: self.proxy_updated.emit(slug, safe_p)
-                        with self.stats_lock: self.stats["geo_ok"] += 1
+                    with self.stats_lock: self.stats["geo_ok"] += 1
             except Exception as e:
                 self.error.emit(f"⚠️ GEO batch: {str(e)[:30]}")
                 with self.stats_lock: self.stats["geo_fail"] += len(chunk)
@@ -278,8 +271,6 @@ class ProxySelectorWidget(QWidget):
 
     def _init_ui(self):
         lay = QVBoxLayout(self); lay.setContentsMargins(10,10,10,10); lay.setSpacing(8)
-
-        # TOP BUTTONS
         top_btns = QHBoxLayout()
         self.btn_refresh = QPushButton("🔄 Обновить")
         self.btn_select_all = QPushButton("⭐ Все")
@@ -291,11 +282,11 @@ class ProxySelectorWidget(QWidget):
             top_btns.addWidget(b)
         lay.addLayout(top_btns)
 
-        # TABLE
         self.tbl = QTableWidget()
-        cols = ["Статус", "Имя/Slug", "Тип", "Страна", "Город", "Регион", "Организация", "ASN", "Пинг", "Среднее", "Источник", "Опции", "Порт", "IPv4"]
+        # ✅ ДОБАВЛЕНА КОЛОНКА "📅 Дата"
+        cols = ["Статус", "Имя/Slug", "Тип", "Страна", "Город", "Регион", "Организация", "ASN", "Пинг", "Среднее", "Источник", "Опции", "Порт", "IPv4", "📅 Дата"]
         self.tbl.setColumnCount(len(cols)); self.tbl.setHorizontalHeaderLabels(cols)
-        widths = [80, 150, 65, 80, 90, 90, 100, 70, 60, 70, 110, 85, 55, 110]
+        widths = [80, 150, 65, 80, 90, 90, 100, 70, 60, 70, 110, 85, 55, 110, 110]
         for i, w in enumerate(widths): self.tbl.setColumnWidth(i, w)
         self.tbl.setSortingEnabled(True); self.tbl.setAlternatingRowColors(True)
         self.tbl.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -304,7 +295,6 @@ class ProxySelectorWidget(QWidget):
         self.tbl.horizontalHeader().customContextMenuRequested.connect(self._on_header_context_menu)
         lay.addWidget(self.tbl)
 
-        # BOTTOM BUTTONS
         bot_btns = QHBoxLayout()
         self.btn_verify = QPushButton("📞 Проверить")
         self.btn_geo = QPushButton("🌍 Проверить ГЕО")
@@ -317,7 +307,6 @@ class ProxySelectorWidget(QWidget):
             bot_btns.addWidget(b)
         lay.addLayout(bot_btns)
 
-        # STATUS BAR + CHECKBOX
         status_lay = QHBoxLayout()
         self.lbl = QLabel("🟡 Ожидание данных...")
         self.chk_overwrite = QCheckBox("Перезапись")
@@ -326,7 +315,6 @@ class ProxySelectorWidget(QWidget):
         status_lay.addWidget(self.chk_overwrite)
         lay.addLayout(status_lay)
 
-        # CONNECTIONS
         self.btn_refresh.clicked.connect(self._refresh)
         self.btn_select_all.clicked.connect(self.tbl.selectAll)
         self.btn_clear_sel.clicked.connect(self.tbl.clearSelection)
@@ -376,27 +364,16 @@ class ProxySelectorWidget(QWidget):
                 else: val = "—"
                 if val not in allowed: skip_col = True; break
             if skip_col: continue
-
             self.tbl.insertRow(row)
-            # 0: Статус
-            st = d.get("status","unknown")
-            s_item = SortableItem(st)
-            if st == "alive": s_item.setForeground(QBrush(QColor("#27ae60")))
-            elif st in ("dead","fail"): s_item.setForeground(QBrush(QColor("#c0392b")))
-            elif st == "checking": s_item.setForeground(QBrush(QColor("#2980b9")))
-            self.tbl.setItem(row, 0, s_item)
-            # 1: Slug
+            self.tbl.setItem(row, 0, SortableItem(d.get("status","unknown")))
             self.tbl.setItem(row, 1, SortableItem(slug))
-            # 2: Тип
             self.tbl.setItem(row, 2, SortableItem(d.get("type") or "—"))
-            # 3-7: GEO
             self.tbl.setItem(row, 3, SortableItem(geo.get("country","—")))
             self.tbl.setItem(row, 4, SortableItem(geo.get("city","—")))
             self.tbl.setItem(row, 5, SortableItem(geo.get("region","—")))
             self.tbl.setItem(row, 6, SortableItem(geo.get("org","—")))
             asn = geo.get("asn")
             self.tbl.setItem(row, 7, SortableItem(f"AS{asn}" if asn else "—", asn if isinstance(asn, int) else 0))
-            # 8-9: Пинг
             lat = d.get("latency")
             p_item = SortableItem(str(lat) if lat is not None else "—", lat if lat is not None else 0)
             if lat is not None: self._color_ping(p_item, lat)
@@ -405,16 +382,12 @@ class ProxySelectorWidget(QWidget):
             avg_item = SortableItem(str(avg) if avg != "—" else "—", avg if avg != "—" else 0)
             if avg != "—": self._color_ping(avg_item, avg)
             self.tbl.setItem(row, 9, avg_item)
-            # 10: Источник
             self.tbl.setItem(row, 10, SortableItem(d.get("provider") or "—"))
-            # 11: Опции
             opts = " ".join(filter(None, ["🌊UDP" if d.get("udp") else "", "🌀XUDP" if d.get("xudp") else "", "🔥TFO" if d.get("tfo") else ""])) or "—"
             self.tbl.setItem(row, 11, SortableItem(opts))
-            # 12: Порт
             self.tbl.setItem(row, 12, SortableItem(str(d.get("port") or "—"), d.get("port") or 0))
-            # 13: IPv4
             self.tbl.setItem(row, 13, SortableItem(d.get("ip") or "—"))
-
+            self.tbl.setItem(row, 14, SortableItem(d.get("created_at", "—")[:10]))  # ✅ РЕНДЕР ДАТЫ
             self.slug_to_row[slug] = row; row += 1
         self.tbl.setSortingEnabled(True)
         self.lbl.setText(f"📊 Показано: {row} из {len(self.db)}")
@@ -422,17 +395,12 @@ class ProxySelectorWidget(QWidget):
     def _start_verification(self, mode: str):
         if self.worker and self.worker.isRunning(): return
         self.stop_flag.clear(); self.pending_updates.clear()
-
         rows = [i.row() for i in self.tbl.selectionModel().selectedRows()]
         if rows: candidates = [self.tbl.item(r, 1).text() for r in rows if self.tbl.item(r, 1)]
         else: candidates = list(self.slug_to_row.keys())
-
         if not candidates: self.lbl.setText("📭 Нет кандидатов"); return
-
-        # Блокируем все контролы кроме Стоп
         for b in self.top_ctrl_buttons + self.bottom_ctrl_buttons: b.setEnabled(False)
         self.btn_stop.setEnabled(True); self.lbl.setText("⏳ Запуск...")
-
         self.worker = VerificationWorker(dict(self.db), candidates, mode, self.stop_flag, self.chk_overwrite.isChecked())
         self.worker.proxy_updated.connect(self._on_proxy_updated)
         self.worker.progress.connect(lambda m,c,t: self.lbl.setText(f"{m} ({c}/{t})"))
@@ -444,7 +412,6 @@ class ProxySelectorWidget(QWidget):
         if slug in self.db: self.db[slug].update(patch)
         self.pending_updates.append((slug, patch))
         if len(self.pending_updates) > 50: self._flush_db()
-
         if slug in self.slug_to_row:
             row = self.slug_to_row[slug]
             if "status" in patch:
@@ -475,6 +442,8 @@ class ProxySelectorWidget(QWidget):
                 self.tbl.setItem(row, 11, SortableItem(opts))
             if "port" in patch: self.tbl.setItem(row, 12, SortableItem(str(patch["port"]), patch["port"]))
             if "ip" in patch: self.tbl.setItem(row, 13, SortableItem(patch["ip"]))
+            if "created_at" in patch:  # ✅ РЕНДЕР ОБНОВЛЕНИЯ ДАТЫ
+                self.tbl.setItem(row, 14, SortableItem(patch["created_at"][:10]))
 
     def _flush_db(self):
         if not self.pending_updates: return
@@ -491,7 +460,7 @@ class ProxySelectorWidget(QWidget):
         for b in self.top_ctrl_buttons + self.bottom_ctrl_buttons: b.setEnabled(True)
         self.btn_stop.setEnabled(False)
         msg = f"✅ Завершено: {stats['checked']} пинг, {stats['alive']} alive, {stats['geo_ok']} GEO, {stats['typed']} тип, ⚠️ {stats['errors']}"
-        self.lbl.setText(msg); self._refresh()
+        self.lbl.setText(msg); self._apply_filters()  # ✅ СОХРАНЕНИЕ ФИЛЬТРОВ
 
     def _color_ping(self, item, val):
         try:
@@ -533,5 +502,5 @@ class ProxySelectorWidget(QWidget):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     w = ProxySelectorWidget(); w.resize(1250, 600)
-    w.setWindowTitle("Proxy Selector v0.7.0 (Refactored UI)"); w.show()
+    w.setWindowTitle("Proxy Selector v0.7.1 (Safe Date + Filter Keep)"); w.show()
     sys.exit(app.exec())

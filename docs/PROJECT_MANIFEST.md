@@ -5,18 +5,19 @@
 Модульное приложение на PyQt6 для управления Mihomo (Clash Meta) на Manjaro Linux.
 Агрегирует прокси, управляет подписками, настраивает правила и мониторит трафик через единый GUI с вкладками.
 
-АРХИТЕКТУРА (оболочка + модули + ядро):
-1. main_window.py [✅ v1.0.2] — Диспетчер. Только импорт, лейаут, сигналы, closeEvent. Панель управления в QStatusBar: systemctl --user + TCP-мониторинг.
-2. proxy_manager.py [✅ v2.0.5] — Агрегатор. Парсинг источников, инкрементальное обогащение, защита runtime-полей.
-3. proxy_selector.py [✅ v0.7.0] — Верификация. 3 режима, GEO-batch, ColumnFilterDialog, экспорт с валидацией типов.
-4. proxy_inspector.py [✅ v0.17.0] — Мониторинг. Поллер /connections, GEO-diff с подсветкой, тултип истории пинга.
+АРХИТЕКТУРА (оркестратор + модули + ядро):
+1. main_window.py [✅ v1.0.3] — Диспетчер. Маршрутизация сигналов: monitor.inspect_requested → inspector.load_proxy(), inspector.back_requested → monitor. Изолированные stop_flag.
+2. proxy_manager.py [✅ v2.0.5] — Агрегатор. Парсинг источников, Safe-Enrichment, запись только новых/пустых полей.
+3. proxy_selector.py [✅ v0.7.0] — Верификация. 3 режима, GEO-batch, фильтрация колонок, экспорт с gatekeeper типов.
+4. proxy_monitor.py [✅ v0.1.0] — Монитор. Поллер /connections, таблица сессий, сортировка/фильтрация, контекстное меню хостов → сигнал inspect_requested(slug).
+5. proxy_inspector.py [✅ v0.18.0] — Инспектор. Детальный анализ: пинг (on-demand), GEO (ip-api.com), история, флаги. Вход: load_proxy(slug). Выход: сигнал back_requested.
 ЯДРО:
-- core/db_proxy.py [✅ v0.2.0] — Единый шлюз: атомарная запись, потокобезопасный кэш, batch-патчи, reset_cache().
-- core/gui_utils.py [✅ v1.0.0] — Переиспользуемые компоненты: ColumnFilterDialog, SortableItem.
+- core/db_proxy.py [✅ v0.2.0] — Единый шлюз данных. Атомарная запись, потокобезопасный кэш, batch-патчи, reset_cache().
+- core/proxy_utils.py [✅ v0.1.0] — Переиспользуемые утилиты: _fmt_bytes, _fmt_duration, HOST_CHECK_SERVICES, IGNORE_NAMES.
 КОНТРАКТЫ:
 - Все модули читают/пишут только через core/db_proxy. Прямой доступ к master_proxy_db.json запрещён.
-- main_window управляет жизненным циклом: closeEvent → stop_flag для всех воркеров.
-- Кросс-таб шина: pyqtSignal (заглушка) для будущей синхронизации БД между вкладками.
+- Сигналы: inspect_requested(str) → загрузка в инспектор, back_requested() → возврат в монитор.
+- Потокобезопасность: каждый виджет управляет своим threading.Event(), нет общей памяти между потоками.
 
 ОБЩИЕ КОНТРАКТЫ И ПУТИ:
 - Mihomo конфиг: ~/.config/mihomo/config.yaml
