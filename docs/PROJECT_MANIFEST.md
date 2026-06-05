@@ -5,19 +5,22 @@
 Модульное приложение на PyQt6 для управления Mihomo (Clash Meta) на Manjaro Linux.
 Агрегирует прокси, управляет подписками, настраивает правила и мониторит трафик через единый GUI с вкладками.
 
-АРХИТЕКТУРА (оркестратор + модули + ядро):
-1. main_window.py [✅ v1.0.3] — Диспетчер. Маршрутизация сигналов: monitor.inspect_requested → inspector.load_proxy(), inspector.back_requested → monitor. Изолированные stop_flag.
-2. proxy_manager.py [✅ v2.0.5] — Агрегатор. Парсинг источников, Safe-Enrichment, запись только новых/пустых полей.
-3. proxy_selector.py [✅ v0.7.0] — Верификация. 3 режима, GEO-batch, фильтрация колонок, экспорт с gatekeeper типов.
-4. proxy_monitor.py [✅ v0.1.0] — Монитор. Поллер /connections, таблица сессий, сортировка/фильтрация, контекстное меню хостов → сигнал inspect_requested(slug).
-5. proxy_inspector.py [✅ v0.18.0] — Инспектор. Детальный анализ: пинг (on-demand), GEO (ip-api.com), история, флаги. Вход: load_proxy(slug). Выход: сигнал back_requested.
+АРХИТЕКТУРА (оркестратор + 4 UI-модуля + ядро):
+1. main_window.py [✅ v1.0.3] — Диспетчер. Только импорт, лейаут, pyqtSignal-маршрутизация, closeEvent. Без бизнес-логики.
+2. proxy_manager.py [✅ v2.1.0] — Агрегатор. Парсинг, скрытый QWebEngineView, инкрементальное обогащение, защита PROTECTED-полей.
+3. proxy_selector.py [✅ v0.9.3] — Верификация. 4 режима проверок, ColumnFilterDialog, GEO-batch, Safe-Write/Overwrite, экспорт с gatekeeper.
+4. proxy_monitor.py [✅ v0.2.0] — Монитор. Поллер /connections, zombie-фильтр, двойной клик → inspect_requested(slug).
+5. proxy_inspector.py [✅ v0.22.3] — Инспектор. Детальный анализ, functools.partial для потоков, 4-колоночная таблица, GEO-diff, back_requested.
 ЯДРО:
 - core/db_proxy.py [✅ v0.2.0] — Единый шлюз данных. Атомарная запись, потокобезопасный кэш, batch-патчи, reset_cache().
-- core/proxy_utils.py [✅ v0.1.0] — Переиспользуемые утилиты: _fmt_bytes, _fmt_duration, HOST_CHECK_SERVICES, IGNORE_NAMES.
+- core/proxy_utils.py [✅ v0.2.0] — APIClient (retry, timeout, proxies=None), утилиты _fmt_*, списки игнора.
+- core/gui_utils.py [✅ v0.2.1] — ColumnFilterDialog, SortableItem, animate_test_cell.
+- core/path_manager.py [✅ v1.0.0] — resolve(), автопоиск бинарника/конфига, кэш путей.
 КОНТРАКТЫ:
-- Все модули читают/пишут только через core/db_proxy. Прямой доступ к master_proxy_db.json запрещён.
-- Сигналы: inspect_requested(str) → загрузка в инспектор, back_requested() → возврат в монитор.
-- Потокобезопасность: каждый виджет управляет своим threading.Event(), нет общей памяти между потоками.
+- Данные: Все модули читают/пишут только через core/db_proxy. Прямой доступ к JSON запрещён.
+- Сеть: Все запросы к 127.0.0.1:9090 и ip-api.com идут через APIClient. Сырые requests/socket запрещены в UI-модулях.
+- Сигналы: inspect_requested(str) → load_proxy(slug) | back_requested() → setCurrentIndex(_last_tab).
+- Потоки: Каждый виджет управляет своим threading.Event(). Глобального stop_flag нет.
 
 ОБЩИЕ КОНТРАКТЫ И ПУТИ:
 - Mihomo конфиг: ~/.config/mihomo/config.yaml

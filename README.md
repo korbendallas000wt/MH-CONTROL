@@ -5,24 +5,28 @@
 ## 🧩 Статус модулей
 | Модуль | Версия | Роль |
 |--------|--------|------|
-| main_window.py | v1.0.3 | ✅ Оркестратор, маршрутизация сигналов, панель управления Mihomo |
-| proxy_manager.py | v2.0.5 | ✅ Ingress-агрегатор, инкрементальное обогащение, защита runtime-полей |
-| proxy_selector.py | v0.7.0 | ✅ Верификация, фильтрация колонок, умный экспорт YAML |
-| proxy_monitor.py | v0.1.0 | ✅ Монитор соединений: поллер, сортировка, контекстное меню, сигнал inspect |
-| proxy_inspector.py | v0.18.0 | ✅ Детальный анализ: пинг, GEO, история, флаги, сигнал back |
-| core/db_proxy.py | v0.2.0 | ✅ Единый слой БД: атомарная запись, кэш, batch, fallback |
-| core/proxy_utils.py | v0.1.0 | ✅ Переиспользуемые утилиты: форматирование, сервисы, игнор-списки |
+| main_window.py | v1.0.3 | Оркестратор вкладок, сигнальная маршрутизация, панель Mihomo |
+| proxy_manager.py | v2.1.0 | Агрегатор источников, скрытый авто-граб, защита runtime-полей |
+| proxy_selector.py | v0.9.3 | Верификация (4 режима), умные фильтры, GEO-batch, экспорт YAML |
+| proxy_monitor.py | v0.2.0 | Live-таблица соединений, zombie-фильтр, двойной клик → инспектор |
+| proxy_inspector.py | v0.22.3 | Детальный анализ, functools.partial фикс, GEO-diff, тесты по строкам |
+| core/db_proxy.py | v0.2.0 | Единый слой БД: атомарная запись, кэш, batch, fallback |
+| core/proxy_utils.py | v0.2.0 | APIClient (Mihomo/GEO), форматирование, игнор-списки |
+| core/gui_utils.py | v0.2.1 | ColumnFilterDialog, animate_test_cell, SortableItem |
+| core/path_manager.py | v1.0.0 | Автопоиск Mihomo, валидация путей, кэш settings.json |
 
 ## 📁 Структура проекта
-
 Repo/
-├── main_window.py            ✅ Оркестратор (QTabWidget + статус-бар)
-├── proxy_manager.py          ✅ Агрегатор источников
-├── proxy_selector.py         ✅ Верификация и экспорт
-├── proxy_inspector.py        ✅ Мониторинг сессий
+├── main_window.py            ✅ Оркестратор (QTabWidget + сигналы + статус-бар)
+├── proxy_manager.py          ✅ Агрегатор источников (скрытый граб, safe-enrich)
+├── proxy_selector.py         ✅ Верификация и экспорт (4 режима, умные фильтры)
+├── proxy_monitor.py          ✅ Live-мониторинг соединений
+├── proxy_inspector.py        ✅ Детальный анализ нод (GEO, пинг, флаги)
 ├── core/
 │   ├── db_proxy.py           ✅ Слой данных (master_proxy_db.json)
-│   └── gui_utils.py          ✅ UI-утилиты (фильтры, диалоги)
+│   ├── proxy_utils.py        ✅ APIClient + утилиты форматирования
+│   ├── gui_utils.py          ✅ UI-компоненты (фильтры, анимации)
+│   └── path_manager.py       ✅ Автопоиск путей и конфиг Mihomo
 ├── assets/flags/             ✅ SVG-флаги (280+)
 ├── docs/
 │   ├── CHANGELOG.md          ✅ История версий
@@ -32,7 +36,7 @@ Repo/
 └── (игнорируется)
     ├── proxy/                ❌ master_proxy_db.json, black.txt, dead.txt
     ├── generated/            ❌ YAML-экспорты, артефакты
-    └── Sources/              ❌ Реестры источников
+    └── Sources/              ❌ Реестры источников, settings.json
     
 ## 🛠️ Запуск
 
