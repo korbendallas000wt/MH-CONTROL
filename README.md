@@ -5,15 +5,15 @@
 ## 🧩 Статус модулей
 | Модуль | Версия | Роль |
 |--------|--------|------|
-| main_window.py | v1.0.3 | Оркестратор вкладок, сигнальная маршрутизация, панель Mihomo |
-| proxy_manager.py | v2.1.0 | Агрегатор источников, скрытый авто-граб, защита runtime-полей |
+| main_window.py | v1.0.6 | Оркестратор, LoadingSplash, асинхронный старт, маршрутизация |
+| proxy_sources.py | v2.1.0 | SRP-агрегатор источников, скрытый граб, инкрементальное обогащение |
 | proxy_selector.py | v0.9.3 | Верификация (4 режима), умные фильтры, GEO-batch, экспорт YAML |
 | proxy_monitor.py | v0.2.0 | Live-таблица соединений, zombie-фильтр, двойной клик → инспектор |
-| proxy_inspector.py | v0.22.3 | Детальный анализ, functools.partial фикс, GEO-diff, тесты по строкам |
+| proxy_inspector.py | v0.24.2 | 4-блочный UI, умные апдейты, GEO-diff, functools.partial фикс |
 | core/db_proxy.py | v0.2.0 | Единый слой БД: атомарная запись, кэш, batch, fallback |
 | core/proxy_utils.py | v0.2.0 | APIClient (Mihomo/GEO), форматирование, игнор-списки |
-| core/gui_utils.py | v0.2.1 | ColumnFilterDialog, animate_test_cell, SortableItem |
-| core/path_manager.py | v1.0.0 | Автопоиск Mihomo, валидация путей, кэш settings.json |
+| core/gui_utils.py | v0.2.1 | ColumnFilterDialog, SortableItem, animate_test_cell |
+| core/path_manager.py | v1.0.0 | Автопоиск путей, валидация, кэш settings.json |
 
 ## 📁 Структура проекта
 Repo/

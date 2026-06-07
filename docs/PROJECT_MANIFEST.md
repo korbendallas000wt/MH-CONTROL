@@ -5,12 +5,12 @@
 Модульное приложение на PyQt6 для управления Mihomo (Clash Meta) на Manjaro Linux.
 Агрегирует прокси, управляет подписками, настраивает правила и мониторит трафик через единый GUI с вкладками.
 
-АРХИТЕКТУРА (оркестратор + 4 UI-модуля + ядро):
-1. main_window.py [✅ v1.0.3] — Диспетчер. Только импорт, лейаут, pyqtSignal-маршрутизация, closeEvent. Без бизнес-логики.
-2. proxy_manager.py [✅ v2.1.0] — Агрегатор. Парсинг, скрытый QWebEngineView, инкрементальное обогащение, защита PROTECTED-полей.
+АРХИТЕКТУРА (оболочка + 4 UI-модуля + ядро):
+1. main_window.py [✅ v1.0.6] — Диспетчер. LoadingSplash, асинхронная инициализация виджетов, pyqtSignal-маршрутизация, closeEvent. Без бизнес-логики.
+2. proxy_sources.py [✅ v2.1.0] — SRP-агрегатор. Парсинг источников, скрытый QWebEngineView, инкрементальное обогащение, защита PROTECTED-полей.
 3. proxy_selector.py [✅ v0.9.3] — Верификация. 4 режима проверок, ColumnFilterDialog, GEO-batch, Safe-Write/Overwrite, экспорт с gatekeeper.
 4. proxy_monitor.py [✅ v0.2.0] — Монитор. Поллер /connections, zombie-фильтр, двойной клик → inspect_requested(slug).
-5. proxy_inspector.py [✅ v0.22.3] — Инспектор. Детальный анализ, functools.partial для потоков, 4-колоночная таблица, GEO-diff, back_requested.
+5. proxy_inspector.py [✅ v0.24.2] — Инспектор. 4x QGroupBox, нативная тема, умные апдейты (пинг/GEO/тип), GEO-diff, functools.partial для потоков.
 ЯДРО:
 - core/db_proxy.py [✅ v0.2.0] — Единый шлюз данных. Атомарная запись, потокобезопасный кэш, batch-патчи, reset_cache().
 - core/proxy_utils.py [✅ v0.2.0] — APIClient (retry, timeout, proxies=None), утилиты _fmt_*, списки игнора.
@@ -18,9 +18,9 @@
 - core/path_manager.py [✅ v1.0.0] — resolve(), автопоиск бинарника/конфига, кэш путей.
 КОНТРАКТЫ:
 - Данные: Все модули читают/пишут только через core/db_proxy. Прямой доступ к JSON запрещён.
-- Сеть: Все запросы к 127.0.0.1:9090 и ip-api.com идут через APIClient. Сырые requests/socket запрещены в UI-модулях.
+- Сеть: Все запросы к 127.0.0.1:9090 и ip-api.com идут через APIClient. Сырые requests/socket запрещены в UI.
 - Сигналы: inspect_requested(str) → load_proxy(slug) | back_requested() → setCurrentIndex(_last_tab).
-- Потоки: Каждый виджет управляет своим threading.Event(). Глобального stop_flag нет.
+- Потоки: Каждый виджет управляет своим threading.Event(). Глобального stop_flag нет. Межпоточные вызовы UI → только functools.partial / QTimer.
 
 ОБЩИЕ КОНТРАКТЫ И ПУТИ:
 - Mihomo конфиг: ~/.config/mihomo/config.yaml

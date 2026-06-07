@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
 """
-proxy_inspector.py v0.19.0 (Refactored UI: 3-col table, focused layout)
-Детальный инспектор прокси, пинг, GEO.
+proxy_inspector.py v0.24.3 | Fixed Animations + Robust Sessions + Targeted Errors
+✅ Исправлено сжатие кнопок при анимации (добавлен padding)
+✅ Убрана глобальная покраска всех кнопок в красный при ошибке
+✅ Точечная анимация для каждого типа теста (включая статус и тип)
+✅ Защищённый парсинг сессий из API Mihomo
 """
-import sys, time, threading, json, requests, re
+import sys, time, threading, json, requests, re, subprocess
+from functools import partial
+from datetime import datetime
 from pathlib import Path
-from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QPushButton,
-                             QTableWidget, QTableWidgetItem, QLabel, QHeaderView,
-                             QAbstractItemView, QSizePolicy, QFrame, QGridLayout)
+
+try: import yaml
+except ImportError: yaml = None
+
+from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
+                             QLineEdit, QPushButton, QLabel, QGroupBox, QSizePolicy)
 from PyQt6.QtCore import QThread, pyqtSignal, Qt, QTimer
-from PyQt6.QtGui import QBrush, QColor, QFont, QPainter, QPixmap
+from PyQt6.QtGui import QPainter, QPixmap
 from PyQt6.QtSvg import QSvgRenderer
 
 try:
@@ -18,121 +26,219 @@ except ImportError:
     def get_proxy(slug: str): return None
     def update_proxy(slug: str, patch: dict): pass
 
-API_BASE = "http://127.0.0.1:9090"
-API_SECRET = ""
-HEADERS_API = {"Authorization": f"Bearer {API_SECRET}"} if API_SECRET else {}
+from core.proxy_utils import APIClient
+
 BASE_DIR = Path(__file__).resolve().parent
 FLAGS_DIR = BASE_DIR / "assets" / "flags"
 
+# ============================================================================
+# 🎨 ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ UI
+# ============================================================================
 def _clean_value(v):
     if v is None: return None
     if isinstance(v, str):
         v = v.strip()
-        if v in ("—", "-", "", "None", "null"): return None
+        if v in ("—", "-", "", "None", "null", "unknown", "pending"): return None
     return v
 
-def _normalize_geo(geo: dict) -> dict:
-    if not geo: return {}
-    return {
-        "country": _clean_value(geo.get("country")),
-        "city": _clean_value(geo.get("city")),
-        "code": _clean_value(geo.get("code") or geo.get("countryCode")),
-        "region": _clean_value(geo.get("region")),
-        "org": _clean_value(geo.get("org")),
-        "asn": _clean_value(geo.get("asn"))
-    }
+def create_row(label_text: str) -> tuple[QWidget, QLabel]:
+    row = QWidget()
+    lay = QHBoxLayout(row)
+    lay.setContentsMargins(0, 2, 0, 2)
 
-def _normalize_db_data(data: dict) -> dict:
-    if not data: return {}
-    normalized = {}
-    for k, v in data.items():
-        if k == "geo": normalized[k] = _normalize_geo(v)
-        else:
-            cleaned = _clean_value(v)
-            if cleaned is not None: normalized[k] = cleaned
-    return normalized
+    lbl_name = QLabel(label_text)
+    lbl_name.setStyleSheet("font-weight: bold;")
+    lbl_name.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
 
+    lbl_val = QLabel("—")
+    lbl_val.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+    lbl_val.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+
+    lay.addWidget(lbl_name)
+    lay.addWidget(lbl_val, stretch=1)
+    return row, lbl_val
+
+def create_status_row(label_text: str) -> tuple[QWidget, QLabel, QLabel]:
+    row = QWidget()
+    lay = QHBoxLayout(row)
+    lay.setContentsMargins(0, 2, 0, 2)
+
+    lbl_name = QLabel(label_text)
+    lbl_name.setStyleSheet("font-weight: bold;")
+    lbl_name.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+
+    lbl_val = QLabel("—")
+    lbl_val.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+
+    lbl_ind = QLabel("⚪")
+    lbl_ind.setStyleSheet("font-size: 14pt;")
+    lbl_ind.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+
+    lay.addWidget(lbl_name)
+    lay.addWidget(lbl_val, stretch=1)
+    lay.addWidget(lbl_ind)
+    return row, lbl_val, lbl_ind
+
+def create_test_button(text: str) -> QPushButton:
+    btn = QPushButton(text)
+    btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+    return btn
+
+def create_groupbox(title: str) -> QGroupBox:
+    grp = QGroupBox(title)
+    grp.setStyleSheet("QGroupBox { margin-top: 12px; padding-top: 12px; font-weight: bold; }")
+    grp.setLayout(QVBoxLayout())
+    grp.layout().setContentsMargins(8, 12, 8, 8)
+    grp.layout().setSpacing(4)
+    return grp
+
+def animate_test_button(btn: QPushButton, success: bool, duration_ms: int = 2000):
+    """Анимирует кнопку теста. ✅ ДОБАВЛЕН padding, чтобы кнопка не сжималась по высоте."""
+    orig_text = btn.text()
+    if success:
+        btn.setStyleSheet("background-color: #27ae60; color: white; border-radius: 3px; padding: 5px;")
+        btn.setText("✅ Успех")
+    else:
+        btn.setStyleSheet("background-color: #c0392b; color: white; border-radius: 3px; padding: 5px;")
+        btn.setText("❌ Ошибка")
+    QTimer.singleShot(duration_ms, partial(_reset_button, btn, orig_text))
+
+def _reset_button(btn: QPushButton, text: str):
+    btn.setText(text)
+    btn.setStyleSheet("") # Возврат к нативному стилю ОС
+
+def highlight_label(lbl: QLabel, duration_ms: int = 3000):
+    orig_style = lbl.styleSheet()
+    lbl.setStyleSheet(orig_style + "background-color: #f39c12; color: white; border-radius: 2px; padding: 2px;")
+    QTimer.singleShot(duration_ms, partial(lbl.setStyleSheet, orig_style))
+
+# ============================================================================
+# ⚙️ WORKERS
+# ============================================================================
 class InspectorWorker(QThread):
     finished = pyqtSignal(dict)
     error = pyqtSignal(str)
     progress = pyqtSignal(str)
+
     def __init__(self, name: str, only_delay: bool = False, stop_flag: threading.Event = None):
         super().__init__()
-        self.name, self.only_delay = name, only_delay
-        self.stop_flag = stop_flag or threading.Event()
+        self.name, self.only_delay, self.stop_flag = name, only_delay, stop_flag or threading.Event()
+
     def run(self):
         try:
             if self.stop_flag.is_set(): return
-            if self.only_delay:
-                r = requests.get(f"{API_BASE}/proxies/{self.name}/delay?url=https://www.gstatic.com/generate_204&timeout=3000", headers=HEADERS_API, timeout=5)
-                r.raise_for_status()
-                self.finished.emit({"action": "ping", "delay": r.json().get("delay")})
-                return
             meta = get_proxy(self.name)
-            if not meta:
-                self.finished.emit({"action": "error", "msg": f"❌ {self.name} не найден в master_proxy_db.json"})
+            if not meta or not meta.get("ip") or not meta.get("port"):
+                self.finished.emit({"action": "error", "msg": f"⚠️ {self.name}: нет IP:Port"})
                 return
-            meta = _normalize_db_data(meta)
-            ip, port = meta.get("ip"), meta.get("port")
-            if not ip or not port:
-                self.finished.emit({"action": "error", "msg": "⚠️ В записи отсутствует IP:Port"})
+
+            ip, port = str(meta["ip"]), int(meta["port"])
+
+            if self.only_delay:
+                if self.stop_flag.is_set(): return
+                if not APIClient.check_tcp_alive(ip, port, timeout=1.5):
+                    self.finished.emit({"action": "error", "msg": "🔴 Порт закрыт"})
+                    return
+                delay = APIClient.get_delay(self.name, "http://cp.cloudflare.com", timeout=3)
+                if delay:
+                    self.finished.emit({"action": "ping", "delay": delay})
+                else:
+                    self.finished.emit({"action": "error", "msg": "⚠️ Пинг не прошёл"})
                 return
-            geo = meta.get("geo", {})
+
+            geo = meta.get("geo", {}) or {}
             if not geo.get("country"):
                 self.progress.emit("🌐 GEO не в базе, запрос к API...")
-                try:
-                    r = requests.get(f"http://ip-api.com/json/{ip}?fields=status,country,countryCode,city,regionName,org,as", timeout=5)
-                    d = r.json()
-                    if d.get("status") == "success":
-                        geo = {"country": _clean_value(d.get("country")), "code": _clean_value(d.get("countryCode")),
-                               "city": _clean_value(d.get("city")), "region": _clean_value(d.get("regionName")),
-                               "org": _clean_value(d.get("org")), "asn": _clean_value((d.get("as") or "").split(" ")[0])}
-                except: geo = {"country": None, "code": None, "city": None, "region": None, "org": None, "asn": None}
-            history = []
-            try:
-                r_hist = requests.get(f"{API_BASE}/proxies/{self.name}", headers=HEADERS_API, timeout=2)
-                if r_hist.status_code == 200: history = r_hist.json().get("history", [])
-            except: pass
-            self.finished.emit({"action": "full", "name": self.name, "ip": ip, "port": port, "type": meta.get("type", "-"),
-                                "provider": meta.get("provider"), "network": meta.get("network", "tcp"), "udp": meta.get("udp", False),
-                                "tfo": meta.get("tfo", False), "xudp": meta.get("xudp", False), "latency_db": meta.get("latency"),
-                                "latency_avg": meta.get("latency_avg"), "geo": geo, "history": history, "created_at": meta.get("created_at")})
+                geo_raw = APIClient.fetch_geo(ip)
+                asn_raw = str(geo_raw.get("as") or "").split(" ")[0]
+                asn_clean = re.sub(r'^[Aa][Ss]', '', asn_raw).strip()
+                geo = {
+                    "country": _clean_value(geo_raw.get("country")),
+                    "code": _clean_value(geo_raw.get("countryCode")),
+                    "city": _clean_value(geo_raw.get("city")),
+                    "region": _clean_value(geo_raw.get("regionName")),
+                    "org": _clean_value(geo_raw.get("org")),
+                    "asn": int(asn_clean) if asn_clean.isdigit() else None
+                }
+
+            api_resp = APIClient.get_proxy_info(self.name)
+            history = api_resp.get("history", [])
+            alive_api = api_resp.get("alive", False)
+
+            provider_api = api_resp.get("provider", "")
+            if not provider_api:
+                providers = APIClient.get_providers()
+                for pname, pdata in providers.items():
+                    if pname in ("default", "GLOBAL", "COMPATIBLE"): continue
+                    if any(p.get("name") == self.name for p in pdata.get("proxies", [])):
+                        provider_api = pname
+                        break
+
+            provider_api = provider_api or "—"
+
+            self.finished.emit({
+                "action": "full", "name": self.name, "ip": ip, "port": port,
+                "type": meta.get("type", "-"), "provider": meta.get("provider"),
+                "network": meta.get("network", "tcp"), "udp": meta.get("udp"),
+                "tfo": meta.get("tfo"), "xudp": meta.get("xudp"),
+                "latency_db": meta.get("latency"), "latency_avg": meta.get("latency_avg"),
+                "geo": geo, "history": history, "created_at": meta.get("created_at"),
+                "status_db": meta.get("status", "—"), "alive_api": alive_api,
+                "provider_api": provider_api, "type_api": api_resp.get("type", meta.get("type", "-"))
+            })
         except Exception as e:
             self.error.emit(f"⚠️ Ошибка инспектора: {str(e)}")
+
 
 class GeoUpdateWorker(QThread):
     finished = pyqtSignal(dict)
     error = pyqtSignal(str)
+
     def __init__(self, name: str, current_geo: dict, stop_flag: threading.Event):
         super().__init__()
         self.name = name
         self.current_geo = current_geo or {}
         self.stop_flag = stop_flag
+
     def run(self):
         try:
             meta = get_proxy(self.name)
-            if not meta: self.error.emit("❌ Прокси не найден в БД"); return
-            ip = meta.get("ip")
-            if not ip: self.error.emit("⚠️ Нет IP для GEO запроса"); return
-            r = requests.get(f"http://ip-api.com/json/{ip}?fields=status,country,countryCode,city,regionName,org,as", timeout=5)
-            r.raise_for_status()
-            d = r.json()
-            if d.get("status") != "success": self.error.emit("⚠️ GEO API не ответил"); return
-            new_geo = {"country": _clean_value(d.get("country")), "code": _clean_value(d.get("countryCode")),
-                       "city": _clean_value(d.get("city")), "region": _clean_value(d.get("regionName")),
-                       "org": _clean_value(d.get("org")), "asn": _clean_value((d.get("as") or "").split(" ")[0])}
-            asn_val = new_geo["asn"]
-            if asn_val and re.match(r'^\d+$', str(asn_val)): new_geo["asn"] = int(asn_val)
-            changes = {}
-            for k in ["country", "code", "city", "region", "org", "asn"]:
-                old_v, new_v = self.current_geo.get(k), new_geo.get(k)
-                if old_v != new_v: changes[k] = {"old": old_v or "—", "new": new_v or "—"}
+            if not meta or not meta.get("ip"):
+                self.error.emit("⚠️ Нет IP для GEO запроса"); return
+
+            d = APIClient.fetch_geo(meta["ip"])
+            if d.get("status") != "success":
+                self.error.emit("⚠️ GEO API не ответил"); return
+
+            asn_raw = (d.get("as") or "").split(" ")[0]
+            asn_clean = re.sub(r'^[Aa][Ss]', '', asn_raw).strip()
+            asn_val = int(asn_clean) if asn_clean.isdigit() else None
+
+            new_geo = {
+                "country": _clean_value(d.get("country")), "code": _clean_value(d.get("countryCode")),
+                "city": _clean_value(d.get("city")), "region": _clean_value(d.get("regionName")),
+                "org": _clean_value(d.get("org")), "asn": asn_val
+            }
+
+            changes = {
+                k: {"old": self.current_geo.get(k) or "—", "new": new_geo.get(k) or "—"}
+                for k in ["country", "city", "region", "org", "asn"]
+                if str(self.current_geo.get(k)) != str(new_geo.get(k))
+            }
+
             if changes:
-                update_proxy(self.name, {"geo": new_geo})
+                update_proxy(self.name, {"geo": new_geo, "last_check": datetime.now().isoformat()})
                 self.finished.emit({"action": "geo_updated", "changes": changes, "new_geo": new_geo})
+            else:
+                self.finished.emit({"action": "geo_updated", "changes": {}})
+
         except Exception as e:
             self.error.emit(f"⚠️ Ошибка GEO: {str(e)}")
 
+
+# ============================================================================
+# 🖥️ ГЛАВНЫЙ ВИДЖЕТ
+# ============================================================================
 class ProxyInspectorWidget(QWidget):
     back_requested = pyqtSignal()
 
@@ -141,305 +247,485 @@ class ProxyInspectorWidget(QWidget):
         self.stop_flag = threading.Event()
         self.inspector_worker = None
         self.geo_worker = None
+
         self.current_data = {}
         self.current_proxy_name = ""
-        self.current_avg_ping = None
-        self.current_fresh_ping = None
-        self._highlight_timer = None
-        self._btn_geo, self._btn_ping, self._btn_type = None, None, None
-        self._row_status, self._row_sessions, self._row_ping_val = None, None, None
+        self.current_sessions = "0"
+
         self._init_ui()
 
     def _load_flag(self, code: str):
         if not code or code == "—": code = "un"
         svg_path = FLAGS_DIR / f"{code.lower()}.svg"
         if not svg_path.exists(): svg_path = FLAGS_DIR / "un.svg"
+
         if svg_path.exists():
             renderer = QSvgRenderer(str(svg_path))
-            pixmap = QPixmap(self.lbl_flag.size())
+            pixmap = QPixmap(120, 80)
             pixmap.fill(Qt.GlobalColor.transparent)
-            painter = QPainter(pixmap); renderer.render(painter); painter.end()
+            painter = QPainter(pixmap)
+            renderer.render(painter)
+            painter.end()
             self.lbl_flag.setPixmap(pixmap)
 
     def _init_ui(self):
-        lay = QVBoxLayout(self); lay.setContentsMargins(10, 10, 10, 10); lay.setSpacing(10)
+        main_lay = QVBoxLayout(self)
+        main_lay.setContentsMargins(12, 12, 12, 12)
+        main_lay.setSpacing(12)
 
-        # Верхняя панель: Назад + Инпут
-        top = QHBoxLayout()
-        top.setContentsMargins(0, 0, 0, 0); top.setSpacing(6)
-        self.btn_back = QPushButton("⬅️")
-        self.btn_back.setFixedWidth(36); self.btn_back.setFlat(True)
-        self.btn_back.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_back.setToolTip("Вернуться к монитору")
-        self.inp = QLineEdit(); self.inp.setPlaceholderText("Имя прокси (slug из БД) | Enter для загрузки")
-        top.addWidget(self.btn_back)
-        top.addWidget(self.inp, stretch=1)
-        lay.addLayout(top)
+        # 1. ВЕРХНЯЯ ПАНЕЛЬ
+        top_lay = QHBoxLayout()
+        top_lay.setSpacing(8)
+        self.btn_back = QPushButton("⬅️ Назад")
+        self.btn_paste = QPushButton("📋 Вставить")
+        self.inp_slug = QLineEdit()
+        self.inp_slug.setPlaceholderText("Имя ноды (slug) | Enter для загрузки")
 
-        # Инфо-фрейм (IPv4 / Пинг / Флаг)
-        self.info_frame = QFrame()
-        info_lay = QGridLayout(self.info_frame); info_lay.setContentsMargins(8, 4, 8, 4)
-        info_lay.setHorizontalSpacing(12); info_lay.setVerticalSpacing(2)
-        self.lbl_ipv4_title = QLabel("IPv4"); self.lbl_ipv4_title.setStyleSheet("color: #ffffff; font-size: 11pt;")
-        self.lbl_ipv4_title.setAlignment(Qt.AlignmentFlag.AlignCenter); info_lay.addWidget(self.lbl_ipv4_title, 0, 0)
-        self.lbl_ping_title = QLabel("Пинг"); self.lbl_ping_title.setStyleSheet("color: #ffffff; font-size: 11pt;")
-        self.lbl_ping_title.setAlignment(Qt.AlignmentFlag.AlignCenter); info_lay.addWidget(self.lbl_ping_title, 0, 1)
-        self.lbl_ipv4_val = QLabel("000.000.000.000"); self.lbl_ipv4_val.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lbl_ipv4_val.setFont(QFont("DejaVu Sans Mono", 18, QFont.Weight.Bold)); self.lbl_ipv4_val.setStyleSheet("color: #222222;")
-        info_lay.addWidget(self.lbl_ipv4_val, 1, 0)
-        self.lbl_ping_val = QLabel("0000"); self.lbl_ping_val.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lbl_ping_val.setFont(QFont("DejaVu Sans Mono", 18, QFont.Weight.Bold)); self.lbl_ping_val.setStyleSheet("color: #222222;")
-        info_lay.addWidget(self.lbl_ping_val, 1, 1)
-        self.lbl_flag = QLabel(); self.lbl_flag.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lbl_flag.setFixedSize(80, 60); self._load_flag("un"); info_lay.addWidget(self.lbl_flag, 0, 2, 2, 1, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight)
-        lay.addWidget(self.info_frame)
+        top_lay.addWidget(self.btn_back)
+        top_lay.addWidget(self.btn_paste)
+        top_lay.addWidget(self.inp_slug, stretch=1)
+        main_lay.addLayout(top_lay)
 
-        # 3-колоночная таблица
-        self.details_tbl = QTableWidget()
-        self.details_tbl.setColumnCount(3)
-        self.details_tbl.setHorizontalHeaderLabels(["📋 Параметр", "⚙️ Значение", "🛠️ Тест"])
-        self.details_tbl.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
-        self.details_tbl.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        self.details_tbl.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
-        self.details_tbl.setColumnWidth(0, 170); self.details_tbl.setColumnWidth(2, 85)
-        self.details_tbl.setAlternatingRowColors(True)
-        self.details_tbl.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.details_tbl.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
-        lay.addWidget(self.details_tbl, stretch=1)
+        # =====================================================================
+        # ПЕРВАЯ ПАРА: Статус и GEO
+        # =====================================================================
+        pair1_lay = QHBoxLayout()
+        pair1_lay.setSpacing(12)
 
-        # Нижняя панель (заглушки)
-        bot = QHBoxLayout(); bot.setSpacing(10)
-        self.btn_add = QPushButton("➕ Добавить"); self.btn_add.setObjectName("btn_add_node")
-        self.btn_del = QPushButton("🗑️ Удалить"); self.btn_del.setObjectName("btn_del_node")
-        self.btn_tag = QPushButton("🏷️ Пометить"); self.btn_tag.setObjectName("btn_tag_node")
+        self.grp_status = create_groupbox("🟢 СТАТУС И СЕССИИ")
+        self.row_status_db, self.lbl_status_db_val, self.lbl_status_db_ind = create_status_row("Статус (База):")
+        self.row_status_api, self.lbl_status_api_val, self.lbl_status_api_ind = create_status_row("Статус (Mihomo):")
+        self.row_sessions, self.lbl_sessions_val, self.lbl_sessions_ind = create_status_row("Сессии:")
+        self.lbl_sessions_ind.setToolTip("🟢 = есть активный трафик прямо сейчас\n🔴 = трафик через эту ноду не идёт")
+
+        self.grp_status.layout().addWidget(self.row_status_db)
+        self.grp_status.layout().addWidget(self.row_status_api)
+        self.grp_status.layout().addWidget(self.row_sessions)
+        self.grp_status.layout().addStretch()
+        self.btn_test_status = create_test_button("🛠️ Тест статуса")
+        self.btn_test_status.clicked.connect(self._check_status)
+        self.grp_status.layout().addWidget(self.btn_test_status)
+        pair1_lay.addWidget(self.grp_status, stretch=1)
+
+        self.grp_geo = create_groupbox("🌍 GEO ДАННЫЕ")
+        geo_inner_lay = QHBoxLayout()
+        geo_inner_lay.setContentsMargins(0, 0, 0, 0)
+
+        geo_rows_lay = QVBoxLayout()
+        geo_rows_lay.setSpacing(4)
+        self.row_geo_country, self.lbl_geo_country = create_row("Страна:")
+        self.row_geo_city, self.lbl_geo_city = create_row("Город:")
+        self.row_geo_org, self.lbl_geo_org = create_row("Организация:")
+        self.row_geo_asn, self.lbl_geo_asn = create_row("ASN:")
+
+        geo_rows_lay.addWidget(self.row_geo_country)
+        geo_rows_lay.addWidget(self.row_geo_city)
+        geo_rows_lay.addWidget(self.row_geo_org)
+        geo_rows_lay.addWidget(self.row_geo_asn)
+
+        self.lbl_flag = QLabel()
+        self.lbl_flag.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lbl_flag.setStyleSheet("border: 1px solid palette(mid); border-radius: 4px; background: palette(base);")
+        self.lbl_flag.setFixedSize(120, 80)
+
+        geo_inner_lay.addLayout(geo_rows_lay, stretch=1)
+        geo_inner_lay.addWidget(self.lbl_flag)
+
+        self.grp_geo.layout().addLayout(geo_inner_lay)
+        self.grp_geo.layout().addStretch()
+        self.btn_test_geo = create_test_button("🛠️ Тест GEO")
+        self.btn_test_geo.clicked.connect(self._fetch_geo_update)
+        self.grp_geo.layout().addWidget(self.btn_test_geo)
+        pair1_lay.addWidget(self.grp_geo, stretch=1)
+
+        main_lay.addLayout(pair1_lay, stretch=1)
+
+        # =====================================================================
+        # ВТОРАЯ ПАРА: Производительность и Техданные
+        # =====================================================================
+        pair2_lay = QHBoxLayout()
+        pair2_lay.setSpacing(12)
+
+        self.grp_perf = create_groupbox("⚡ ПРОИЗВОДИТЕЛЬНОСТЬ")
+        self.row_ping_last, self.lbl_ping_last = create_row("Пинг (последний):")
+        self.row_ping_avg, self.lbl_ping_avg = create_row("Пинг (средний):")
+        self.row_ping_mihomo, self.lbl_ping_mihomo = create_row("Пинг (Mihomo):")
+        self.row_source_db, self.lbl_source_db = create_row("Источник*:")
+        self.row_provider_api, self.lbl_provider_api = create_row("Подписка*:")
+
+        self.grp_perf.layout().addWidget(self.row_ping_last)
+        self.grp_perf.layout().addWidget(self.row_ping_avg)
+        self.grp_perf.layout().addWidget(self.row_ping_mihomo)
+        self.grp_perf.layout().addWidget(self.row_source_db)
+        self.grp_perf.layout().addWidget(self.row_provider_api)
+        self.grp_perf.layout().addStretch()
+        self.btn_test_ping = create_test_button("🛠️ Тест пинга")
+        self.btn_test_ping.clicked.connect(self._ping_only)
+        self.grp_perf.layout().addWidget(self.btn_test_ping)
+        pair2_lay.addWidget(self.grp_perf, stretch=1)
+
+        self.grp_tech = create_groupbox("🔧 ТЕХНИЧЕСКИЕ ДАННЫЕ")
+        self.row_type, self.lbl_type = create_row("Тип:")
+        self.row_opts, self.lbl_opts = create_row("Сеть/Опции:")
+        self.row_port, self.lbl_port = create_row("Порт:")
+        self.row_ipv4, self.lbl_ipv4 = create_row("IPv4:")
+        self.row_date, self.lbl_date = create_row("Дата создания:")
+
+        self.grp_tech.layout().addWidget(self.row_type)
+        self.grp_tech.layout().addWidget(self.row_opts)
+        self.grp_tech.layout().addWidget(self.row_port)
+        self.grp_tech.layout().addWidget(self.row_ipv4)
+        self.grp_tech.layout().addWidget(self.row_date)
+        self.grp_tech.layout().addStretch()
+        self.btn_test_type = create_test_button("🛠️ Тест типа / Опций")
+        self.btn_test_type.clicked.connect(self._check_type_and_opts)
+        self.grp_tech.layout().addWidget(self.btn_test_type)
+        pair2_lay.addWidget(self.grp_tech, stretch=1)
+
+        main_lay.addLayout(pair2_lay, stretch=1)
+
+        # =====================================================================
+        # НИЖНЯЯ ПАНЕЛЬ ДЕЙСТВИЙ
+        # =====================================================================
+        bot_lay = QHBoxLayout()
+        bot_lay.setSpacing(10)
+        self.btn_add = QPushButton("➕ Добавить")
+        self.btn_del = QPushButton("🗑️ Удалить")
+        self.btn_tag = QPushButton("🏷️ Пометить")
+
         for btn in [self.btn_add, self.btn_del, self.btn_tag]:
             btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             btn.setEnabled(False)
-            bot.addWidget(btn)
-        lay.addLayout(bot)
 
-        self.lbl = QLabel("🟢 Готово. v0.19.0"); self.lbl.setWordWrap(True)
-        lay.addWidget(self.lbl)
+        bot_lay.addWidget(self.btn_add)
+        bot_lay.addWidget(self.btn_del)
+        bot_lay.addWidget(self.btn_tag)
+        main_lay.addLayout(bot_lay)
 
-        # Сигналы
+        self.lbl_status_bar = QLabel("🟢 Готово. v0.24.3")
+        self.lbl_status_bar.setStyleSheet("font-size: 9pt; margin-top: 4px;")
+        main_lay.addWidget(self.lbl_status_bar)
+
+        # Связи
         self.btn_back.clicked.connect(self.back_requested.emit)
-        self.inp.returnPressed.connect(self._start_inspect)
-        self.btn_add.clicked.connect(lambda: self.lbl.setText("⏳ Логика добавления в разработке..."))
-        self.btn_del.clicked.connect(lambda: self.lbl.setText("⏳ Логика удаления из подписки в разработке..."))
-        self.btn_tag.clicked.connect(lambda: self.lbl.setText("⏳ Логика тегирования в разработке..."))
+        self.btn_paste.clicked.connect(lambda: self.inp_slug.setText(QApplication.clipboard().text().strip()))
+        self.inp_slug.returnPressed.connect(self._start_inspect)
+        self.btn_del.clicked.connect(self._on_delete_clicked)
+        self.btn_del.setEnabled(True)
+        self.btn_add.clicked.connect(lambda: self.lbl_status_bar.setText("⏳ Логика добавления в разработке..."))
+        self.btn_tag.clicked.connect(lambda: self.lbl_status_bar.setText("⏳ Логика тегирования в разработке..."))
 
-    def _update_header_ping(self):
-        val = self.current_fresh_ping if self.current_fresh_ping is not None else self.current_avg_ping
-        txt = f"{int(val):04d}" if val is not None else "0000"
-        self.lbl_ping_val.setText(txt)
-        if val is not None:
-            self.lbl_ping_val.setStyleSheet(f"color: {'#27ae60' if val < 100 else '#f39c12' if val < 250 else '#c0392b'};")
-        else: self.lbl_ping_val.setStyleSheet("color: #222222;")
-
-    def _apply_geo_highlight(self, changed_keys: list):
-        if not changed_keys: return
-        rows_to_highlight = []
-        for r in range(self.details_tbl.rowCount()):
-            p_item = self.details_tbl.item(r, 0)
-            if p_item and any(k in p_item.text() for k in ["Страна", "Город", "Организация", "ASN"]):
-                rows_to_highlight.append(r)
-        if not rows_to_highlight: return
-        for r in rows_to_highlight:
-            for c in range(self.details_tbl.columnCount()):
-                item = self.details_tbl.item(r, c)
-                if item: item.setBackground(QBrush(QColor("#f39c12")))
-        if self._highlight_timer: self._highlight_timer.stop()
-        self._highlight_timer = QTimer()
-        self._highlight_timer.setSingleShot(True)
-        self._highlight_timer.timeout.connect(lambda: self._reset_highlight(rows_to_highlight))
-        self._highlight_timer.start(3000)
-
-    def _reset_highlight(self, rows: list):
-        for r in rows:
-            for c in range(self.details_tbl.columnCount()):
-                item = self.details_tbl.item(r, c)
-                if item: item.setBackground(QBrush(Qt.GlobalColor.transparent))
-
-    def _add_detail_row(self, icon_label, value, action_btn=None):
-        r = self.details_tbl.rowCount(); self.details_tbl.insertRow(r)
-        p_item = QTableWidgetItem(icon_label); p_item.setForeground(QBrush(QColor("#2980b9"))); p_item.setFont(QFont("", 9, QFont.Weight.Bold))
-        self.details_tbl.setItem(r, 0, p_item)
-        v_item = QTableWidgetItem(str(value)); v_item.setTextAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
-        if "пинг" in icon_label.lower() and "N/A" not in str(value):
-            try: self._color_cell_by_ping(v_item, value)
-            except: pass
-        self.details_tbl.setItem(r, 1, v_item)
-        if action_btn:
-            action_btn.setFixedHeight(22); action_btn.setFlat(True)
-            self.details_tbl.setCellWidget(r, 2, action_btn)
-        return r
+    # =========================================================================
+    # 🔄 ОБНОВЛЕНИЕ ДАННЫХ
+    # =========================================================================
+    def _set_val(self, lbl: QLabel, val: any, color: str = None):
+        txt = str(val) if val not in (None, "", "-", "unknown", "pending", "—") else "—"
+        lbl.setText(txt)
+        if color:
+            lbl.setStyleSheet(f"color: {color}; font-weight: bold;")
+        else:
+            lbl.setStyleSheet("")
 
     def _on_done(self, data: dict):
-        if data.get("action") == "error": self.lbl.setText(data.get("msg", "❌ Ошибка загрузки")); return
-        if data.get("action") == "ping": return
+        if data.get("action") in ("error", "ping"): return
+
         self.current_data = data
         self.current_proxy_name = data["name"]
-        self.details_tbl.setRowCount(0)
-        self.current_fresh_ping = None
-        self.current_avg_ping = data.get("latency_avg") or data.get("latency_db")
-        self._update_header_ping()
         g = data.get("geo", {})
         ipv4_val = data.get("ip") if ":" not in str(data.get("ip", "")) else None
-        ipv6_val = data.get("ip") if ":" in str(data.get("ip", "")) else None
-        self.lbl_ipv4_val.setText(ipv4_val if ipv4_val else "000.000.000.000")
-        self.lbl_ipv4_val.setStyleSheet(f"color: {'#27ae60' if ipv4_val else '#222222'};")
+
         self._load_flag(g.get("code"))
-        lat_db, lat_avg = data.get("latency_db"), data.get("latency_avg")
-        opts = " ".join(filter(None, ["🌊UDP" if data.get("udp") else "", "🌀XUDP" if data.get("xudp") else "", "🔥TFO" if data.get("tfo") else ""])) or "—"
+        self._set_val(self.lbl_geo_country, g.get("country"))
+        city_region = ", ".join(filter(None, [g.get("city"), g.get("region")]))
+        self._set_val(self.lbl_geo_city, city_region or "—")
+        self._set_val(self.lbl_geo_org, g.get("org"))
+
+        asn_val = g.get("asn")
+        asn_display = f"AS{asn_val}" if isinstance(asn_val, int) else (str(asn_val) or "—")
+        self._set_val(self.lbl_geo_asn, asn_display)
+
+        status_db = data.get("status_db", "—")
+        self._set_val(self.lbl_status_db_val, status_db)
+        self.lbl_status_db_ind.setText("🟢" if status_db == "alive" else "🔴" if status_db == "dead" else "🔴")
+
+        alive_api = data.get("alive_api", False)
+        self._set_val(self.lbl_status_api_val, "alive" if alive_api else "dead")
+        self.lbl_status_api_ind.setText("🟢" if alive_api else "🔴")
+
+        self._set_val(self.lbl_sessions_val, "0")
+        self.lbl_sessions_ind.setText("🔴")
+
+        lat_last = data.get("latency_db")
+        lat_avg = data.get("latency_avg")
+        self._set_val(self.lbl_ping_last, f"{lat_last} мс" if lat_last else "—", "#27ae60" if lat_last and lat_last < 100 else "#f39c12" if lat_last and lat_last < 250 else "#c0392b" if lat_last else None)
+        self._set_val(self.lbl_ping_avg, f"{lat_avg} мс" if lat_avg else "—")
+
         history = data.get("history", [])
+        mihomo_ping = history[-1].get("delay") if history else None
+        self._set_val(self.lbl_ping_mihomo, f"{mihomo_ping} мс" if mihomo_ping else "—")
 
-        self._btn_geo = QPushButton("🌍 GEO")
-        self._btn_ping = QPushButton("⚡ Пинг")
-        self._btn_type = QPushButton("🔍 Тип")
-        self._btn_geo.clicked.connect(self._fetch_geo_update)
-        self._btn_ping.clicked.connect(self._ping_only)
-        self._btn_type.clicked.connect(self._stub_type_check)
+        self._set_val(self.lbl_source_db, data.get("provider", "—"))
+        self._set_val(self.lbl_provider_api, data.get("provider_api", "—"))
 
-        self._row_status = self._add_detail_row("🟢 Статус", "🟢 В работе", None)
-        self._row_sessions = self._add_detail_row("🔗 Активные сессии", "⏳ Проверка...", None)
-        self._add_detail_row("🌍 Страна", g.get("country") or "—", self._btn_geo)
-        self._add_detail_row("🏙️ Город", f"{g.get('city', '')}, {g.get('region', '')}".strip(", ") or "—")
-        self._add_detail_row("🏢 Организация", g.get("org") or "—")
-        self._add_detail_row(" ASN", f"AS{g.get('asn') or '—'}")
-        self._row_ping_val = self._add_detail_row("📊 Средний пинг", f"{lat_avg} мс" if lat_avg is not None else "⚪ N/A", self._btn_ping)
-        if self._row_ping_val is not None and history:
-            r_hist = self._add_detail_row("📝 Посл. 5 замеров", f"{', '.join([str(h.get('delay', '?')) for h in history[-5:]])} мс")
-            hist_item = self.details_tbl.item(r_hist, 1)
-            if hist_item:
-                hist_item.setToolTip("📜 Замеры из истории Mihomo")
-        self._add_detail_row("📡 Тип", data.get("type") or "-", self._btn_type)
-        self._add_detail_row("🌐 IPv4", ipv4_val or "—")
-        self._add_detail_row("🌐 IPv6", ipv6_val or "—")
-        self._add_detail_row("📥 Источник", data.get("provider") or "—")
-        self._add_detail_row("📅 Дата", data.get("created_at", "—")[:19].replace("T", " ") if data.get("created_at") else "—")
-        self._add_detail_row("🔧 Опции", opts)
-        self._add_detail_row("🔌 Порт", str(data.get("port") or "—"))
+        self._set_val(self.lbl_type, data.get("type") or "—")
+        opts = " ".join(filter(None, ["🌊UDP" if data.get("udp") else "", "🌀XUDP" if data.get("xudp") else "", "🔥TFO" if data.get("tfo") else ""])) or "—"
+        self._set_val(self.lbl_opts, opts)
+        self._set_val(self.lbl_port, data.get("port", "—"))
+        self._set_val(self.lbl_ipv4, ipv4_val or "—")
 
-        self.lbl.setText(f"✅ Данные загружены. Обновлено: {time.strftime('%H:%M:%S')}")
-        QTimer.singleShot(0, lambda: self._update_conn_count(self.current_proxy_name))
+        created = data.get("created_at")
+        self._set_val(self.lbl_date, created[:19].replace("T", " ") if created else "—")
 
-    def _on_geo_done(self, data: dict):
-        if data.get("action") == "geo_updated":
-            changes = data.get("changes", {})
+        self.lbl_status_bar.setText(f"✅ Данные загружены. Обновлено: {time.strftime('%H:%M:%S')}")
+        QTimer.singleShot(0, partial(self._update_conn_count, self.current_proxy_name))
+
+    def _on_geo_done(self, res: dict):
+        if res.get("action") == "geo_updated":
+            changes = res.get("changes", {})
             if changes:
-                diff_msg = []
-                names = {"country": "Страна", "code": "Код", "city": "Город", "region": "Регион", "org": "Организация", "asn": "ASN"}
-                for k, v in changes.items(): diff_msg.append(f"{names.get(k, k)}: {v['old']} → {v['new']}")
-                self.lbl.setText(f"✅ GEO обновлено: {' | '.join(diff_msg)}")
-                self.current_data["geo"] = data["new_geo"]
-                self._on_done(self.current_data)
-                self._apply_geo_highlight(list(changes.keys()))
+                diff_msg = " | ".join([f"{k}: {v['old']} → {v['new']}" for k, v in changes.items()])
+                self.lbl_status_bar.setText(f"✅ GEO обновлено: {diff_msg}")
+                self.current_data["geo"] = res["new_geo"]
+
+                mapping = {"country": self.lbl_geo_country, "city": self.lbl_geo_city, "region": self.lbl_geo_city, "org": self.lbl_geo_org, "asn": self.lbl_geo_asn}
+                for key in changes.keys():
+                    if key in mapping: highlight_label(mapping[key])
+
+                g = res["new_geo"]
+                self._set_val(self.lbl_geo_country, g.get("country"))
+                self._set_val(self.lbl_geo_city, ", ".join(filter(None, [g.get("city"), g.get("region")])) or "—")
+                self._set_val(self.lbl_geo_org, g.get("org"))
+                asn_val = g.get("asn")
+                self._set_val(self.lbl_geo_asn, f"AS{asn_val}" if isinstance(asn_val, int) else (str(asn_val) or "—"))
             else:
-                self.lbl.setText("✅ GEO актуально, изменений нет.")
-                self._on_done(self.current_data)
+                self.lbl_status_bar.setText("✅ GEO актуально, изменений нет.")
+            animate_test_button(self.btn_test_geo, True)
 
-    def _on_ping_done(self, data):
-        if data.get("delay") is not None:
-            self.current_fresh_ping = data["delay"]
-            self._update_header_ping()
-            if self._row_ping_val is not None:
-                v_item = self.details_tbl.item(self._row_ping_val, 1)
-                if v_item:
-                    v_item.setText(f"{self.current_fresh_ping} мс")
-                    self._color_cell_by_ping(v_item, self.current_fresh_ping)
-            self.lbl.setText(f"✅ Пинг обновлён: {time.strftime('%H:%M:%S')}")
-            if self.current_proxy_name: QTimer.singleShot(0, lambda: self._update_conn_count(self.current_proxy_name))
+    # ✅ НОВЫЙ: Точечная обработка ошибок GEO (больше не красит все кнопки)
+    def _on_geo_error(self, msg: str):
+        self.lbl_status_bar.setText(msg)
+        animate_test_button(self.btn_test_geo, False)
 
-    def _on_error(self, msg):
-        self.lbl.setText(msg)
+    def _on_ping_done(self, res: dict):
+        if res.get("delay") is not None:
+            delay = res["delay"]
+            color = "#27ae60" if delay < 100 else "#f39c12" if delay < 250 else "#c0392b"
+            self._set_val(self.lbl_ping_last, f"{delay} мс", color)
+            self.lbl_status_bar.setText(f"✅ Пинг обновлён: {delay} мс")
+            animate_test_button(self.btn_test_ping, True)
+            QTimer.singleShot(0, partial(self._update_conn_count, self.current_proxy_name))
+        else:
+            animate_test_button(self.btn_test_ping, False)
 
-    def _stop(self):
-        if self.inspector_worker and self.inspector_worker.isRunning(): self.stop_flag.set()
-        if self.geo_worker and self.geo_worker.isRunning(): self.stop_flag.set()
+    # ✅ ИСПРАВЛЕНО: Убрано массовое мигание всех кнопок. Теперь только текст.
+    def _on_error(self, msg: str):
+        self.lbl_status_bar.setText(msg)
 
-    def _clear(self):
-        self.details_tbl.setRowCount(0)
-        self.current_data = {}; self.current_proxy_name = ""; self.inp.clear()
-        self.current_avg_ping = None; self.current_fresh_ping = None
-        self.lbl_ipv4_val.setText("000.000.000.000"); self.lbl_ipv4_val.setStyleSheet("color: #222222;")
-        self.lbl_ping_val.setText("0000"); self.lbl_ping_val.setStyleSheet("color: #222222;")
-        self._load_flag("un"); self.lbl.setText("🗑️ Очищено.")
-        self._btn_geo, self._btn_ping, self._btn_type = None, None, None
+    # =========================================================================
+    # 🔧 ЛОГИКА ТЕСТОВ
+    # =========================================================================
+    def _update_conn_count(self, slug: str):
+        def _thread():
+            try:
+                conns = APIClient.get_connections()
+                # ✅ Защита: гарантируем, что conns это список, иначе API мог вернуть ошибку
+                if not isinstance(conns, list):
+                    conns = []
 
-    def _save_json(self):
-        if not self.current_data: self.lbl.setText("⚠️ Нечего сохранять"); return
-        p = BASE_DIR / f"inspector_{self.current_proxy_name}_{int(time.time())}.json"
-        p.write_text(json.dumps(self.current_data, indent=2, ensure_ascii=False), encoding="utf-8")
-        self.lbl.setText(f"💾 Сохранено: {p.name}")
+                count = sum(1 for c in conns if isinstance(c, dict) and (c.get("chains") or [None])[0] == slug)
+                self.current_sessions = str(count)
 
-    def _color_cell_by_ping(self, item, value):
-        try:
-            dl = int(str(value).replace(" мс","").replace("ms",""))
-            item.setForeground(QBrush(QColor("#27ae60") if dl<100 else QColor("#f39c12") if dl<250 else QColor("#c0392b")))
-        except: pass
+                QTimer.singleShot(0, lambda c=count: self._set_val(self.lbl_sessions_val, str(c)))
+                QTimer.singleShot(0, lambda c=count: self.lbl_sessions_ind.setText("🟢" if c > 0 else "🔴"))
 
+                api_resp = APIClient.get_proxy_info(slug)
+                alive = bool(api_resp.get("alive", False))
+                QTimer.singleShot(0, lambda a=alive: self._set_val(self.lbl_status_api_val, "alive" if a else "dead"))
+                QTimer.singleShot(0, lambda a=alive: self.lbl_status_api_ind.setText("🟢" if a else "🔴"))
+            except Exception as e:
+                # Если API недоступен, просто пишем об этом, не ломая UI
+                QTimer.singleShot(0, lambda: self.lbl_status_bar.setText(f"⚠️ Не удалось проверить сессии: API недоступен"))
+        threading.Thread(target=_thread, daemon=True).start()
+
+    def _check_status(self):
+        if not self.current_proxy_name: return
+        self.lbl_status_bar.setText("⏳ Проверка статуса...")
+        def _thread():
+            try:
+                api_resp = APIClient.get_proxy_info(self.current_proxy_name)
+                alive = bool(api_resp.get("alive", False))
+                new_status = "alive" if alive else "dead"
+                update_proxy(self.current_proxy_name, {"status": new_status, "last_check": datetime.now().isoformat()})
+
+                self.current_data["status_db"] = new_status
+                self.current_data["alive_api"] = alive
+
+                QTimer.singleShot(0, partial(self._set_val, self.lbl_status_db_val, new_status))
+                QTimer.singleShot(0, lambda: self.lbl_status_db_ind.setText("🟢" if new_status == "alive" else "🔴"))
+                QTimer.singleShot(0, partial(self._update_conn_count, self.current_proxy_name))
+                QTimer.singleShot(0, partial(self.lbl_status_bar.setText, f"✅ Статус: {new_status}"))
+                # ✅ Анимация теперь сработает корректно, так как _on_error её не перебивает
+                QTimer.singleShot(0, partial(animate_test_button, self.btn_test_status, True))
+            except Exception as e:
+                QTimer.singleShot(0, partial(self.lbl_status_bar.setText, f"⚠️ Ошибка: {e}"))
+                QTimer.singleShot(0, partial(animate_test_button, self.btn_test_status, False))
+        threading.Thread(target=_thread, daemon=True).start()
+
+    def _ping_only(self):
+        if not self.current_proxy_name: return
+        self.lbl_status_bar.setText("⏳ Тест пинга...")
+        def _thread():
+            try:
+                meta = get_proxy(self.current_proxy_name)
+                ip, port = meta.get("ip"), meta.get("port")
+                if not APIClient.check_tcp_alive(ip, port, timeout=1.5):
+                    QTimer.singleShot(0, partial(self.lbl_status_bar.setText, "🔴 Порт закрыт"))
+                    QTimer.singleShot(0, partial(animate_test_button, self.btn_test_ping, False)) # ✅ Точечная анимация
+                    return
+                delay = APIClient.get_delay(self.current_proxy_name, "http://cp.cloudflare.com", timeout=3)
+                if not delay:
+                    QTimer.singleShot(0, partial(self.lbl_status_bar.setText, "⚠️ Пинг не прошёл"))
+                    QTimer.singleShot(0, partial(animate_test_button, self.btn_test_ping, False)) # ✅ Точечная анимация
+                    return
+
+                avg = meta.get("latency_avg") or delay
+                n = meta.get("ping_samples") or 0
+                new_avg = (avg * n + delay) / (n + 1)
+                if n >= 50: n, avg = 0, delay
+                else: n += 1
+
+                patch = {"latency": delay, "latency_avg": round(new_avg, 1), "latency_min": min(meta.get("latency_min") or 9999, delay), "latency_max": max(meta.get("latency_max") or 0, delay), "ping_samples": n, "last_check": datetime.now().isoformat()}
+                update_proxy(self.current_proxy_name, patch)
+                QTimer.singleShot(0, partial(self._on_ping_done, {"delay": delay}))
+            except Exception as e:
+                QTimer.singleShot(0, partial(self.lbl_status_bar.setText, f"⚠️ Ошибка: {e}"))
+                QTimer.singleShot(0, partial(animate_test_button, self.btn_test_ping, False)) # ✅ Точечная анимация
+        threading.Thread(target=_thread, daemon=True).start()
+
+    def _fetch_geo_update(self):
+        if not self.current_proxy_name: return
+        self.lbl_status_bar.setText("⏳ Обновление GEO...")
+        self.geo_worker = GeoUpdateWorker(self.current_proxy_name, self.current_data.get("geo", {}), self.stop_flag)
+        self.geo_worker.finished.connect(self._on_geo_done)
+        self.geo_worker.error.connect(self._on_geo_error) # ✅ Подключен точечный обработчик
+        self.geo_worker.start()
+
+    def _check_type_and_opts(self):
+        if not self.current_proxy_name: return
+        self.lbl_status_bar.setText("⏳ Проверка типа и опций...")
+        def _thread():
+            try:
+                api_resp = APIClient.get_proxy_info(self.current_proxy_name)
+                meta = get_proxy(self.current_proxy_name)
+                patch = {}
+
+                api_type = api_resp.get("type", "")
+                db_type = meta.get("type")
+                if api_type and api_type not in ["Selector", "URLTest", "Fallback", "LoadBalance"]:
+                    if db_type in [None, "", "-", "unknown", "pending"]: patch["type"] = api_type
+
+                if meta.get("udp") is None and api_resp.get("udp") is not None: patch["udp"] = bool(api_resp.get("udp"))
+                if meta.get("tfo") is None and api_resp.get("tfo") is not None: patch["tfo"] = bool(api_resp.get("tfo"))
+                if meta.get("xudp") is None and api_resp.get("xudp") is not None: patch["xudp"] = bool(api_resp.get("xudp"))
+
+                if patch:
+                    patch["last_check"] = datetime.now().isoformat()
+                    update_proxy(self.current_proxy_name, patch)
+                    if "type" in patch:
+                        self.current_data["type"] = patch["type"]
+                        QTimer.singleShot(0, partial(self._set_val, self.lbl_type, patch["type"]))
+                    if any(k in patch for k in ("udp", "xudp", "tfo")):
+                        for k in ("udp", "xudp", "tfo"):
+                            if k in patch: self.current_data[k] = patch[k]
+                        opts = " ".join(filter(None, ["🌊UDP" if self.current_data.get("udp") else "", "🌀XUDP" if self.current_data.get("xudp") else "", "🔥TFO" if self.current_data.get("tfo") else ""])) or "—"
+                        QTimer.singleShot(0, partial(self._set_val, self.lbl_opts, opts))
+                    QTimer.singleShot(0, partial(self.lbl_status_bar.setText, "✅ Тип/Опции обновлены"))
+                    QTimer.singleShot(0, partial(animate_test_button, self.btn_test_type, True)) # ✅ Анимация успеха
+                else:
+                    QTimer.singleShot(0, partial(self.lbl_status_bar.setText, "✅ Тип/Опции актуальны"))
+                    QTimer.singleShot(0, partial(animate_test_button, self.btn_test_type, True)) # ✅ Анимация успеха
+            except Exception as e:
+                QTimer.singleShot(0, partial(self.lbl_status_bar.setText, f"⚠️ Ошибка: {e}"))
+                QTimer.singleShot(0, partial(animate_test_button, self.btn_test_type, False)) # ✅ Анимация ошибки
+        threading.Thread(target=_thread, daemon=True).start()
+
+    # =========================================================================
+    # 🚀 УПРАВЛЕНИЕ
+    # =========================================================================
     def load_proxy(self, slug: str):
         self.stop_flag.clear()
-        self.inp.setText(slug)
-        self.lbl.setText(f"⏳ Загрузка данных для {slug}...")
+        self.inp_slug.setText(slug)
+        self.lbl_status_bar.setText(f"⏳ Загрузка данных для {slug}...")
         self.inspector_worker = InspectorWorker(slug, stop_flag=self.stop_flag)
-        self.inspector_worker.progress.connect(self.lbl.setText)
+        self.inspector_worker.progress.connect(self.lbl_status_bar.setText)
         self.inspector_worker.finished.connect(self._on_done)
         self.inspector_worker.error.connect(self._on_error)
         self.inspector_worker.start()
 
     def _start_inspect(self):
-        text = self.inp.text().strip()
-        if not text: return
-        if not get_proxy(text):
-            self.lbl.setText("")
-            return
+        text = self.inp_slug.text().strip()
+        if not text or not get_proxy(text): return
         self.load_proxy(text)
 
-    def _ping_only(self):
-        if not self.inp.text().strip(): return
-        self.stop_flag.clear(); self.lbl.setText("⏳ Тест пинга...")
-        self.inspector_worker = InspectorWorker(self.inp.text().strip(), only_delay=True, stop_flag=self.stop_flag)
-        self.inspector_worker.finished.connect(self._on_ping_done)
-        self.inspector_worker.error.connect(self._on_error)
-        self.inspector_worker.start()
+    def _on_delete_clicked(self):
+        if not self.current_proxy_name or not self.current_data:
+            self.lbl_status_bar.setText("⚠️ Сначала загрузите прокси"); return
+        provider = self.current_data.get("provider_api")
+        if not provider or provider == "—":
+            self.lbl_status_bar.setText("⚠️ Нода не привязана к подписке"); return
+        self.lbl_status_bar.setText(f"⏳ Удаление {self.current_proxy_name} из {provider}...")
+        from core.path_manager import get as get_path
+        if yaml is None:
+            self.lbl_status_bar.setText("❌ Требуется PyYAML: pip install pyyaml"); return
+        try:
+            prov_dir = get_path("providers_dir")
+            yaml_path = prov_dir / f"{provider}.yaml"
+            if not yaml_path.exists():
+                matches = list(prov_dir.glob(f"**/{provider}*.yaml"))
+                yaml_path = matches[0] if matches else None
+            if not yaml_path or not yaml_path.exists():
+                self.lbl_status_bar.setText("❌ YAML подписки не найден"); return
+            with open(yaml_path, "r", encoding="utf-8") as f: config = yaml.safe_load(f) or {}
+            proxies = config.get("proxies", [])
+            if not proxies:
+                self.lbl_status_bar.setText("❌ Список прокси в YAML пуст."); return
+            before = len(proxies)
+            config["proxies"] = [p for p in proxies if p.get("name") != self.current_proxy_name]
+            if len(config["proxies"]) == before:
+                self.lbl_status_bar.setText("⚠️ Нода не найдена в YAML"); return
+            backup = yaml_path.with_suffix(f".bak.{int(time.time())}")
+            yaml_path.rename(backup)
+            with open(yaml_path, "w", encoding="utf-8") as f:
+                yaml.safe_dump(config, f, default_flow_style=False, allow_unicode=True, sort_keys=False)
+            update_proxy(self.current_proxy_name, {"status": "archived", "active": False, "deleted_from": provider, "deleted_at": time.strftime("%Y-%m-%d %H:%M")})
+            subprocess.run(["systemctl", "--user", "restart", "mihomo"], check=True, timeout=5)
+            self.lbl_status_bar.setText(f"✅ Удалено. Mihomo перезагружается...")
+            QTimer.singleShot(2500, self._clear)
+        except Exception as e:
+            self.lbl_status_bar.setText(f"❌ Ошибка: {str(e)}")
 
-    def _fetch_geo_update(self):
-        if not self.current_proxy_name: return
-        self.stop_flag.clear(); self.lbl.setText(" Обновление GEO...")
-        current_geo = self.current_data.get("geo", {})
-        self.geo_worker = GeoUpdateWorker(self.current_proxy_name, current_geo, self.stop_flag)
-        self.geo_worker.finished.connect(self._on_geo_done)
-        self.geo_worker.error.connect(self._on_error)
-        self.geo_worker.start()
-
-    def _stub_type_check(self):
-        if not self.current_proxy_name: return
-        self.lbl.setText("⏳ Проверка типа ноды (в разработке)...")
-
-    def _update_conn_count(self, slug: str):
-        def _thread():
-            try:
-                r = requests.get(f"{API_BASE}/connections", headers=HEADERS_API, timeout=2)
-                r.raise_for_status()
-                conns = r.json().get("connections") or []
-                count = sum(1 for c in conns if (c.get("chains") or [None])[0] == slug)
-                txt = f"🟢 {count}" if count > 0 else "🔴 Нет сессий"
-            except: txt = "⚪ N/A"
-            QTimer.singleShot(0, lambda: self._set_session_text(txt))
-        threading.Thread(target=_thread, daemon=True).start()
-
-    def _set_session_text(self, txt: str):
-        if self._row_sessions is not None:
-            item = self.details_tbl.item(self._row_sessions, 1)
-            if item: item.setText(txt)
+    def _clear(self):
+        self.current_data = {}
+        self.current_proxy_name = ""
+        self.inp_slug.clear()
+        self.current_sessions = "0"
+        for lbl in [self.lbl_status_db_val, self.lbl_status_api_val, self.lbl_sessions_val, self.lbl_geo_country, self.lbl_geo_city, self.lbl_geo_org, self.lbl_geo_asn, self.lbl_ping_last, self.lbl_ping_avg, self.lbl_ping_mihomo, self.lbl_source_db, self.lbl_provider_api, self.lbl_type, self.lbl_opts, self.lbl_port, self.lbl_ipv4, self.lbl_date]:
+            self._set_val(lbl, "—")
+        self.lbl_status_db_ind.setText("🔴")
+        self.lbl_status_api_ind.setText("🔴")
+        self.lbl_sessions_ind.setText("🔴")
+        self._load_flag("un")
+        self.lbl_status_bar.setText("🗑️ Очищено.")
 
     def closeEvent(self, event):
         self.stop_flag.set()
         super().closeEvent(event)
 
+
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    w = ProxyInspectorWidget(); w.resize(750, 520)
-    w.setWindowTitle("MH-CONTROL Inspector v0.19.0")
-    w.show(); sys.exit(app.exec())
+    w = ProxyInspectorWidget()
+    w.resize(750, 550)
+    w.setWindowTitle("MH-CONTROL Inspector v0.24.3")
+    w.show()
+    sys.exit(app.exec())
