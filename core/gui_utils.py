@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-core/gui_utils.py v0.2.1
+core/gui_utils.py v0.3.0
 Общие UI-компоненты для MH-CONTROL.
 ✅ ColumnFilterDialog — умные числовые диапазоны + приоритетный вывод "—" + поиск.
+✅ apply_column_filter — универсальная функция применения фильтров для устранения дублирования.
 """
 import math
 from PyQt6.QtWidgets import (QDialog, QListWidget, QAbstractItemView,
@@ -11,6 +12,7 @@ from PyQt6.QtWidgets import (QDialog, QListWidget, QAbstractItemView,
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QIcon
 from typing import Union, List, Tuple, Set, Any
+
 
 class ColumnFilterDialog(QDialog):
     def __init__(self, title: str, values: Set[Any], parent=None,
@@ -59,10 +61,10 @@ class ColumnFilterDialog(QDialog):
             return [(min_val, max_val)]
 
         raw_step = raw_range / num_ranges
-
         # Находим порядок величины и выбираем красивый множитель (1, 2, 5, 10)
         magnitude = 10 ** math.floor(math.log10(raw_step))
         residual = raw_step / magnitude
+
         if residual <= 1.0: nice_step = 1.0 * magnitude
         elif residual <= 2.0: nice_step = 2.0 * magnitude
         elif residual <= 5.0: nice_step = 5.0 * magnitude
@@ -78,16 +80,13 @@ class ColumnFilterDialog(QDialog):
             next_val = current + nice_step
             steps.append((current, next_val))
             current = next_val
-
         return steps
 
     def _populate_list(self, values: Set[Any]):
         self.list_w.clear()
-
         if self.is_numeric:
             numeric_vals = []
             has_none = False
-
             for v in values:
                 if v in (None, "", "-", "—", "None", "null"):
                     has_none = True
@@ -115,11 +114,9 @@ class ColumnFilterDialog(QDialog):
 
             # 2. Генерируем красивые диапазоны
             steps = self._get_nice_bounds(min_val, max_val, self.ranges_config)
-
             for i, (start, end) in enumerate(steps):
                 start_fmt = int(start) if start.is_integer() else round(start, 2)
                 end_fmt = int(end) if end.is_integer() else round(end, 2)
-
                 if i == len(steps) - 1:
                     label = f"≥ {start_fmt}"
                 else:
@@ -149,7 +146,6 @@ class ColumnFilterDialog(QDialog):
             item = self.list_w.item(i)
             val = item.data(Qt.ItemDataRole.UserRole)
             label = item.text().lower()
-
             if text in label or (isinstance(val, str) and text in val.lower()):
                 item.setHidden(False)
             else:
@@ -193,12 +189,47 @@ def animate_test_cell(
 
     QTimer.singleShot(duration_ms, lambda r=row, c=col: _reset_test_cell(table, r, c, icon_idle))
 
+
 def _reset_test_cell(table, row: int, col: int, icon_idle: Union[str, QIcon]):
     item = table.item(row, col)
     if not item: return
+
     if isinstance(icon_idle, QIcon):
         item.setIcon(icon_idle)
         item.setText("")
     else:
         item.setText(icon_idle)
         item.setIcon(QIcon())
+
+
+# ============================================================================
+# 🆕 УНИВЕРСАЛЬНАЯ ФИЛЬТРАЦИЯ
+# ============================================================================
+def apply_column_filter(raw_val: Any, allowed_vals: Union[Set[Any], List[Any]]) -> bool:
+    """
+    Универсальная проверка значения против фильтра.
+    Поддерживает диапазоны (min, max) и пропуск отсутствующих значений через "—".
+
+    :param raw_val: Исходное значение из базы/таблицы.
+    :param allowed_vals: Набор разрешённых значений (может содержать tuple для диапазонов и "—").
+    :return: True, если значение проходит фильтр, иначе False.
+    """
+    # 1. Проверка на пустые/отсутствующие значения
+    if raw_val is None or str(raw_val).strip().lower() in ("", "-", "—", "none", "null"):
+        return "—" in allowed_vals
+
+    # 2. Проверка на наличие числовых диапазонов в фильтре
+    has_ranges = any(isinstance(v, tuple) for v in allowed_vals)
+    if has_ranges:
+        try:
+            num = float(raw_val)
+            return any(
+                min_v <= num <= max_v
+                for min_v, max_v in allowed_vals
+                if isinstance(min_v, (int, float)) and isinstance(max_v, (int, float))
+            )
+        except (ValueError, TypeError):
+            return False
+
+    # 3. Прямое сравнение для текстовых/точных значений
+    return str(raw_val) in allowed_vals

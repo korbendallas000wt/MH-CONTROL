@@ -6,17 +6,21 @@
 
 | Модуль | Версия | Роль |
 |--------|--------|------|
-| `main_window.py` | v1.0.8 | Оркестратор, LoadingSplash, асинхронный старт, маршрутизация сигналов |
-| `proxy_sources.py` | v2.1.0 | SRP-агрегатор источников, скрытый граб, инкрементальное обогащение |
-| `proxy_selector.py` | v1.0.7 | Верификация (4 режима), умные фильтры, GEO-batch, экспорт YAML |
+| `main_window.py` | v1.0.8 | Оркестратор, LoadingSplash, асинхронный старт, маршрутизация |
+| `proxy_sources.py` | v2.4.0 | SRP-агрегатор UI, делегирование логики в `core.source_worker` |
+| `proxy_selector.py` | v1.0.8 | Верификация (4 режима), умные фильтры, экспорт через `core.proxy_exporter` |
 | `proxy_monitor.py` | v0.6.0 | Live-таблица соединений, zombie-фильтр, диапазонные фильтры |
-| `proxy_inspector.py` | v1.0.4 | Детальный анализ ноды, делегирование тестов ядру, GEO-diff |
+| `proxy_inspector.py` | v2.2.0 | Детальный анализ, надёжный маппинг провайдеров, физическое удаление из YAML |
 | `core/db_proxy.py` | v0.2.0 | Единый слой БД: атомарная запись, кэш, batch, fallback |
 | `core/test_runner.py` | v1.0.2 | Универсальный тестовый диспетчер (status/ping/type/geo), safe-write |
-| `core/mihomo_api.py` | v1.1.0 | Единый клиент API Mihomo (retry, группы, соединения, TCP/geo) |
+| `core/mihomo_api.py` | v1.3.0 | Единый клиент API Mihomo (retry, группы, маппинг провайдеров, удаление из YAML) |
+| `core/proxy_parsers.py`| v0.1.2 | Фабрика парсеров URI (VMESS, VLESS, Trojan, SS, Hysteria) |
+| `core/content_extractor.py`| v1.0.1 | Умный детектор форматов (HTML/YAML/raw text) |
+| `core/proxy_exporter.py`| v1.0.1 | Безопасный экспорт прокси в валидный YAML для Mihomo |
+| `core/source_worker.py`| v1.0.2 | Фоновая обработка источников, парсинг и инкрементальное обогащение |
 | `core/proxy_query.py` | v1.0.2 | Движок выборки нод (пресеты, O(N) фильтрация, сортировка) |
 | `core/gui_utils.py` | v0.3.0 | ColumnFilterDialog, apply_column_filter, анимации ячеек |
-| `core/proxy_utils.py` | v0.3.1 | Форматирование, константы, списки игнора |
+| `core/proxy_utils.py` | v0.3.1 | Утилиты форматирования, константы (без циклических зависимостей) |
 | `core/path_manager.py` | v1.0.0 | Автопоиск путей, валидация, кэш settings.json |
 
 ## 📁 Структура проекта

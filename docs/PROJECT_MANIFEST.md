@@ -19,16 +19,19 @@
 | `proxy_inspector.py` | v1.0.4 | Инспектор. 4x QGroupBox, делегирование тестов ядру, умные апдейты (пинг/GEO/тип), GEO-diff, functools.partial. |
 
 ### Ядро (core/)
-
 | Модуль | Версия | Роль |
 |--------|--------|------|
-| `core/db_proxy.py` | v0.2.0 | Единый шлюз данных. Атомарная запись (.tmp → os.replace), потокобезопасный кэш (_DB_LOCK), batch-патчи, reset_cache(). |
-| `core/test_runner.py` | v1.0.2 | Универсальный тестовый диспетчер. Режимы: status/ping/type/geo. Safe-write логика, batch-накопление патчей. |
-| `core/mihomo_api.py` | v1.1.0 | Единый клиент API Mihomo. Retry-логика, методы для групп и соединений, TCP/geo проверки. |
-| `core/proxy_query.py` | v1.0.2 | Движок выборки нод. Пресеты из query_presets.json, O(N) фильтрация, сортировка, лимитирование. |
-| `core/gui_utils.py` | v0.3.0 | ColumnFilterDialog (числовые диапазоны, поиск), apply_column_filter (унификация), animate_test_cell. |
-| `core/proxy_utils.py` | v0.3.1 | Утилиты форматирования (_fmt_bytes, _fmt_duration), константы (HOST_CHECK_SERVICES, IGNORE_NAMES). |
-| `core/path_manager.py` | v1.0.0 | resolve() — автопоиск бинарника/конфига, валидация структуры, кэш путей в settings.json. |
+| `core/db_proxy.py` | v0.2.0 | Единый шлюз данных. Атомарная запись, потокобезопасный кэш, batch-патчи. |
+| `core/test_runner.py` | v1.0.2 | Универсальный тестовый диспетчер. Режимы status/ping/type/geo, rolling-average, batch-запись. |
+| `core/mihomo_api.py` | v1.3.0 | Клиент API Mihomo. Retry, маппинг провайдеров, физическое удаление нод из YAML. |
+| `core/proxy_parsers.py`| v0.1.2 | Фабрика парсеров URI. Поддержка VMESS, VLESS (Reality), Trojan, SS, Hysteria2. |
+| `core/content_extractor.py`| v1.0.1 | Детектор форматов. Отсечение HTML-мусора, парсинг YAML и raw-текста. |
+| `core/proxy_exporter.py`| v1.0.1 | Экспорт в YAML. Сохранение вложенных словарей транспорта, атомарная запись. |
+| `core/source_worker.py`| v1.0.2 | Фоновая обработка источников. Делегирован из UI, инкрементальное обогащение. |
+| `core/proxy_query.py` | v1.0.2 | Движок выборки нод. Пресеты, O(N) фильтрация, сортировка, лимитирование. |
+| `core/gui_utils.py` | v0.3.0 | ColumnFilterDialog (числовые диапазоны), apply_column_filter, анимации. |
+| `core/proxy_utils.py` | v0.3.1 | Утилиты форматирования, константы (исправлена циклическая зависимость). |
+| `core/path_manager.py` | v1.0.0 | Автопоиск путей, валидация структуры, кэш settings.json. |
 
 ---
 
