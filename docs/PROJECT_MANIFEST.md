@@ -1,3 +1,6 @@
+## 📄 PROJECT_MANIFEST.md (полная версия v1.0.9-dev)
+
+```markdown
 # MH-CONTROL — Project Manifest
 
 ## ЦЕЛЬ ПРОЕКТА
@@ -8,26 +11,30 @@
 
 ## АРХИТЕКТУРА
 
-### Оболочка + 4 UI-модуля + ядро
+### Оболочка + 5 UI-модулей + ядро
 
 | Модуль | Версия | Роль |
 |--------|--------|------|
-| `main_window.py` | v1.0.8 | Диспетчер. LoadingSplash, асинхронная инициализация виджетов, pyqtSignal-маршрутизация, closeEvent. Без бизнес-логики. |
-| `proxy_sources.py` | v2.1.0 | SRP-агрегатор. Парсинг источников, скрытый QWebEngineView, инкрементальное обогащение, защита PROTECTED-полей. |
-| `proxy_selector.py` | v1.0.7 | Верификация. 4 режима проверок, ColumnFilterDialog, GEO-batch, Safe-Write/Overwrite, экспорт с gatekeeper. |
-| `proxy_monitor.py` | v0.6.0 | Монитор. Поллер /connections, zombie-фильтр, диапазонные фильтры, toggle DIRECT, двойной клик → inspect_requested. |
-| `proxy_inspector.py` | v1.0.4 | Инспектор. 4x QGroupBox, делегирование тестов ядру, умные апдейты (пинг/GEO/тип), GEO-diff, functools.partial. |
+| `main_window.py` | v1.0.9 | **Оболочка**. Диспетчер. LoadingSplash, асинхронный старт, маршрутизация сигналов, честная проверка API Mihomo в статус-баре, корректный `closeEvent` для 5 виджетов. |
+| `proxy_sources.py` | v2.4.0 | **Источники**. SRP-агрегатор UI. Делегирование парсинга и записи в `core.source_worker`, нормализация URL, скрытый авто-граб через QWebEngineView. |
+| `proxy_selector.py` | v1.0.9 | **Селектор**. Верификация. 5 режимов (включая `mihomo_validation`), колонка "Стек" с цветовой индикацией, умные фильтры, экспорт с gatekeeper. |
+| `proxy_monitor.py` | v0.6.0 | **Монитор**. Поллер `/connections`, zombie-фильтр (>5с без трафика), диапазонные фильтры, toggle DIRECT, маршрутизация нод в Селектор. |
+| `proxy_inspector.py` | v2.2.0 | **Инспектор**. Надёжный маппинг провайдеров, физическое удаление ноды из YAML-файлов провайдеров, строгая 5-строчная компоновка блоков, делегирование тестов ядру. |
+| `settings_manager.py`| v0.8.0 | **Настройки**. GUI-менеджер конфигурации Mihomo. 9 категорий, атомарная запись YAML, валидация конфига, горячее применение через API. |
 
 ### Ядро (core/)
+
 | Модуль | Версия | Роль |
 |--------|--------|------|
 | `core/db_proxy.py` | v0.2.0 | Единый шлюз данных. Атомарная запись, потокобезопасный кэш, batch-патчи. |
-| `core/test_runner.py` | v1.0.2 | Универсальный тестовый диспетчер. Режимы status/ping/type/geo, rolling-average, batch-запись. |
-| `core/mihomo_api.py` | v1.3.0 | Клиент API Mihomo. Retry, маппинг провайдеров, физическое удаление нод из YAML. |
-| `core/proxy_parsers.py`| v0.1.2 | Фабрика парсеров URI. Поддержка VMESS, VLESS (Reality), Trojan, SS, Hysteria2. |
-| `core/content_extractor.py`| v1.0.1 | Детектор форматов. Отсечение HTML-мусора, парсинг YAML и raw-текста. |
-| `core/proxy_exporter.py`| v1.0.1 | Экспорт в YAML. Сохранение вложенных словарей транспорта, атомарная запись. |
-| `core/source_worker.py`| v1.0.2 | Фоновая обработка источников. Делегирован из UI, инкрементальное обогащение. |
+| `core/test_runner.py` | v1.0.3 | Универсальный тестовый диспетчер. 5 режимов (status/ping/type/geo/mihomo_validation), rolling-average, batch-запись. |
+| `core/mihomo_api.py` | v1.4.1 | Клиент API Mihomo. Retry, маппинг провайдеров, физическое удаление нод из YAML, update_config. |
+| `core/proxy_parsers.py` | v0.1.2 | Фабрика парсеров URI. Поддержка VMESS, VLESS (Reality), Trojan, SS, Hysteria2. |
+| `core/content_extractor.py` | v1.0.1 | Детектор форматов. Отсечение HTML-мусора, парсинг YAML и raw-текста. |
+| `core/proxy_exporter.py` | v1.0.1 | Экспорт в YAML. Сохранение вложенных словарей транспорта, атомарная запись. |
+| `core/source_worker.py` | v1.0.3 | Фоновая обработка источников. Делегирован из UI, инкрементальное обогащение, защита stack_valid. |
+| `core/config_manager.py` | v1.1.0 | Менеджер конфигурации Mihomo. Валидация, атомарная запись, безопасное слияние. |
+| `core/diagnose_proxy.py` | v1.0.0 | CLI-инструмент для диагностики URI. Парсинг, генерация YAML, TCP-проверка. |
 | `core/proxy_query.py` | v1.0.2 | Движок выборки нод. Пресеты, O(N) фильтрация, сортировка, лимитирование. |
 | `core/gui_utils.py` | v0.3.0 | ColumnFilterDialog (числовые диапазоны), apply_column_filter, анимации. |
 | `core/proxy_utils.py` | v0.3.1 | Утилиты форматирования, константы (исправлена циклическая зависимость). |
@@ -64,6 +71,12 @@
 - Retry-логика: 2 попытки, timeout 3.0s, proxies=None
 - Обработка 5xx: автоматическая повторная попытка
 
+### Конфигурация
+
+- Все изменения в `config.yaml` проходят через **core/config_manager** (валидация + атомарная запись)
+- Синхронизация с ядром через `MihomoClient.update_config`
+- Защита от записи битого конфига: предварительная валидация перед сохранением
+
 ### Сигналы
 
 - **inspect_requested(str)** → `inspector.load_proxy(slug)`
@@ -80,7 +93,7 @@
 
 ### Тестирование
 
-- Все проверки (status/ping/type/geo) делегируются в **core/test_runner.py**
+- Все проверки (status/ping/type/geo/mihomo_validation) делегируются в **core/test_runner.py**
 - Safe-write логика: `write_mode=1` (только пустые поля), `write_mode=2` (перезапись)
 - Batch-накопление патчей в памяти, единая запись в конце сессии
 - Защита PROTECTED-полей: `created_at`, runtime-метрики
@@ -131,18 +144,56 @@
 
 ### Высокий приоритет
 
-- **settings_manager.py**: режим Mihomo (rule/global/direct), темы, пути, тоггл поллера
 - **Индикатор режима** в статус-баре (rule/global/direct)
+- **Реализация секции "Провайдеры"** в settings_manager (список из API, кнопки Reload/Clear cache)
 
 ### Средний приоритет
 
-- **ИИ-описание процессов/хостов** через встроенный QWebEngineView
-- **Оптимизация сплэш-экрана**: GIF <1MB, fallback на текст
+- **Расширенная валидация** конфигов (URL-форматы, диапазоны, IP:PORT)
+- **Поиск по настройкам** с подсветкой найденных секций
 
 ### Низкий приоритет
 
+- **Темы оформления** (светлая/тёмная)
+- **Экспорт/импорт конфигурации** с резервным копированием
+- **Оптимизация Splash-экрана** (GIF <1MB, fallback)
 - **Системный поллер ss -tunap** (опционально, требует sudo/Polkit)
-- **Экспорт правил маршрутизации** в YAML
 
 ---
 
+## БЫСТРЫЙ СТАРТ ДЛЯ НОВОГО ЧАТА
+
+```
+🔹 Проект: MH-CONTROL (Manjaro Linux, PyQt6, Python 3.10+)
+🔹 Ветка: dev (GitHub: korbendallas000wt/MH-CONTROL)
+🔹 Архитектура: DB-First, модульная, сигнальная маршрутизация, SRP
+🔹 Ключевые файлы:
+   - main_window.py v1.0.9 (оркестратор, LoadingSplash, 5 вкладок)
+   - proxy_sources.py v2.4.0 (SRP-агрегатор, делегирование в core)
+   - proxy_selector.py v1.0.9 (5 режимов, колонка "Стек", экспорт)
+   - proxy_monitor.py v0.6.0 (live-соединения, zombie-фильтр)
+   - proxy_inspector.py v2.2.0 (маппинг провайдеров, удаление из YAML)
+   - settings_manager.py v0.8.0 (9 категорий настроек, горячая перезагрузка)
+   - core/db_proxy.py v0.2.0 (атомарная запись, кэш, batch)
+   - core/test_runner.py v1.0.3 (5 режимов, mihomo_validation)
+   - core/mihomo_api.py v1.4.1 (retry, update_config, удаление из YAML)
+   - core/config_manager.py v1.1.0 (валидация, атомарная запись)
+🔹 Контракты:
+   - Данные: только через core/db_proxy (прямой JSON-доступ запрещён)
+   - Сеть: только через core/mihomo_api (proxies=None, timeout=3s, retry=2)
+   - Тесты: только через core/test_runner (safe-write, batch-накопление)
+   - Конфиг: только через core/config_manager (валидация + атомарная запись)
+   - Сигналы: inspect_requested(str) ↔ load_proxy(slug) | back_requested()
+   - Потоки: каждый виджет → свой threading.Event; межпоточный UI → functools.partial / QTimer
+🔹 Стиль работы:
+   - Отчёт → блоки документации → команды → «готово»
+   - Комментарии вне bash-блоков, команды копируются целиком
+   - Общение на «ты», режим «Тишина» по сигналу +тихо
+```
+
+---
+
+## ЗАКЛЮЧЕНИЕ
+
+Проект перешёл от стадии прототипирования к **стабильной производственной базе**. Все модули изолированы, контракты зафиксированы, сигнальная шина отлажена. Дальнейшее развитие может вестись параллельно по нескольким направлениям без риска регрессов или каскадных поломок.
+```
