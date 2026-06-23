@@ -1,18 +1,28 @@
 #!/usr/bin/env python3
 """
-core/mihomo_api.py v1.3.0
+core/mihomo_api.py v1.4.1
 Единый клиент для взаимодействия с API Mihomo.
+✅ Добавлен метод update_config для горячей перезагрузки настроек через API.
 ✅ Добавлены методы для построения карты провайдеров и физического удаления нод из YAML.
 ✅ Поддержка GET, PUT, DELETE с retry-логикой и обработкой 5xx.
 ✅ Импорт IGNORE_NAMES для фильтрации служебных нод.
+✅ ФИКС: Добавлена поддержка прямого запуска через python core/mihomo_api.py
 """
+import sys
 import os
 import socket
 import time
 import yaml
 import requests
-from typing import Optional, Dict, List, Set
+from typing import Optional, Dict, List, Set, Tuple
+from pathlib import Path
 from PyQt6.QtCore import QThread
+
+# 🔧 ФИКС: Добавляем корень проекта в sys.path для корректной работы при прямом запуске
+if __name__ == "__main__":
+    project_root = Path(__file__).resolve().parent.parent
+    if str(project_root) not in sys.path:
+        sys.path.insert(0, str(project_root))
 
 from core.proxy_utils import IGNORE_NAMES
 from core.path_manager import get as get_path
@@ -271,6 +281,23 @@ class MihomoClient:
         return r.json() if r else None
 
     @classmethod
+    def update_config(cls, payload: dict) -> Tuple[bool, str]:
+        """
+        Отправляет частичное обновление конфигурации в Mihomo через PUT /configs.
+        :param payload: Словарь с обновляемыми ключами (например, {"mode": "global", "allow-lan": True}).
+        :return: Кортеж (Успех: bool, Сообщение: str).
+        """
+        r = cls._req("PUT", "/configs", json_data=payload)
+        if r is not None and r.status_code in (200, 204):
+            return True, "✅ Настройки применены к Mihomo"
+        elif r is not None:
+            # Mihomo часто возвращает детали ошибки в теле ответа при 400 Bad Request
+            err_msg = r.json().get("message", "Неизвестная ошибка API") if r.headers.get("content-type", "").startswith("application/json") else r.text
+            return False, f"❌ Ошибка API Mihomo: {err_msg}"
+        else:
+            return False, "❌ Не удалось соединиться с API Mihomo (проверьте, запущен ли он)"
+
+    @classmethod
     def set_mode(cls, mode: str) -> bool:
         """
         Установка режима проксирования.
@@ -358,3 +385,11 @@ class MihomoClient:
 # ⚠️ ВРЕМЕННЫЙ АЛИАС для обратной совместимости.
 # Позволяет старым модулям делать `from core.mihomo_api import APIClient` без изменений.
 APIClient = MihomoClient
+
+
+# ============================================================================
+# 🧪 МИКРО-ТЕСТ (Опционально, для проверки импортов)
+# ============================================================================
+if __name__ == "__main__":
+    print("✅ Модуль mihomo_api.py успешно импортирован и готов к работе.")
+    print(f"📂 Проектная директория добавлена в sys.path: {Path(__file__).resolve().parent.parent}")

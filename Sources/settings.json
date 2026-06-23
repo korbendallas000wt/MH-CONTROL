@@ -1,0 +1,8 @@
+{
+  "mihomo_config_dir": "/home/lin/.config/mihomo",
+  "mihomo_bin": "/usr/bin/mihomo",
+  "providers_dir": "/home/lin/.config/mihomo/providers",
+  "db_path": "/home/lin/Scripts/MH-CONTROL/Repo/proxy/master_proxy_db.json",
+  "flags_dir": "/home/lin/Scripts/MH-CONTROL/Repo/assets/flags",
+  "initialized": true
+}

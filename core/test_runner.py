@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-core/test_runner.py v1.0.2 (Circular Import Fix)
+core/test_runner.py v1.0.3 (Mihomo Validation Mode)
 Единый тестовый диспетчер ядра. Вынесенная логика проверок из inspector и selector.
-✅ Поддержка режимов: status, ping, type, geo
+✅ Поддержка режимов: status, ping, type, geo, mihomo_validation
 ✅ Поддержка режимов записи: 0 (только тест), 1 (заполнить пустые), 2 (перезаписать всё)
 ✅ Потокобезопасная работа, batch-обновления GEO, rolling-average для пинга.
 ✅ ОПТИМИЗАЦИЯ: Накопление патчей в памяти и ЕДИНОРАЗОВАЯ запись batch_update_proxy в конце.
@@ -21,7 +21,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from PyQt6.QtCore import QThread, pyqtSignal
 
 from core.db_proxy import load_master_db, batch_update_proxy
-# ✅ ИСПРАВЛЕНИЕ: Импорт напрямую из mihomo_api, чтобы разорвать цикл
 from core.mihomo_api import MihomoClient
 
 
@@ -83,10 +82,13 @@ class TestWorker(QThread):
 
         if self.mode == "geo":
             self._run_geo_batch()
+        elif self.mode == "mihomo_validation":
+            self._run_mihomo_validation()
         else:
             self._run_threaded_checks()
 
         # ЕДИНОРАЗОВАЯ пакетная запись всех накопленных изменений в конце теста
+        # (Для mihomo_validation запись также гарантируется внутри самого метода)
         if self.pending_patches:
             batch_update_proxy(self.pending_patches)
 
@@ -121,7 +123,6 @@ class TestWorker(QThread):
 
             try:
                 if self.mode == "status":
-                    # ✅ Используем MihomoClient вместо APIClient
                     if MihomoClient.check_tcp_alive(ip, port, timeout=1.5):
                         patch = {
                             "status": "alive",
@@ -310,3 +311,58 @@ class TestWorker(QThread):
 
             if i + batch_size < len(ips):
                 time.sleep(1.4)
+
+    def _run_mihomo_validation(self):
+        """
+        Проверка полного протокольного стека прокси через API Mihomo.
+        Использует GET /proxies/{slug}/delay с ограниченной параллельностью.
+        """
+        total = len(self.slugs)
+        stats_lock = threading.Lock()
+
+        def process_slug(slug: str):
+            if self.stop_flag.is_set():
+                return
+
+            try:
+                delay = MihomoClient.get_delay(slug)
+                is_valid = delay > 0
+                patch = {"stack_valid": is_valid}
+
+                with stats_lock:
+                    self.stats["checked"] += 1
+                    if is_valid:
+                        self.stats["success"] += 1
+                    else:
+                        self.stats["failed"] += 1
+
+                self.test_finished.emit(slug, is_valid)
+
+                # Записываем независимо от write_mode, как указано в ТЗ
+                self.pending_patches[slug] = patch
+
+                with stats_lock:
+                    current = self.stats["checked"]
+                self.progress.emit(current, total)
+
+            except Exception:
+                with stats_lock:
+                    self.stats["checked"] += 1
+                    self.stats["errors"] += 1
+                self.test_finished.emit(slug, False)
+
+        # Жесткое ограничение max_workers=15 для «вежливой» нагрузки на API Mihomo
+        with ThreadPoolExecutor(max_workers=15) as executor:
+            futures = {executor.submit(process_slug, slug): slug for slug in self.slugs}
+            for future in as_completed(futures):
+                if self.stop_flag.is_set():
+                    break
+                try:
+                    future.result()
+                except Exception:
+                    with stats_lock:
+                        self.stats["errors"] += 1
+
+        # В конце метода вызываем пакетную запись, если словарь не пуст
+        if self.pending_patches:
+            batch_update_proxy(self.pending_patches)

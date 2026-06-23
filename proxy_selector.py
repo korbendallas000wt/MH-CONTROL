@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""proxy_selector.py v1.0.8 | Core Exporter Integration"""
+"""proxy_selector.py v1.0.9 | Stack Validation Column & Manual Control"""
 import sys, json, re, threading, yaml
 from pathlib import Path
 from typing import Dict, List, Optional, Union, Tuple, Set
@@ -23,7 +23,7 @@ except ImportError:
     def reset_cache(): pass
     def get_proxy(slug): return {}
     def apply_column_filter(val, filter_val): return True
-    def export_to_mihomo_yaml(slugs, path): return False  # Безопасный фоллбэк
+    def export_to_mihomo_yaml(slugs, path): return False
     class TestWorker: pass
     class ColumnFilterDialog:
         def __init__(self, *a, **k): self.reset_requested = False
@@ -85,10 +85,12 @@ class ProxySelectorWidget(QWidget):
         lay.addLayout(top_btns)
 
         self.tbl = QTableWidget()
-        cols = ["Статус", "Имя/Slug", "Тип", "Страна", "Город", "Регион", "Организация", "ASN", "Пинг", "Среднее", "Источник", "Опции", "Порт", "IPv4", "📅 Дата"]
+        # ✅ ОБНОВЛЁННЫЕ КОЛОНКИ: добавлен "Стек" (индекс 11)
+        cols = ["Статус", "Имя/Slug", "Тип", "Страна", "Город", "Регион", "Организация", "ASN", "Пинг", "Среднее", "Источник", "Стек", "Опции", "Порт", "IPv4", "📅 Дата"]
         self.tbl.setColumnCount(len(cols))
         self.tbl.setHorizontalHeaderLabels(cols)
-        widths = [80, 150, 65, 80, 90, 90, 100, 70, 60, 70, 110, 85, 55, 110, 110]
+        # ✅ ОБНОВЛЁННЫЕ ШИРИНЫ: добавлено 60 для "Стек", остальные сдвинуты
+        widths = [80, 150, 65, 80, 90, 90, 100, 70, 60, 70, 110, 60, 85, 55, 110, 110]
         for i, w in enumerate(widths): self.tbl.setColumnWidth(i, w)
 
         self.tbl.setSortingEnabled(True)
@@ -111,9 +113,10 @@ class ProxySelectorWidget(QWidget):
         self.btn_fill_type = QPushButton("🔧 Проверить Тип")
         self.btn_geo = QPushButton("🌍 Проверить ГЕО")
         self.btn_ping = QPushButton("⚡ Проверить Пинг")
+        self.btn_stack_valid = QPushButton("🛡️ Валидация Mihomo")  # ✅ НОВАЯ КНОПКА
         self.btn_stop = QPushButton("🛑 Стоп"); self.btn_stop.setEnabled(False)
 
-        self.bottom_ctrl_buttons = [self.btn_verify, self.btn_fill_type, self.btn_geo, self.btn_ping]
+        self.bottom_ctrl_buttons = [self.btn_verify, self.btn_fill_type, self.btn_geo, self.btn_ping, self.btn_stack_valid]
         for b in self.bottom_ctrl_buttons + [self.btn_stop]:
             b.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             bot_btns.addWidget(b)
@@ -135,11 +138,13 @@ class ProxySelectorWidget(QWidget):
         self.btn_fill_type.clicked.connect(lambda: self._start_verification("type"))
         self.btn_geo.clicked.connect(lambda: self._start_verification("geo"))
         self.btn_ping.clicked.connect(lambda: self._start_verification("ping"))
+        self.btn_stack_valid.clicked.connect(lambda: self._start_verification("mihomo_validation"))  # ✅ ПРИВЯЗКА
         self.btn_stop.clicked.connect(self._stop_verification)
 
     def _on_header_context_menu(self, pos):
         col = self.tbl.horizontalHeader().logicalIndexAt(pos)
-        if col == -1 or col not in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14): return
+        # ✅ ОБНОВЛЁННЫЙ СПИСОК ДОПУСТИМЫХ КОЛОНОК ДЛЯ ФИЛЬТРАЦИИ
+        if col == -1 or col not in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15): return
         self._show_column_filter(col)
 
     def _show_column_filter(self, col_idx: int):
@@ -165,11 +170,15 @@ class ProxySelectorWidget(QWidget):
                 values.add(avg if avg is not None else "—")
             elif col_idx == 10: values.add(d.get("provider") or "—")
             elif col_idx == 11:
+                # ✅ ОБРАБОТКА НОВОЙ КОЛОНКИ "СТЕК"
+                stack = d.get("stack_valid")
+                values.add("✅" if stack is True else "❌" if stack is False else "—")
+            elif col_idx == 12:
                 opts = " ".join(filter(None, ["🌊UDP" if d.get("udp") else "", "🌀XUDP" if d.get("xudp") else "", "🔥TFO" if d.get("tfo") else ""])) or "—"
                 values.add(opts)
-            elif col_idx == 12: values.add(d.get("port") or "—")
-            elif col_idx == 13: values.add(d.get("ip") or "—")
-            elif col_idx == 14:
+            elif col_idx == 13: values.add(d.get("port") or "—")
+            elif col_idx == 14: values.add(d.get("ip") or "—")
+            elif col_idx == 15:
                 created = d.get("created_at")
                 values.add((created or "—")[:10])
 
@@ -179,11 +188,12 @@ class ProxySelectorWidget(QWidget):
             else:
                 return
 
+        # ✅ ОБНОВЛЁННЫЕ ИМЕНА И КОНФИГУРАЦИЯ ДИАПАЗОНОВ
         names = {0: "Статус", 2: "Тип", 3: "Страна", 4: "Город", 5: "Регион", 6: "Организация",
-                 7: "ASN", 8: "Пинг", 9: "Среднее", 10: "Источник", 11: "Опции", 12: "Порт", 13: "IPv4", 14: "Дата"}
+                 7: "ASN", 8: "Пинг", 9: "Среднее", 10: "Источник", 11: "Стек", 12: "Опции", 13: "Порт", 14: "IPv4", 15: "Дата"}
         range_config = {
             7: {"is_numeric": True, "ranges": 20}, 8: {"is_numeric": True, "ranges": 20},
-            9: {"is_numeric": True, "ranges": 20}, 12: {"is_numeric": True, "ranges": 20}
+            9: {"is_numeric": True, "ranges": 20}, 13: {"is_numeric": True, "ranges": 20}
         }
         cfg = range_config.get(col_idx, {})
         dlg = ColumnFilterDialog(
@@ -242,6 +252,7 @@ class ProxySelectorWidget(QWidget):
             geo = d.get("geo", {})
             skip_col = False
 
+            # ✅ ОБНОВЛЁННЫЙ COL_MAP С УЧЁТОМ СДВИГА ИНДЕКСОВ
             col_map = {
                 0: d.get("status", "unknown"),
                 2: d.get("type") or "—",
@@ -253,10 +264,11 @@ class ProxySelectorWidget(QWidget):
                 8: d.get("latency"),
                 9: d.get("latency_avg"),
                 10: d.get("provider") or "—",
-                11: " ".join(filter(None, ["🌊UDP" if d.get("udp") else "", "🌀XUDP" if d.get("xudp") else "", "🔥TFO" if d.get("tfo") else ""])) or "—",
-                12: d.get("port"),
-                13: d.get("ip") or "—",
-                14: (d.get("created_at") or "—")[:10]
+                11: "✅" if d.get("stack_valid") is True else "❌" if d.get("stack_valid") is False else "—",
+                12: " ".join(filter(None, ["🌊UDP" if d.get("udp") else "", "🌀XUDP" if d.get("xudp") else "", "🔥TFO" if d.get("tfo") else ""])) or "—",
+                13: d.get("port"),
+                14: d.get("ip") or "—",
+                15: (d.get("created_at") or "—")[:10]
             }
 
             for c_idx, filter_val in self.column_filters.items():
@@ -292,12 +304,20 @@ class ProxySelectorWidget(QWidget):
 
             self.tbl.setItem(row, 10, SortableItem(d.get("provider") or "—"))
 
-            opts = " ".join(filter(None, ["🌊UDP" if d.get("udp") else "", "🌀XUDP" if d.get("xudp") else "", "🔥TFO" if d.get("tfo") else ""])) or "—"
-            self.tbl.setItem(row, 11, SortableItem(opts))
+            # ✅ ОТРИСОВКА КОЛОНКИ "СТЕК" С ЦВЕТОВОЙ ИНДИКАЦИЕЙ
+            stack_val = col_map[11]
+            stack_color = "#27ae60" if d.get("stack_valid") is True else "#c0392b" if d.get("stack_valid") is False else None
+            stack_item = SortableItem(stack_val)
+            if stack_color:
+                stack_item.setForeground(QBrush(QColor(stack_color)))
+            self.tbl.setItem(row, 11, stack_item)
 
-            self.tbl.setItem(row, 12, SortableItem(str(d.get("port") or "—"), d.get("port") or 0))
-            self.tbl.setItem(row, 13, SortableItem(d.get("ip") or "—"))
-            self.tbl.setItem(row, 14, SortableItem((d.get("created_at") or "—")[:10]))
+            opts = " ".join(filter(None, ["🌊UDP" if d.get("udp") else "", "🌀XUDP" if d.get("xudp") else "", "🔥TFO" if d.get("tfo") else ""])) or "—"
+            self.tbl.setItem(row, 12, SortableItem(opts))
+
+            self.tbl.setItem(row, 13, SortableItem(str(d.get("port") or "—"), d.get("port") or 0))
+            self.tbl.setItem(row, 14, SortableItem(d.get("ip") or "—"))
+            self.tbl.setItem(row, 15, SortableItem((d.get("created_at") or "—")[:10]))
 
             self.slug_to_row[slug] = row
             row += 1
@@ -408,6 +428,7 @@ class ProxySelectorWidget(QWidget):
             if slug_item:
                 slug = slug_item.text()
                 proxy = self.db.get(slug)
+                # ✅ СТРОГАЯ ПРОВЕРКА ТОЛЬКО НА ВАЛИДНЫЙ ТИП. НИКАКОЙ АВТО-ФИЛЬТРАЦИИ ПО stack_valid!
                 if proxy and proxy.get("type") in VALID_MIHOMO_TYPES:
                     valid_slugs.append(slug)
 
@@ -430,7 +451,7 @@ class ProxySelectorWidget(QWidget):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     w = ProxySelectorWidget()
-    w.resize(1100, 600)
-    w.setWindowTitle("MH-CONTROL Selector v1.0.8 (Core Exporter Integration)")
+    w.resize(1150, 600) # Немного расширил окно для новой колонки
+    w.setWindowTitle("MH-CONTROL Selector v1.0.9 (Stack Validation)")
     w.show()
     sys.exit(app.exec())

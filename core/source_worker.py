@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-core/source_worker.py v1.0.2
+core/source_worker.py v1.0.3
 Фоновый воркер для скачивания, извлечения, парсинга и записи прокси в БД.
 ✅ Полная замена SearchWorker из proxy_sources.py.
 ✅ Делегирование извлечения в core.content_extractor.
@@ -8,6 +8,7 @@ core/source_worker.py v1.0.2
 ✅ Инкрементальное обогащение БД с защитой PROTECTED полей.
 ✅ ФИКС: Исправлено завышение счётчика "new" при дубликатах внутри одного источника.
 ✅ ФИКС: Добавлена поддержка прямого запуска через python core/source_worker.py
+✅ ФИКС: Добавлено "stack_valid" в PROTECTED для защиты от перезаписи при обогащении.
 """
 import sys
 import re
@@ -78,7 +79,7 @@ class SourceWorker(QThread):
         PROTECTED = {
             "status", "alive", "delay", "latency", "lat_avg", "lat_min", "lat_max",
             "ping_samples", "history", "geo", "last_check", "score",
-            "udp", "xudp", "tfo", "tls", "source", "created_at"
+            "udp", "xudp", "tfo", "tls", "source", "created_at", "stack_valid"
         }
 
         stats = []

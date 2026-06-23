@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# gui/main_window.py v1.0.6 (Fixed QMovie Import + Splash Screen + Emoji Fix)
-import sys, socket, webbrowser, subprocess
+# gui/main_window.py v1.0.9 (Settings Manager Integration)
+import sys, webbrowser, subprocess
 from pathlib import Path
 from PyQt6.QtWidgets import (QApplication, QMainWindow, QTabWidget, QStatusBar,
                              QWidget, QHBoxLayout, QVBoxLayout, QLabel, QPushButton,
                              QSizePolicy, QProgressBar)
-from PyQt6.QtCore import Qt, QTimer, QSize, QProcess
+from PyQt6.QtCore import Qt, QTimer, QSize, QProcess, QCoreApplication
 from PyQt6.QtGui import QPixmap, QIcon, QFont, QMovie
+
+from core.mihomo_api import MihomoClient
+from settings_manager import SettingsManagerWidget
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -20,7 +23,6 @@ class LoadingSplash(QWidget):
         self.setWindowFlags(Qt.WindowType.SplashScreen | Qt.WindowType.FramelessWindowHint)
         self.resize(420, 280)
         self.setStyleSheet("background-color: #1e1e1e; border: 2px solid #2980b9; border-radius: 12px;")
-
         lay = QVBoxLayout(self)
         lay.setContentsMargins(30, 30, 30, 30)
         lay.setSpacing(20)
@@ -29,7 +31,6 @@ class LoadingSplash(QWidget):
         self.lbl_gif = QLabel()
         self.lbl_gif.setAlignment(Qt.AlignmentFlag.AlignCenter)
         gif_path = BASE_DIR / "assets" / "loading.gif"
-
         if gif_path.exists():
             self.movie = QMovie(str(gif_path))
             self.lbl_gif.setMovie(self.movie)
@@ -67,9 +68,11 @@ class MainWindow(QMainWindow):
         super().__init__()
         from core.path_manager import resolve
         resolve()
+
         self.setWindowTitle("MH-CONTROL")
         self.resize(1280, 760)
         self._last_tab = 0
+
         self.tabs = QTabWidget()
 
         # Импорт модулей
@@ -83,23 +86,37 @@ class MainWindow(QMainWindow):
         self.selector = ProxySelectorWidget()
         self.monitor = ProxyMonitorWidget()
         self.inspector = ProxyInspectorWidget()
+        self.settings = SettingsManagerWidget()
 
-        # ✅ ИСПРАВЛЕННЫЕ ЭМОДЗИ (📡 -> 📊 для Монитора)
+        # ✅ ИСПРАВЛЕННЫЕ ЭМОДЗИ (📡 -> 📊 для Монитора) + НОВАЯ ВКЛАДКА
         self.tabs.addTab(self.sources, "📡 Источники")
         self.tabs.addTab(self.selector, "🎯 Селектор")
         self.tabs.addTab(self.monitor, "📊 Монитор")
         self.tabs.addTab(self.inspector, "🔍 Инспектор")
+        self.tabs.addTab(self.settings, "🔧 Конфигуратор")
 
         self.setCentralWidget(self.tabs)
 
-        # Маршрутизация
+        # ====================================================================
+        # 🛣️ МАРШРУТИЗАЦИЯ СИГНАЛОВ
+        # ====================================================================
+        # Базовая навигация
         self.monitor.inspect_requested.connect(self._open_inspector)
         self.selector.inspect_requested.connect(self._open_inspector)
         self.inspector.back_requested.connect(self._go_back)
 
+        # Передача данных из Монитора в Селектор
+        if hasattr(self.monitor, 'group_nodes_requested'):
+            self.monitor.group_nodes_requested.connect(self.selector.load_from_mihomo_group)
+
+        def _route_to_selector_and_switch(proxy_list):
+            self.tabs.setCurrentWidget(self.selector)
+            self.selector.load_from_active_connections(proxy_list)
+        self.monitor.active_proxies_requested.connect(_route_to_selector_and_switch)
+
         self.status = QStatusBar()
         self.setStatusBar(self.status)
-        self.status.showMessage("✅ Готово | v1.0.6-dev")
+        self.status.showMessage("✅ Готово | v1.0.9-dev")
 
         self._init_mihomo_ctrl()
 
@@ -147,6 +164,7 @@ class MainWindow(QMainWindow):
         self.status_timer = QTimer()
         self.status_timer.timeout.connect(self._check_mihomo_status)
         self.status_timer.start(2000)
+
         self._check_mihomo_status()
 
     def _run_systemctl(self, action: str):
@@ -157,27 +175,44 @@ class MainWindow(QMainWindow):
                 self.status.showMessage(f"⚙️ Mihomo {action}-ed", 2000)
                 QTimer.singleShot(1000, self._check_mihomo_status)
                 return
-        except: pass
+        except Exception:
+            pass
+
         self.status.showMessage("⚠️ systemctl недоступен, пробую прямой запуск...", 3000)
         proc = QProcess()
-        if action == "start": proc.start("/usr/bin/mihomo", ["-d", str(Path.home() / ".config" / "mihomo")])
-        elif action in ("stop", "restart"): proc.start("pkill", ["-x", "mihomo"])
+        if action == "start":
+            proc.start("/usr/bin/mihomo", ["-d", str(Path.home() / ".config" / "mihomo")])
+        elif action in ("stop", "restart"):
+            proc.start("pkill", ["-x", "mihomo"])
         proc.waitForFinished(3000)
         QTimer.singleShot(1000, self._check_mihomo_status)
 
     def _check_mihomo_status(self):
         try:
-            with socket.create_connection(("127.0.0.1", 9090), timeout=0.5):
-                self.indicator.setStyleSheet("background: #27ae60; border: 2px solid #ffdf00; border-radius: 12px;")
-                self.btn_start.setEnabled(False); self.btn_stop.setEnabled(True); self.btn_restart.setEnabled(True)
-                return
-        except: pass
-        self.indicator.setStyleSheet("background: #c0392b; border: 2px solid #ffdf00; border-radius: 12px;")
-        self.btn_start.setEnabled(True); self.btn_stop.setEnabled(False); self.btn_restart.setEnabled(False)
+            ver = MihomoClient.get_version()
+            alive = bool(ver and ver.get("version"))
+        except Exception:
+            alive = False
 
-    def _mihomo_start(self): self._run_systemctl("start")
-    def _mihomo_stop(self): self._run_systemctl("stop")
-    def _mihomo_restart(self): self._run_systemctl("restart")
+        if alive:
+            self.indicator.setStyleSheet("background: #27ae60; border: 2px solid #ffdf00; border-radius: 12px;")
+            self.btn_start.setEnabled(False)
+            self.btn_stop.setEnabled(True)
+            self.btn_restart.setEnabled(True)
+        else:
+            self.indicator.setStyleSheet("background: #c0392b; border: 2px solid #ffdf00; border-radius: 12px;")
+            self.btn_start.setEnabled(True)
+            self.btn_stop.setEnabled(False)
+            self.btn_restart.setEnabled(False)
+
+    def _mihomo_start(self):
+        self._run_systemctl("start")
+
+    def _mihomo_stop(self):
+        self._run_systemctl("stop")
+
+    def _mihomo_restart(self):
+        self._run_systemctl("restart")
 
     def _open_inspector(self, name: str):
         self._last_tab = self.tabs.currentIndex()
@@ -188,15 +223,21 @@ class MainWindow(QMainWindow):
         self.tabs.setCurrentIndex(self._last_tab)
 
     def closeEvent(self, event):
+        # Остановка всех фоновых потоков виджетов
         self.sources.stop_flag.set()
         self.selector.stop_flag.set()
         self.monitor.stop_flag.set()
         self.inspector.stop_flag.set()
+        self.settings.stop_flag.set()  # ✅ Остановка поллера и воркеров настроек
+
         self.status_timer.stop()
         event.accept()
 
 
 if __name__ == "__main__":
+    # ✅ КРИТИЧЕСКИ ВАЖНО для WebEngine: до создания QApplication
+    QCoreApplication.setAttribute(Qt.ApplicationAttribute.AA_ShareOpenGLContexts, True)
+
     app = QApplication(sys.argv)
 
     # 1. Показываем красивый экран загрузки
@@ -204,9 +245,8 @@ if __name__ == "__main__":
     splash.show()
     splash.set_message("Инициализация путей и конфигурации...")
 
-    # 2. Создаем главное окно (здесь происходит чтение 42к записей)
+    # 2. Создаем главное окно (здесь происходит чтение записей)
     splash.set_message("Загрузка базы данных прокси...\nПожалуйста, подождите.")
-
     w = MainWindow()
 
     # 3. Убираем заставку и показываем приложение
