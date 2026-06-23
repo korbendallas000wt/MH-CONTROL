@@ -1,4 +1,4 @@
-## 📄 PROJECT_MANIFEST.md (полная версия v2.0.1)
+## 📄 PROJECT_MANIFEST.md (полная версия v1.1.2)
 
 ```markdown
 # MH-CONTROL — Project Manifest
@@ -20,13 +20,13 @@
 | `proxy_selector.py` | v1.0.9 | **Селектор**. Верификация. 5 режимов (включая `mihomo_validation`), колонка "Стек" с цветовой индикацией, умные фильтры, экспорт с gatekeeper. |
 | `proxy_monitor.py` | v0.6.0 | **Монитор**. Поллер `/connections`, zombie-фильтр (>5с без трафика), диапазонные фильтры, toggle DIRECT, маршрутизация нод в Селектор. |
 | `proxy_inspector.py` | v2.2.0 | **Инспектор**. Надёжный маппинг провайдеров, физическое удаление ноды из YAML-файлов провайдеров, строгая 5-строчная компоновка блоков, делегирование тестов ядру. |
-| `settings_manager.py`| v1.0.1 | **Конфигуратор**. GUI-менеджер конфигурации Mihomo. Модель "массив пар", 3-уровневая подсветка YAML, виртуальные пары, динамическая UI-фабрика. |
+| `settings_manager.py`| v1.1.2 | **Конфигуратор**. GUI-менеджер конфигурации Mihomo. SRP, модель "массив пар", 3-уровневая подсветка YAML, виртуальные пары, динамическая UI-фабрика, односторонняя синхронизация прокрутки. |
 
 ### Ядро (core/)
 
 | Модуль | Версия | Роль |
 |--------|--------|------|
-| `core/config_manager.py` | v2.0.1 | Единый центр управления конфигами. Модель "массив пар", виртуальные пары, валидация, атомарная запись. |
+| `core/config_manager.py` | v2.0.2 | Единый центр управления конфигами. Модель "массив пар", виртуальные пары, валидация, атомарная запись, разделение preview/save. |
 | `core/db_proxy.py` | v0.2.0 | Единый шлюз данных. Атомарная запись, потокобезопасный кэш, batch-патчи. |
 | `core/test_runner.py` | v1.0.3 | Универсальный тестовый диспетчер. 5 режимов (status/ping/type/geo/mihomo_validation), rolling-average, batch-запись. |
 | `core/mihomo_api.py` | v1.4.1 | Клиент API Mihomo. Retry, маппинг провайдеров, физическое удаление нод из YAML, update_config. |
@@ -36,7 +36,8 @@
 | `core/source_worker.py` | v1.0.3 | Фоновая обработка источников. Делегирован из UI, инкрементальное обогащение, защита stack_valid. |
 | `core/diagnose_proxy.py` | v1.0.0 | CLI-инструмент для диагностики URI. Парсинг, генерация YAML, TCP-проверка. |
 | `core/proxy_query.py` | v1.0.2 | Движок выборки нод. Пресеты, O(N) фильтрация, сортировка, лимитирование. |
-| `core/gui_utils.py` | v0.6.0 | ColumnFilterDialog, SchemaKeySelectorDialog, apply_column_filter, анимации. |
+| `core/yaml_preview.py` | v1.1.2 | Переиспользуемые компоненты для YAML-превью: PendingChangesHighlighter, read_widget_value, parse_list_of_int, create_yaml_preview_widget. |
+| `core/gui_utils.py` | v0.7.0 | ColumnFilterDialog, SchemaKeySelectorDialog, ClickableGroupBox, apply_column_filter, анимации. |
 | `core/proxy_utils.py` | v0.3.1 | Утилиты форматирования, константы (исправлена циклическая зависимость). |
 | `core/path_manager.py` | v1.0.0 | Автопоиск путей, валидация структуры, кэш settings.json. |
 
@@ -79,6 +80,7 @@
 - Синхронизация с ядром через `MihomoClient.update_config`
 - Защита от записи битого конфига: предварительная валидация перед сохранением
 - Модель "массив пар": `parse_config_to_pairs` → редактирование → `save_config_from_pairs`
+- Единый источник истины для значений: виджеты UI (через `read_widget_value`)
 
 ### Сигналы
 
@@ -142,6 +144,7 @@
 | Полл соединений (/connections) | 2.0 сек | Zombie-фильтр >5s без трафика |
 | Память (idle) | ~180-220 MB | Стабильно, утечек не обнаружено |
 | Фильтрация 30k записей | ~0.02 сек | O(N), кэш БД в памяти |
+| Генерация YAML-превью | O(n) | Без сортировки, прямой порядок по id |
 
 ---
 
@@ -149,18 +152,20 @@
 
 ### Высокий приоритет
 
-- **Индикатор режима** в статус-баре (rule/global/direct)
-- **Реализация секции "Провайдеры"** в settings_manager (список из API, кнопки Reload/Clear cache)
+- **Индикатор режима** в статус-баре (rule/global/direct) + тоггл поллера
+- **Конструктор подписок** на базе вынесенных компонентов `core/yaml_preview.py`
 - **Полная интеграция управления режимами Mihomo** через `settings_manager.py`
 
 ### Средний приоритет
 
+- **Адаптивная тема подсветки** (автоопределение светлой/тёмной темы через `QPalette`)
+- **Real-time валидация** конфига перед записью (предупреждения о некорректных типах)
 - **Расширенная валидация** конфигов (URL-форматы, диапазоны, IP:PORT)
 - **Поиск по настройкам** с подсветкой найденных секций
-- **Оптимизация Splash-экрана** (GIF <1MB, fallback)
 
 ### Низкий приоритет
 
+- **Финальная синхронизация** `GROUP_ID_RANGES` в `update_schema.py` с фактическими ID
 - **Темы оформления** (светлая/тёмная)
 - **Экспорт/импорт конфигурации** с резервным копированием
 - **Системный поллер ss -tunap** (опционально, требует sudo/Polkit)
@@ -180,17 +185,19 @@
    - proxy_selector.py v1.0.9 (5 режимов, колонка "Стек", экспорт)
    - proxy_monitor.py v0.6.0 (live-соединения, zombie-фильтр)
    - proxy_inspector.py v2.2.0 (маппинг провайдеров, удаление из YAML)
-   - settings_manager.py v1.0.1 (модель "массив пар", 3-уровневая подсветка YAML)
-   - core/config_manager.py v2.0.1 (единый центр управления конфигами, виртуальные пары)
+   - settings_manager.py v1.1.2 (SRP, модель "массив пар", 3-уровневая подсветка YAML)
+   - core/config_manager.py v2.0.2 (единый центр управления конфигами, виртуальные пары)
+   - core/yaml_preview.py v1.1.2 (PendingChangesHighlighter, read_widget_value, фабрики)
+   - core/gui_utils.py v0.7.0 (SchemaKeySelectorDialog, ClickableGroupBox, ColumnFilterDialog)
    - core/db_proxy.py v0.2.0 (атомарная запись, кэш, batch)
    - core/test_runner.py v1.0.3 (5 режимов, mihomo_validation)
    - core/mihomo_api.py v1.4.1 (retry, update_config, удаление из YAML)
-   - core/gui_utils.py v0.6.0 (SchemaKeySelectorDialog, ColumnFilterDialog)
 🔹 Контракты:
    - Данные: только через core/db_proxy (прямой JSON-доступ запрещён)
    - Сеть: только через core/mihomo_api (proxies=None, timeout=3s, retry=2)
    - Тесты: только через core/test_runner (safe-write, batch-накопление)
    - Конфиг: только через core/config_manager (модель "массив пар", валидация + атомарная запись)
+   - YAML-превью: только через core/yaml_preview (read_widget_value, PendingChangesHighlighter)
    - Сигналы: inspect_requested(str) ↔ load_proxy(slug) | back_requested()
    - Потоки: каждый виджет → свой threading.Event; межпоточный UI → functools.partial / QTimer
 🔹 Стиль работы:
@@ -203,5 +210,27 @@
 
 ## ЗАКЛЮЧЕНИЕ
 
-Проект перешёл от стадии прототипирования к **стабильной производственной базе** с архитектурой уровня v2.0.1. Ключевое достижение — переход на модель "массив пар" для работы с конфигурацией, что обеспечило прозрачность, тестируемость и динамическую генерацию UI из схемы `mihomo_schema.json`. Все модули изолированы, контракты зафиксированы, сигнальная шина отлажена.
+Проект перешёл от стадии прототипирования к **стабильной производственной базе** с архитектурой уровня v1.1.2. Ключевые достижения:
+- Переход на модель "массив пар" для работы с конфигурацией
+- Глубокий SRP-рефакторинг: `settings_manager.py` сокращён на 55%
+- Вынесение переиспользуемых компонентов в `core/yaml_preview.py` и `core/gui_utils.py`
+- Устранение рассинхронов UI ↔ YAML через единый источник истины (виджеты)
+- Оптимизация генерации YAML с O(n log n) до O(n)
+
+Все модули изолированы, контракты зафиксированы, сигнальная шина отлажена. Код готов к ревью, слиянию в `main` и последующему развитию на базе новой компонентной базы.
 ```
+
+---
+
+## 🚀 Блок команд для фиксации (скопируй целиком)
+
+```bash
+cd /home/lin/Scripts/MH-CONTROL/Repo
+git add README.md docs/CHANGELOG.md docs/PROJECT_MANIFEST.md
+git commit -m "docs: v1.1.2 — SRP refactoring, yaml_preview extraction, scroll sync, URL highlight fix"
+git push
+```
+
+---
+
+Готово, Корбен! Все три файла документации полностью обновлены до актуального состояния v1.1.2. Жду подтверждения «готово»! 🚀

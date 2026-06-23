@@ -1,3 +1,10 @@
+Отлично, Корбен! Масштабный рефакторинг — `-55%` кода, SRP, единый источник истины для YAML. Подготовил полные актуальные версии документации под **v1.1.2**.
+
+---
+
+## 📄 README.md (полная версия v1.1.2)
+
+```markdown
 # MH-CONTROL — Менеджер для Mihomo
 
 Приложение для управления прокси-подписками и агрегации прокси-листов в экосистеме Mihomo (Clash Meta).
@@ -11,8 +18,8 @@
 | `proxy_selector.py` | v1.0.9 | Верификация (5 режимов), умные фильтры, колонка "Стек", экспорт YAML |
 | `proxy_monitor.py` | v0.6.0 | Live-таблица соединений, zombie-фильтр, диапазонные фильтры |
 | `proxy_inspector.py` | v2.2.0 | Детальный анализ, надёжный маппинг провайдеров, физическое удаление из YAML |
-| `settings_manager.py` | v1.0.1 | GUI-конфигуратор Mihomo: модель "массив пар", 3-уровневая подсветка YAML, виртуальные пары |
-| `core/config_manager.py` | v2.0.1 | Единый центр управления конфигами: модель "массив пар", виртуальные пары, валидация, атомарная запись |
+| `settings_manager.py` | v1.1.2 | GUI-конфигуратор Mihomo: SRP, модель "массив пар", 3-уровневая подсветка YAML, виртуальные пары |
+| `core/config_manager.py` | v2.0.2 | Единый центр управления конфигами: модель "массив пар", виртуальные пары, валидация, атомарная запись |
 | `core/db_proxy.py` | v0.2.0 | Единый слой БД: атомарная запись, кэш, batch, fallback |
 | `core/test_runner.py` | v1.0.3 | Универсальный тестовый диспетчер (5 режимов), safe-write, mihomo_validation |
 | `core/mihomo_api.py` | v1.4.1 | Единый клиент API Mihomo (retry, группы, маппинг провайдеров, удаление из YAML) |
@@ -22,7 +29,8 @@
 | `core/source_worker.py` | v1.0.3 | Фоновая обработка источников, парсинг и инкрементальное обогащение |
 | `core/diagnose_proxy.py` | v1.0.0 | CLI-инструмент для диагностики одиночного URI прокси |
 | `core/proxy_query.py` | v1.0.2 | Движок выборки нод (пресеты, O(N) фильтрация, сортировка) |
-| `core/gui_utils.py` | v0.6.0 | ColumnFilterDialog, SchemaKeySelectorDialog, apply_column_filter, анимации |
+| `core/gui_utils.py` | v0.7.0 | ColumnFilterDialog, SchemaKeySelectorDialog, ClickableGroupBox, apply_column_filter, анимации |
+| `core/yaml_preview.py` | v1.1.2 | PendingChangesHighlighter, read_widget_value, parse_list_of_int, create_yaml_preview_widget |
 | `core/proxy_utils.py` | v0.3.1 | Утилиты форматирования, константы (без циклических зависимостей) |
 | `core/path_manager.py` | v1.0.0 | Автопоиск путей, валидация, кэш settings.json |
 
@@ -35,9 +43,9 @@ Repo/
 ├── proxy_selector.py         ✅ Верификация и экспорт (UI-слой)
 ├── proxy_monitor.py          ✅ Live-мониторинг соединений
 ├── proxy_inspector.py        ✅ Детальный анализ нод (UI-слой)
-├── settings_manager.py       ✅ GUI-конфигуратор Mihomo (модель "массив пар")
+├── settings_manager.py       ✅ GUI-конфигуратор Mihomo (SRP, модель "массив пар")
 ├── core/
-│   ├── config_manager.py     ✅ Единый центр управления конфигами (v2.0.1)
+│   ├── config_manager.py     ✅ Единый центр управления конфигами (v2.0.2)
 │   ├── db_proxy.py           ✅ Слой данных (master_proxy_db.json)
 │   ├── test_runner.py        ✅ Тестовый диспетчер (5 режимов)
 │   ├── mihomo_api.py         ✅ Клиент API Mihomo (retry, группы, соединения)
@@ -47,11 +55,12 @@ Repo/
 │   ├── source_worker.py      ✅ Фоновая обработка источников
 │   ├── diagnose_proxy.py     ✅ CLI-диагностика одиночного URI
 │   ├── proxy_query.py        ✅ Движок выборки нод (пресеты, фильтрация)
+│   ├── yaml_preview.py       ✅ YAML-превью, подсветка, фабрики виджетов (v1.1.2)
 │   ├── proxy_utils.py        ✅ Утилиты форматирования, константы
-│   ├── gui_utils.py          ✅ UI-компоненты (фильтры, анимации, SchemaKeySelector)
+│   ├── gui_utils.py          ✅ UI-компоненты (фильтры, анимации, SchemaKeySelector, ClickableGroupBox)
 │   └── path_manager.py       ✅ Автопоиск путей и конфиг Mihomo
 ├── Sources/
-│   ├── mihomo_schema.json    ✅ Схема конфигурации Mihomo (64 ключа, 9 групп)
+│   ├── mihomo_schema.json    ✅ Схема конфигурации Mihomo (64+ ключа, 9 групп)
 │   ├── settings.json         ✅ Настройки UI (active_setting_ids)
 │   ├── query_presets.json    ✅ Пресеты выборки нод
 │   └── sources_registry.json ✅ Реестр источников
@@ -97,8 +106,9 @@ python core/diagnose_proxy.py "vless://..."
 
 - **Модульная архитектура**: SRP, сигнальная маршрутизация, изолированные потоки
 - **Модель "массив пар"**: прозрачная работа с конфигом, тестируемость, динамический UI
-- **Schema-Driven UI**: 64 ключа Mihomo в `mihomo_schema.json`, автоматическая генерация интерфейса
+- **Schema-Driven UI**: 64+ ключа Mihomo в `mihomo_schema.json`, автоматическая генерация интерфейса
 - **3-уровневая подсветка YAML**: активная секция (жёлтый), изменённое (красный), сохранённое (зелёный)
+- **Синтаксическая подсветка**: ключи (фиолетовый), значения (голубой), `true/false` (зелёный/красный), разделители (жёлтый)
 - **Виртуальные пары**: ключи схемы, отсутствующие в файле, получают дефолтные значения
 - **Batch-операции**: атомарная запись БД, пакетные GEO-запросы, снижение IOPS в 50-100×
 - **Умные фильтры**: текстовые + числовые диапазоны, поиск, приоритетный вывод "—"
@@ -117,6 +127,7 @@ python core/diagnose_proxy.py "vless://..."
 | Полл соединений | 2.0 сек |
 | Память (idle) | ~180-220 MB |
 | Фильтрация 30k записей | ~0.02 сек |
+| Генерация YAML-превью | O(n), без сортировки |
 
 ## 📜 Лицензия
 
