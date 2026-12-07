@@ -1,0 +1,78 @@
+[
+  {
+    "id": 0,
+    "key": "proxy-providers.{name}",
+    "label": "📦 {name}",
+    "type": "section_marker",
+    "group": "📦 {name}",
+    "tooltip": "Провайдер: {name}"
+  },
+  {
+    "id": 1,
+    "key": "proxy-providers.{name}.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": ["http", "file"],
+    "group": "📦 {name}",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 2,
+    "key": "proxy-providers.{name}.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 {name}",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 3,
+    "key": "proxy-providers.{name}.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 {name}",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 4,
+    "key": "proxy-providers.{name}.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 {name}",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 5,
+    "key": "proxy-providers.{name}.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 {name}",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 6,
+    "key": "proxy-providers.{name}.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 {name}",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 7,
+    "key": "proxy-providers.{name}.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 {name}",
+    "tooltip": "Частота health-check запросов"
+  }
+]

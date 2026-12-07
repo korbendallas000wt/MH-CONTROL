@@ -1,0 +1,2230 @@
+[
+  {
+    "id": 10,
+    "key": "allow-lan",
+    "label": "Разрешить подключения из LAN",
+    "type": "bool",
+    "default": true,
+    "group": "🌐 Основные",
+    "tooltip": "Позволяет другим устройствам в сети использовать этот прокси",
+    "section": "allow-lan",
+    "level": 0
+  },
+  {
+    "id": 11,
+    "key": "find-process-mode",
+    "label": "Режим поиска процесса (Find Process)",
+    "type": "enum",
+    "default": "strict",
+    "group": "🌐 Основные",
+    "options": [
+      "strict",
+      "off",
+      "always"
+    ],
+    "tooltip": "strict: только для локальных, always: для всех, off: отключено",
+    "section": "find-process-mode",
+    "level": 0
+  },
+  {
+    "id": 12,
+    "key": "interface-name",
+    "label": "Сетевой интерфейс (например, eth0)",
+    "type": "string",
+    "default": "",
+    "group": "🌐 Основные",
+    "tooltip": "Оставьте пустым для автоопределения",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "interface-name",
+    "level": 0
+  },
+  {
+    "id": 13,
+    "key": "ipv6",
+    "label": "Глобальная поддержка IPv6",
+    "type": "bool",
+    "default": true,
+    "group": "🌐 Основные",
+    "section": "ipv6",
+    "level": 0
+  },
+  {
+    "id": 14,
+    "key": "log-level",
+    "label": "Уровень логирования",
+    "type": "enum",
+    "default": "info",
+    "group": "🌐 Основные",
+    "options": [
+      "silent",
+      "error",
+      "warning",
+      "info",
+      "debug"
+    ],
+    "section": "log-level",
+    "level": 0
+  },
+  {
+    "id": 15,
+    "key": "mode",
+    "label": "Режим проксирования",
+    "type": "enum",
+    "default": "rule",
+    "group": "🌐 Основные",
+    "options": [
+      "rule",
+      "global",
+      "direct"
+    ],
+    "tooltip": "rule: по правилам, global: все через прокси, direct: без прокси",
+    "section": "mode",
+    "level": 0
+  },
+  {
+    "id": 16,
+    "key": "routing-mark",
+    "label": "Маршрутизирующая метка (для Linux)",
+    "type": "int",
+    "min": 0,
+    "max": 9999,
+    "default": 0,
+    "group": "🌐 Основные",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "routing-mark",
+    "level": 0
+  },
+  {
+    "id": 20,
+    "key": "authentication",
+    "label": "Аутентификация прокси (user:pass)",
+    "type": "list_of_strings",
+    "default": [
+      "username:password"
+    ],
+    "group": "🔌 Сеть и Порты",
+    "tooltip": "Формат: 'user:password'. Разделяйте запятой для нескольких пользователей",
+    "section": "authentication",
+    "level": 0
+  },
+  {
+    "id": 21,
+    "key": "bind-address",
+    "label": "Адрес привязки портов",
+    "type": "string",
+    "default": "*",
+    "group": "🔌 Сеть и Порты",
+    "tooltip": "IP-адрес, на котором будут открыты порты. '*' = все интерфейсы",
+    "section": "bind-address",
+    "level": 0
+  },
+  {
+    "id": 22,
+    "key": "lan-allowed-ips",
+    "label": "Разрешённые IP-адреса LAN",
+    "type": "list_of_strings",
+    "default": [
+      "0.0.0.0/0",
+      "::/0"
+    ],
+    "group": "🔌 Сеть и Порты",
+    "section": "lan-allowed-ips",
+    "level": 0
+  },
+  {
+    "id": 23,
+    "key": "lan-disallowed-ips",
+    "label": "Запрещённые IP-адреса LAN",
+    "type": "list_of_strings",
+    "default": [
+      "192.168.0.3/32"
+    ],
+    "group": "🔌 Сеть и Порты",
+    "section": "lan-disallowed-ips",
+    "level": 0
+  },
+  {
+    "id": 24,
+    "key": "mixed-port",
+    "label": "Смешанный порт (SOCKS/HTTP)",
+    "type": "int",
+    "default": 10801,
+    "group": "🔌 Сеть и Порты",
+    "tooltip": "Единый порт для SOCKS5 и HTTP прокси",
+    "min": 1,
+    "max": 65535,
+    "section": "mixed-port",
+    "level": 0
+  },
+  {
+    "id": 25,
+    "key": "port",
+    "label": "HTTP порт",
+    "type": "int",
+    "min": 1,
+    "max": 65535,
+    "default": 7890,
+    "group": "🔌 Сеть и Порты",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "port",
+    "level": 0
+  },
+  {
+    "id": 26,
+    "key": "redir-port",
+    "label": "Порт прозрачного прокси (Redir)",
+    "type": "int",
+    "min": 0,
+    "max": 65535,
+    "default": 0,
+    "group": "🔌 Сеть и Порты",
+    "tooltip": "0 = отключено. Используется для прозрачного проксирования (iptables/nftables)",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "redir-port",
+    "level": 0
+  },
+  {
+    "id": 27,
+    "key": "skip-auth-prefixes",
+    "label": "Префиксы без аутентификации",
+    "type": "list_of_strings",
+    "default": [
+      "127.0.0.1/8",
+      "::1/128"
+    ],
+    "group": "🔌 Сеть и Порты",
+    "section": "skip-auth-prefixes",
+    "level": 0
+  },
+  {
+    "id": 28,
+    "key": "socks-port",
+    "label": "SOCKS5 порт",
+    "type": "int",
+    "min": 1,
+    "max": 65535,
+    "default": 7890,
+    "group": "🔌 Сеть и Порты",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "socks-port",
+    "level": 0
+  },
+  {
+    "id": 29,
+    "key": "tproxy-port",
+    "label": "Порт TProxy (прозрачный прокси)",
+    "type": "int",
+    "min": 0,
+    "max": 65535,
+    "default": 0,
+    "group": "🔌 Сеть и Порты",
+    "tooltip": "0 = отключено. Прозрачное проксирование для Linux",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tproxy-port",
+    "level": 0
+  },
+  {
+    "id": 40,
+    "key": "external-controller",
+    "label": "Адрес API контроллера",
+    "type": "string",
+    "default": "0.0.0.0:9093",
+    "group": "🖥️ API и UI",
+    "section": "external-controller",
+    "level": 0
+  },
+  {
+    "id": 41,
+    "key": "external-controller-cors.allow-origins",
+    "label": "CORS: Разрешенные источники",
+    "type": "list_of_strings",
+    "default": [
+      "*"
+    ],
+    "group": "🖥️ API и UI",
+    "tooltip": "Список разрешенных доменов для API (CORS), через запятую",
+    "section": "external-controller-cors",
+    "level": 1
+  },
+  {
+    "id": 42,
+    "key": "external-controller-cors.allow-private-network",
+    "label": "CORS: Разрешить частные сети",
+    "type": "bool",
+    "default": true,
+    "group": "🖥️ API и UI",
+    "section": "external-controller-cors",
+    "level": 1
+  },
+  {
+    "id": 43,
+    "key": "external-controller-pipe",
+    "label": "Pipe для внешнего контроллера",
+    "type": "string",
+    "default": "\\\\.\\pipe\\mihomo",
+    "group": "🖥️ API и UI",
+    "section": "external-controller-pipe",
+    "level": 0
+  },
+  {
+    "id": 44,
+    "key": "external-controller-tls",
+    "label": "TLS для внешнего контроллера",
+    "type": "string",
+    "default": "0.0.0.0:9443",
+    "group": "🖥️ API и UI",
+    "section": "external-controller-tls",
+    "level": 0
+  },
+  {
+    "id": 45,
+    "key": "external-controller-unix",
+    "label": "Unix-сокет для внешнего контроллера",
+    "type": "string",
+    "default": "mihomo.sock",
+    "group": "🖥️ API и UI",
+    "section": "external-controller-unix",
+    "level": 0
+  },
+  {
+    "id": 46,
+    "key": "external-doh-server",
+    "label": "Внешний DoH-сервер",
+    "type": "string",
+    "default": "/dns-query",
+    "group": "🖥️ API и UI",
+    "section": "external-doh-server",
+    "level": 0
+  },
+  {
+    "id": 47,
+    "key": "external-ui",
+    "label": "Путь к внешней панели управления",
+    "type": "string",
+    "default": "",
+    "group": "🖥️ API и UI",
+    "section": "external-ui",
+    "level": 0
+  },
+  {
+    "id": 48,
+    "key": "external-ui-name",
+    "label": "Имя внешней панели (UI)",
+    "type": "string",
+    "default": "xd",
+    "group": "🖥️ API и UI",
+    "section": "external-ui-name",
+    "level": 0
+  },
+  {
+    "id": 49,
+    "key": "external-ui-url",
+    "label": "URL для загрузки внешней панели",
+    "type": "string",
+    "default": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
+    "group": "🖥️ API и UI",
+    "tooltip": "GitHub репозиторий или прямая ссылка на ZIP архив UI",
+    "section": "external-ui-url",
+    "level": 0
+  },
+  {
+    "id": 50,
+    "key": "secret",
+    "label": "Секретный ключ API",
+    "type": "string",
+    "default": "",
+    "group": "🖥️ API и UI",
+    "tooltip": "Оставьте пустым, если аутентификация не требуется",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "secret",
+    "level": 0
+  },
+  {
+    "id": 60,
+    "key": "tun",
+    "label": "TUN Адаптер (секция)",
+    "type": "section_marker",
+    "group": "🛡️ TUN Адаптер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tun",
+    "level": 0
+  },
+  {
+    "id": 61,
+    "key": "tun.auto-detect-interface",
+    "label": "Автоопределение сетевого интерфейса",
+    "type": "bool",
+    "default": true,
+    "group": "🛡️ TUN Адаптер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 62,
+    "key": "tun.auto-redirect",
+    "label": "Автоматическое перенаправление",
+    "type": "bool",
+    "default": false,
+    "group": "🛡️ TUN Адаптер",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 63,
+    "key": "tun.auto-route",
+    "label": "Автоматическая маршрутизация",
+    "type": "bool",
+    "default": true,
+    "group": "🛡️ TUN Адаптер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 64,
+    "key": "tun.dns-hijack",
+    "label": "Перехват DNS (DNS Hijack)",
+    "type": "list_of_strings",
+    "default": [
+      "0.0.0.0:53"
+    ],
+    "group": "🛡️ TUN Адаптер",
+    "tooltip": "Разделяйте запятой, например: any:53, tcp://any:53",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 65,
+    "key": "tun.enable",
+    "label": "Включить виртуальный адаптер (TUN)",
+    "type": "bool",
+    "default": false,
+    "group": "🛡️ TUN Адаптер",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 66,
+    "key": "tun.endpoint-independent-nat",
+    "label": "Независимый от конечной точки NAT",
+    "type": "bool",
+    "default": false,
+    "group": "🛡️ TUN Адаптер",
+    "tooltip": "Улучшает совместимость с некоторыми играми и P2P-протоколами",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 67,
+    "key": "tun.inet4-address",
+    "label": "IPv4 адрес TUN",
+    "type": "string",
+    "default": "198.18.0.1/30",
+    "group": "🛡️ TUN Адаптер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 68,
+    "key": "tun.inet6-address",
+    "label": "IPv6 адрес TUN",
+    "type": "string",
+    "default": "fdfe:dcba:9876::1/126",
+    "group": "🛡️ TUN Адаптер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 69,
+    "key": "tun.mtu",
+    "label": "MTU TUN-интерфейса",
+    "type": "int",
+    "min": 1280,
+    "max": 9000,
+    "default": 9000,
+    "group": "🛡️ TUN Адаптер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 70,
+    "key": "tun.route-address",
+    "label": "Маршрутизируемые адреса",
+    "type": "list_of_strings",
+    "default": [
+      "0.0.0.0/1",
+      "128.0.0.0/1",
+      "::/1",
+      "8000::/1"
+    ],
+    "group": "🛡️ TUN Адаптер",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 71,
+    "key": "tun.route-address-set",
+    "label": "Наборы маршрутизируемых адресов",
+    "type": "list_of_strings",
+    "default": [
+      "ruleset-1",
+      "ruleset-2"
+    ],
+    "group": "🛡️ TUN Адаптер",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 72,
+    "key": "tun.route-exclude-address-set",
+    "label": "Исключения из маршрутизации",
+    "type": "list_of_strings",
+    "default": [
+      "ruleset-3",
+      "ruleset-4"
+    ],
+    "group": "🛡️ TUN Адаптер",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 73,
+    "key": "tun.stack",
+    "label": "Стек обработки пакетов",
+    "type": "enum",
+    "default": "mixed",
+    "group": "🛡️ TUN Адаптер",
+    "options": [
+      "mixed",
+      "gvisor",
+      "system"
+    ],
+    "tooltip": "mixed: автовыбор, gvisor: пользовательский, system: ядро ОС",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 74,
+    "key": "tun.strict-route",
+    "label": "Строгая маршрутизация",
+    "type": "bool",
+    "default": false,
+    "group": "🛡️ TUN Адаптер",
+    "tooltip": "Запрещает соединения, не проходящие через TUN (требует осторожности)",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tun",
+    "level": 1
+  },
+  {
+    "id": 80,
+    "key": "dns",
+    "label": "DNS (секция)",
+    "type": "section_marker",
+    "group": "🔍 DNS",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "dns",
+    "level": 0
+  },
+  {
+    "id": 81,
+    "key": "dns.cache-algorithm",
+    "label": "Алгоритм кэширования DNS",
+    "type": "string",
+    "default": "arc",
+    "group": "🔍 DNS",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 82,
+    "key": "dns.default-nameserver",
+    "label": "DNS для резолва самих серверов",
+    "type": "list_of_strings",
+    "default": [
+      "114.114.114.114",
+      "8.8.8.8",
+      "tls://1.12.12.12:853",
+      "tls://223.5.5.5:853",
+      "system"
+    ],
+    "group": "🔍 DNS",
+    "tooltip": "Используется только для разрешения доменов из nameserver и fallback",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 83,
+    "key": "dns.enable",
+    "label": "Включить встроенный DNS-сервер",
+    "type": "bool",
+    "default": false,
+    "group": "🔍 DNS",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 84,
+    "key": "dns.enhanced-mode",
+    "label": "Режим улучшения DNS",
+    "type": "enum",
+    "default": "fake-ip",
+    "group": "🔍 DNS",
+    "options": [
+      "fake-ip",
+      "redir-host"
+    ],
+    "tooltip": "fake-ip: быстрее и меньше утечек DNS, redir-host: выше совместимость",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 85,
+    "key": "dns.fake-ip-filter",
+    "label": "Исключения для Fake-IP",
+    "type": "list_of_strings",
+    "default": [
+      "*.lan",
+      "localhost.ptlogin2.qq.com",
+      "rule-set:fakeip-filter",
+      "geosite:fakeip-filter",
+      "RULE-SET,reject-domain,fake-ip",
+      "RULE-SET,proxy-domain,fake-ip",
+      "GEOSITE,gfw,fake-ip",
+      "DOMAIN,www.baidu.com,real-ip",
+      "DOMAIN-SUFFIX,qq.com,real-ip",
+      "DOMAIN-SUFFIX,jd.com,fake-ip",
+      "MATCH,fake-ip"
+    ],
+    "group": "🔍 DNS",
+    "tooltip": "Домены, для которых будет возвращаться реальный IP (через запятую)",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 86,
+    "key": "dns.fake-ip-filter-mode",
+    "label": "Режим фильтра Fake-IP",
+    "type": "string",
+    "default": "blacklist",
+    "group": "🔍 DNS",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 87,
+    "key": "dns.fake-ip-range",
+    "label": "Диапазон Fake-IP",
+    "type": "string",
+    "default": "198.18.0.1/16",
+    "group": "🔍 DNS",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 88,
+    "key": "dns.fake-ip-ttl",
+    "label": "TTL для Fake-IP",
+    "type": "int",
+    "default": 1,
+    "group": "🔍 DNS",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 89,
+    "key": "dns.fallback",
+    "label": "Резервные DNS-серверы (Fallback)",
+    "type": "list_of_strings",
+    "default": [
+      "tls://8.8.4.4",
+      "tls://1.0.0.1"
+    ],
+    "group": "🔍 DNS",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 90,
+    "key": "dns.ipv6",
+    "label": "Разрешить DNS-запросы IPv6",
+    "type": "bool",
+    "default": false,
+    "group": "🔍 DNS",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 91,
+    "key": "dns.listen",
+    "label": "Адрес прослушивания DNS",
+    "type": "string",
+    "default": "0.0.0.0:53",
+    "group": "🔍 DNS",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 92,
+    "key": "dns.nameserver",
+    "label": "Основные DNS-серверы",
+    "type": "list_of_strings",
+    "default": [
+      "114.114.114.114",
+      "8.8.8.8",
+      "tls://223.5.5.5:853",
+      "https://doh.pub/dns-query",
+      "https://dns.alidns.com/dns-query#h3=true",
+      "https://mozilla.cloudflare-dns.com/dns-query#DNS&h3=true",
+      "dhcp://en0",
+      "quic://dns.adguard.com:784"
+    ],
+    "group": "🔍 DNS",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 93,
+    "key": "dns.prefer-h3",
+    "label": "Предпочитать HTTP/3 для DoH",
+    "type": "bool",
+    "default": false,
+    "group": "🔍 DNS",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 94,
+    "key": "dns.proxy-server-nameserver",
+    "label": "DNS для прокси-серверов",
+    "type": "list_of_strings",
+    "default": [],
+    "group": "🔍 DNS",
+    "tooltip": "Список DNS для разрешения доменов самих прокси-серверов",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 95,
+    "key": "dns.respect-rules",
+    "label": "Уважать правила маршрутизации для DNS",
+    "type": "bool",
+    "default": false,
+    "group": "🔍 DNS",
+    "tooltip": "Если true, DNS-запросы будут проходить через правила (rules)",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 96,
+    "key": "dns.use-hosts",
+    "label": "Использовать локальные Hosts",
+    "type": "bool",
+    "default": true,
+    "group": "🔍 DNS",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "dns",
+    "level": 1
+  },
+  {
+    "id": 110,
+    "key": "sniffer",
+    "label": "Сниффер (секция)",
+    "type": "section_marker",
+    "group": "👃 Сниффер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "sniffer",
+    "level": 0
+  },
+  {
+    "id": 111,
+    "key": "sniffer.enable",
+    "label": "Включить сниффер (Sniffer)",
+    "type": "bool",
+    "default": false,
+    "group": "👃 Сниффер",
+    "tooltip": "Анализирует трафик для определения реального домена (SNI/Host)",
+    "section": "sniffer",
+    "level": 1
+  },
+  {
+    "id": 112,
+    "key": "sniffer.force-dns-mapping",
+    "label": "Принудительное сопоставление DNS",
+    "type": "bool",
+    "default": true,
+    "group": "👃 Сниффер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "sniffer",
+    "level": 1
+  },
+  {
+    "id": 113,
+    "key": "sniffer.force-domain",
+    "label": "Принудительный сниффинг доменов",
+    "type": "list_of_strings",
+    "default": [
+      "+.v2ex.com"
+    ],
+    "group": "👃 Сниффер",
+    "tooltip": "Домены, для которых сниффинг будет применен принудительно",
+    "section": "sniffer",
+    "level": 1
+  },
+  {
+    "id": 114,
+    "key": "sniffer.override-destination",
+    "label": "Подменять целевой IP",
+    "type": "bool",
+    "default": false,
+    "group": "👃 Сниффер",
+    "section": "sniffer",
+    "level": 1
+  },
+  {
+    "id": 115,
+    "key": "sniffer.parse-pure-ip",
+    "label": "Анализировать чистые IP-адреса",
+    "type": "bool",
+    "default": false,
+    "group": "👃 Сниффер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "sniffer",
+    "level": 1
+  },
+  {
+    "id": 116,
+    "key": "sniffer.port-whitelist",
+    "label": "Белый список портов для сниффинга",
+    "type": "list_of_strings",
+    "default": [
+      "80",
+      "443"
+    ],
+    "group": "👃 Сниффер",
+    "section": "sniffer",
+    "level": 1
+  },
+  {
+    "id": 117,
+    "key": "sniffer.skip-domain",
+    "label": "Пропуск сниффинга для доменов",
+    "type": "list_of_strings",
+    "default": [
+      "+.push.apple.com",
+      "Mijia Cloud"
+    ],
+    "group": "👃 Сниффер",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "sniffer",
+    "level": 1
+  },
+  {
+    "id": 118,
+    "key": "sniffer.sniff.HTTP.override-destination",
+    "label": "HTTP: Подменять целевой IP",
+    "type": "bool",
+    "default": true,
+    "group": "👃 Сниффер",
+    "section": "sniffer",
+    "level": 3
+  },
+  {
+    "id": 119,
+    "key": "sniffer.sniff.HTTP.ports",
+    "label": "HTTP: Порты для сниффинга",
+    "type": "list_of_strings",
+    "default": [
+      "80",
+      "8080-8880"
+    ],
+    "group": "👃 Сниффер",
+    "tooltip": "Порты для HTTP-сниффинга. Поддерживает диапазоны (8080-8880)",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "sniffer",
+    "level": 3
+  },
+  {
+    "id": 120,
+    "key": "sniffer.sniff.QUIC.override-destination",
+    "label": "QUIC: Подменять целевой IP",
+    "type": "bool",
+    "default": true,
+    "group": "👃 Сниффер",
+    "tooltip": "Использовать результат сниффинга QUIC для подмены IP",
+    "section": "sniffer",
+    "level": 3
+  },
+  {
+    "id": 121,
+    "key": "sniffer.sniff.QUIC.ports",
+    "label": "QUIC: Порты для сниффинга",
+    "type": "list_of_int",
+    "default": [
+      443
+    ],
+    "group": "👃 Сниффер",
+    "tooltip": "Порты, на которых сниффер анализирует QUIC-трафик",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "sniffer",
+    "level": 3
+  },
+  {
+    "id": 122,
+    "key": "sniffer.sniff.TLS.override-destination",
+    "label": "TLS: Подменять целевой IP",
+    "type": "bool",
+    "default": true,
+    "group": "👃 Сниффер",
+    "tooltip": "Использовать результат сниффинга для подмены IP (приоритет выше глобального)",
+    "section": "sniffer",
+    "level": 3,
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)"
+  },
+  {
+    "id": 123,
+    "key": "sniffer.sniff.TLS.ports",
+    "label": "TLS: Порты для сниффинга",
+    "type": "list_of_int",
+    "default": [
+      443,
+      8443,
+      2053,
+      2083,
+      2087,
+      2096,
+      8880
+    ],
+    "group": "👃 Сниффер",
+    "tooltip": "Порты, на которых сниффер анализирует TLS-трафик (SNI)",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "sniffer",
+    "level": 3
+  },
+  {
+    "id": 124,
+    "key": "sniffer.sniffing",
+    "label": "Сниффинг",
+    "type": "list_of_strings",
+    "default": [
+      "tls",
+      "http"
+    ],
+    "group": "👃 Сниффер",
+    "section": "sniffer",
+    "level": 1
+  },
+  {
+    "id": 130,
+    "key": "geo-auto-update",
+    "label": "Автообновление GEO-баз",
+    "type": "bool",
+    "default": false,
+    "group": "📦 Провайдеры и GEO",
+    "section": "geo-auto-update",
+    "level": 0
+  },
+  {
+    "id": 131,
+    "key": "geo-update-interval",
+    "label": "Интервал обновления GEO (часы)",
+    "type": "int",
+    "default": 24,
+    "group": "📦 Провайдеры и GEO",
+    "min": 1,
+    "max": 168,
+    "section": "geo-update-interval",
+    "level": 0
+  },
+  {
+    "id": 132,
+    "key": "geodata-mode",
+    "label": "Использовать формат .dat вместо .mmdb",
+    "type": "bool",
+    "default": false,
+    "group": "📦 Провайдеры и GEO",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "geodata-mode",
+    "level": 0
+  },
+  {
+    "id": 133,
+    "key": "geox-url.asn",
+    "label": "URL для обновления ASN.mmdb",
+    "type": "string",
+    "default": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb",
+    "group": "📦 Провайдеры и GEO",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "geox-url",
+    "level": 1
+  },
+  {
+    "id": 134,
+    "key": "geox-url.geoip",
+    "label": "URL для обновления GeoIP",
+    "type": "string",
+    "default": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat",
+    "group": "📦 Провайдеры и GEO",
+    "section": "geox-url",
+    "level": 1
+  },
+  {
+    "id": 135,
+    "key": "geox-url.geosite",
+    "label": "URL для обновления GeoSite",
+    "type": "string",
+    "default": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat",
+    "group": "📦 Провайдеры и GEO",
+    "section": "geox-url",
+    "level": 1
+  },
+  {
+    "id": 136,
+    "key": "geox-url.mmdb",
+    "label": "URL для обновления Country.mmdb",
+    "type": "string",
+    "default": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb",
+    "group": "📦 Провайдеры и GEO",
+    "section": "geox-url",
+    "level": 1
+  },
+  {
+    "id": 140,
+    "key": "ebpf.redirect-to-tun",
+    "label": "eBPF: Перенаправление в TUN",
+    "type": "bool",
+    "default": false,
+    "group": "🚀 Производительность",
+    "tooltip": "Требует прав root и поддержки ядром Linux. Альтернатива iptables",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "ebpf",
+    "level": 1
+  },
+  {
+    "id": 141,
+    "key": "global-client-fingerprint",
+    "label": "Глобальный отпечаток клиента",
+    "type": "enum",
+    "options": [
+      "",
+      "chrome",
+      "firefox",
+      "safari",
+      "ios",
+      "android",
+      "edge",
+      "360",
+      "qq",
+      "random"
+    ],
+    "default": "",
+    "group": "🚀 Производительность",
+    "tooltip": "Подделывает TLS fingerprint для обхода блокировок (UTLS)",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "global-client-fingerprint",
+    "level": 0
+  },
+  {
+    "id": 142,
+    "key": "tcp-concurrent",
+    "label": "Одновременные TCP-подключения",
+    "type": "bool",
+    "default": false,
+    "group": "🚀 Производительность",
+    "tooltip": "Может улучшить скорость, но увеличивает нагрузку на CPU",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tcp-concurrent",
+    "level": 0
+  },
+  {
+    "id": 143,
+    "key": "unified-delay",
+    "label": "Единая задержка (Unified Delay)",
+    "type": "bool",
+    "default": false,
+    "group": "🚀 Производительность",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "unified-delay",
+    "level": 0
+  },
+  {
+    "id": 150,
+    "key": "tls",
+    "label": "TLS и Сертификаты (секция)",
+    "type": "section_marker",
+    "group": "🔒 TLS и Сертификаты",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "tls",
+    "level": 0
+  },
+  {
+    "id": 151,
+    "key": "tls.certificate",
+    "label": "Путь к TLS сертификату",
+    "type": "string",
+    "default": "",
+    "group": "🔒 TLS и Сертификаты",
+    "tooltip": "Абсолютный путь к файлу .crt или .pem",
+    "section": "tls",
+    "level": 1
+  },
+  {
+    "id": 152,
+    "key": "tls.private-key",
+    "label": "Путь к приватному ключу TLS",
+    "type": "string",
+    "default": "",
+    "group": "🔒 TLS и Сертификаты",
+    "tooltip": "Абсолютный путь к файлу .key или .pem",
+    "section": "tls",
+    "level": 1
+  },
+  {
+    "id": 160,
+    "key": "hosts",
+    "label": "Локальные Hosts",
+    "type": "list_of_strings",
+    "default": [],
+    "group": "🗄️ Профили и Хосты",
+    "tooltip": "Формат: 'domain.com: 1.2.3.4'. Разделяйте несколько записей запятой",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "hosts",
+    "level": 0
+  },
+  {
+    "id": 161,
+    "key": "profile",
+    "label": "Профили и Хосты (секция)",
+    "type": "section_marker",
+    "group": "🗄️ Профили и Хосты",
+    "section": "profile",
+    "level": 0,
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)"
+  },
+  {
+    "id": 162,
+    "key": "profile.store-fake-ip",
+    "label": "Сохранять кэш Fake-IP",
+    "type": "bool",
+    "default": true,
+    "group": "🗄️ Профили и Хосты",
+    "section": "profile",
+    "level": 1
+  },
+  {
+    "id": 163,
+    "key": "profile.store-selected",
+    "label": "Сохранять выбранные прокси",
+    "type": "bool",
+    "default": false,
+    "group": "🗄️ Профили и Хосты",
+    "tooltip": "Сохраняет выбор прокси в группах между перезапусками ядра",
+    "section": "profile",
+    "level": 1
+  },
+  {
+    "id": 170,
+    "key": "mitm",
+    "label": "MITM (секция)",
+    "type": "section_marker",
+    "group": "🕵️ MITM",
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)",
+    "section": "mitm",
+    "level": 0
+  },
+  {
+    "id": 171,
+    "key": "mitm.enable",
+    "label": "Включить MITM (Man-in-the-Middle)",
+    "type": "bool",
+    "default": false,
+    "group": "🕵️ MITM",
+    "tooltip": "Перехват и модификация HTTPS-трафика. Требует установки корневого сертификата",
+    "section": "mitm",
+    "level": 1,
+    "source": "legacy",
+    "note": "Сохранён из предыдущей версии (отсутствует в эталонном примере)"
+  },
+  {
+    "id": 200,
+    "key": "proxy-providers",
+    "label": "📦 Провайдеры",
+    "type": "section_marker",
+    "group": "📦 Провайдеры",
+    "tooltip": "Материнская секция для всех провайдеров",
+    "section": "proxy-providers",
+    "level": 0
+  },
+  {
+    "id": 201,
+    "key": "proxy-providers.1",
+    "label": "📦 1",
+    "type": "section_marker",
+    "group": "📦 1",
+    "tooltip": "Провайдер: 1"
+  },
+  {
+    "id": 202,
+    "key": "proxy-providers.1.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 1",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 203,
+    "key": "proxy-providers.1.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 1",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 204,
+    "key": "proxy-providers.1.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 1",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 205,
+    "key": "proxy-providers.1.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 1",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 206,
+    "key": "proxy-providers.1.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 1",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 207,
+    "key": "proxy-providers.1.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 1",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 208,
+    "key": "proxy-providers.1.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 1",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 211,
+    "key": "proxy-providers.2",
+    "label": "📦 2",
+    "type": "section_marker",
+    "group": "📦 2",
+    "tooltip": "Провайдер: 2"
+  },
+  {
+    "id": 212,
+    "key": "proxy-providers.2.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 2",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 213,
+    "key": "proxy-providers.2.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 2",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 214,
+    "key": "proxy-providers.2.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 2",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 215,
+    "key": "proxy-providers.2.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 2",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 216,
+    "key": "proxy-providers.2.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 2",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 217,
+    "key": "proxy-providers.2.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 2",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 218,
+    "key": "proxy-providers.2.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 2",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 221,
+    "key": "proxy-providers.4",
+    "label": "📦 4",
+    "type": "section_marker",
+    "group": "📦 4",
+    "tooltip": "Провайдер: 4"
+  },
+  {
+    "id": 222,
+    "key": "proxy-providers.4.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 4",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 223,
+    "key": "proxy-providers.4.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 4",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 224,
+    "key": "proxy-providers.4.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 4",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 225,
+    "key": "proxy-providers.4.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 4",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 226,
+    "key": "proxy-providers.4.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 4",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 227,
+    "key": "proxy-providers.4.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 4",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 228,
+    "key": "proxy-providers.4.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 4",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 231,
+    "key": "proxy-providers.5",
+    "label": "📦 5",
+    "type": "section_marker",
+    "group": "📦 5",
+    "tooltip": "Провайдер: 5"
+  },
+  {
+    "id": 232,
+    "key": "proxy-providers.5.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 5",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 233,
+    "key": "proxy-providers.5.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 5",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 234,
+    "key": "proxy-providers.5.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 5",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 235,
+    "key": "proxy-providers.5.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 5",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 236,
+    "key": "proxy-providers.5.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 5",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 237,
+    "key": "proxy-providers.5.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 5",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 238,
+    "key": "proxy-providers.5.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 5",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 241,
+    "key": "proxy-providers.BELIZ-100",
+    "label": "📦 BELIZ-100",
+    "type": "section_marker",
+    "group": "📦 BELIZ-100",
+    "tooltip": "Провайдер: BELIZ-100"
+  },
+  {
+    "id": 242,
+    "key": "proxy-providers.BELIZ-100.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 BELIZ-100",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 243,
+    "key": "proxy-providers.BELIZ-100.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 BELIZ-100",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 244,
+    "key": "proxy-providers.BELIZ-100.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 BELIZ-100",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 245,
+    "key": "proxy-providers.BELIZ-100.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 BELIZ-100",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 246,
+    "key": "proxy-providers.BELIZ-100.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 BELIZ-100",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 247,
+    "key": "proxy-providers.BELIZ-100.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 BELIZ-100",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 248,
+    "key": "proxy-providers.BELIZ-100.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 BELIZ-100",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 251,
+    "key": "proxy-providers.all-proxies",
+    "label": "📦 all-proxies",
+    "type": "section_marker",
+    "group": "📦 all-proxies",
+    "tooltip": "Провайдер: all-proxies"
+  },
+  {
+    "id": 252,
+    "key": "proxy-providers.all-proxies.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 all-proxies",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 253,
+    "key": "proxy-providers.all-proxies.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 all-proxies",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 254,
+    "key": "proxy-providers.all-proxies.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 all-proxies",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 255,
+    "key": "proxy-providers.all-proxies.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 all-proxies",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 256,
+    "key": "proxy-providers.all-proxies.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 all-proxies",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 257,
+    "key": "proxy-providers.all-proxies.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 all-proxies",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 258,
+    "key": "proxy-providers.all-proxies.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 all-proxies",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 261,
+    "key": "proxy-providers.clash",
+    "label": "📦 clash",
+    "type": "section_marker",
+    "group": "📦 clash",
+    "tooltip": "Провайдер: clash"
+  },
+  {
+    "id": 262,
+    "key": "proxy-providers.clash.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 clash",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 263,
+    "key": "proxy-providers.clash.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 clash",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 264,
+    "key": "proxy-providers.clash.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 clash",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 265,
+    "key": "proxy-providers.clash.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 clash",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 266,
+    "key": "proxy-providers.clash.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 clash",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 267,
+    "key": "proxy-providers.clash.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 clash",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 268,
+    "key": "proxy-providers.clash.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 clash",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 271,
+    "key": "proxy-providers.cleaned-proxies",
+    "label": "📦 cleaned-proxies",
+    "type": "section_marker",
+    "group": "📦 cleaned-proxies",
+    "tooltip": "Провайдер: cleaned-proxies"
+  },
+  {
+    "id": 272,
+    "key": "proxy-providers.cleaned-proxies.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 cleaned-proxies",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 273,
+    "key": "proxy-providers.cleaned-proxies.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 cleaned-proxies",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 274,
+    "key": "proxy-providers.cleaned-proxies.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 cleaned-proxies",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 275,
+    "key": "proxy-providers.cleaned-proxies.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 cleaned-proxies",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 276,
+    "key": "proxy-providers.cleaned-proxies.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 cleaned-proxies",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 277,
+    "key": "proxy-providers.cleaned-proxies.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 cleaned-proxies",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 278,
+    "key": "proxy-providers.cleaned-proxies.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 cleaned-proxies",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 281,
+    "key": "proxy-providers.ermaozi",
+    "label": "📦 ermaozi",
+    "type": "section_marker",
+    "group": "📦 ermaozi",
+    "tooltip": "Провайдер: ermaozi"
+  },
+  {
+    "id": 282,
+    "key": "proxy-providers.ermaozi.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 ermaozi",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 283,
+    "key": "proxy-providers.ermaozi.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 ermaozi",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 284,
+    "key": "proxy-providers.ermaozi.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 ermaozi",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 285,
+    "key": "proxy-providers.ermaozi.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 ermaozi",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 286,
+    "key": "proxy-providers.ermaozi.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 ermaozi",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 287,
+    "key": "proxy-providers.ermaozi.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 ermaozi",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 288,
+    "key": "proxy-providers.ermaozi.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 ermaozi",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 291,
+    "key": "proxy-providers.free-list",
+    "label": "📦 free-list",
+    "type": "section_marker",
+    "group": "📦 free-list",
+    "tooltip": "Провайдер: free-list"
+  },
+  {
+    "id": 292,
+    "key": "proxy-providers.free-list.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 free-list",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 293,
+    "key": "proxy-providers.free-list.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 free-list",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 294,
+    "key": "proxy-providers.free-list.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 free-list",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 295,
+    "key": "proxy-providers.free-list.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 free-list",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 296,
+    "key": "proxy-providers.free-list.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 free-list",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 297,
+    "key": "proxy-providers.free-list.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 free-list",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 298,
+    "key": "proxy-providers.free-list.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 free-list",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 301,
+    "key": "proxy-providers.mihomo-pool",
+    "label": "📦 mihomo-pool",
+    "type": "section_marker",
+    "group": "📦 mihomo-pool",
+    "tooltip": "Провайдер: mihomo-pool"
+  },
+  {
+    "id": 302,
+    "key": "proxy-providers.mihomo-pool.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 mihomo-pool",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 303,
+    "key": "proxy-providers.mihomo-pool.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 mihomo-pool",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 304,
+    "key": "proxy-providers.mihomo-pool.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 mihomo-pool",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 305,
+    "key": "proxy-providers.mihomo-pool.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 mihomo-pool",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 306,
+    "key": "proxy-providers.mihomo-pool.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 mihomo-pool",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 307,
+    "key": "proxy-providers.mihomo-pool.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 mihomo-pool",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 308,
+    "key": "proxy-providers.mihomo-pool.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 mihomo-pool",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 311,
+    "key": "proxy-providers.non-RU-socks5",
+    "label": "📦 non-RU-socks5",
+    "type": "section_marker",
+    "group": "📦 non-RU-socks5",
+    "tooltip": "Провайдер: non-RU-socks5"
+  },
+  {
+    "id": 312,
+    "key": "proxy-providers.non-RU-socks5.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 non-RU-socks5",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 313,
+    "key": "proxy-providers.non-RU-socks5.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 non-RU-socks5",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 314,
+    "key": "proxy-providers.non-RU-socks5.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 non-RU-socks5",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 315,
+    "key": "proxy-providers.non-RU-socks5.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 non-RU-socks5",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 316,
+    "key": "proxy-providers.non-RU-socks5.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 non-RU-socks5",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 317,
+    "key": "proxy-providers.non-RU-socks5.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 non-RU-socks5",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 318,
+    "key": "proxy-providers.non-RU-socks5.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 non-RU-socks5",
+    "tooltip": "Частота health-check запросов"
+  },
+  {
+    "id": 321,
+    "key": "proxy-providers.proxies-auto",
+    "label": "📦 proxies-auto",
+    "type": "section_marker",
+    "group": "📦 proxies-auto",
+    "tooltip": "Провайдер: proxies-auto"
+  },
+  {
+    "id": 322,
+    "key": "proxy-providers.proxies-auto.type",
+    "label": "Тип провайдера",
+    "type": "enum",
+    "default": "http",
+    "options": [
+      "http",
+      "file"
+    ],
+    "group": "📦 proxies-auto",
+    "tooltip": "http — загрузка по URL, file — локальный YAML-файл"
+  },
+  {
+    "id": 323,
+    "key": "proxy-providers.proxies-auto.url",
+    "label": "URL подписки",
+    "type": "string",
+    "default": "",
+    "group": "📦 proxies-auto",
+    "tooltip": "Адрес подписки (для type: http)"
+  },
+  {
+    "id": 324,
+    "key": "proxy-providers.proxies-auto.path",
+    "label": "Путь к файлу",
+    "type": "string",
+    "default": "./providers/{name}.yaml",
+    "group": "📦 proxies-auto",
+    "tooltip": "Локальный путь (для type: file)"
+  },
+  {
+    "id": 325,
+    "key": "proxy-providers.proxies-auto.interval",
+    "label": "Интервал обновления (сек)",
+    "type": "int",
+    "default": 3600,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 proxies-auto",
+    "tooltip": "0 — отключить автообновление"
+  },
+  {
+    "id": 326,
+    "key": "proxy-providers.proxies-auto.health-check.enable",
+    "label": "Включить проверку здоровья",
+    "type": "bool",
+    "default": true,
+    "group": "📦 proxies-auto",
+    "tooltip": "Периодическая проверка доступности нод"
+  },
+  {
+    "id": 327,
+    "key": "proxy-providers.proxies-auto.health-check.url",
+    "label": "URL проверки",
+    "type": "string",
+    "default": "http://www.gstatic.com/generate_204",
+    "group": "📦 proxies-auto",
+    "tooltip": "Адрес для health-check запросов"
+  },
+  {
+    "id": 328,
+    "key": "proxy-providers.proxies-auto.health-check.interval",
+    "label": "Интервал проверки (сек)",
+    "type": "int",
+    "default": 300,
+    "min": 0,
+    "max": 86400,
+    "group": "📦 proxies-auto",
+    "tooltip": "Частота health-check запросов"
+  }
+]

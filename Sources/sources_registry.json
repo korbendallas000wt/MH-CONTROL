@@ -1,0 +1,2931 @@
+{
+  "next_id": 419,
+  "sources": {
+    "1": {
+      "url": "https://proxymania.su/free-proxy",
+      "added_at": "2026-05-02T15:06:46.848007",
+      "total_scrapes": 49,
+      "success_count": 29,
+      "last_yield": 4
+    },
+    "2": {
+      "url": "https://proxymania.su/free-proxy?page=2",
+      "added_at": "2026-05-02T15:07:07.216340",
+      "total_scrapes": 48,
+      "success_count": 26,
+      "last_yield": 8
+    },
+    "3": {
+      "url": "https://advanced.name/ru/freeproxy",
+      "added_at": "2026-05-02T15:07:53.305019",
+      "total_scrapes": 5,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "4": {
+      "url": "https://ipspeed.info/ru/free-proxy.php",
+      "added_at": "2026-05-02T15:09:40.778673",
+      "total_scrapes": 47,
+      "success_count": 1,
+      "last_yield": 100
+    },
+    "5": {
+      "url": "https://proxy-list.org/russian/index.php",
+      "added_at": "2026-05-02T15:10:48.923723",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "6": {
+      "url": "/home/lin/Документы/Proxy/http.txt",
+      "added_at": "2026-05-02T22:55:28.305843",
+      "total_scrapes": 45,
+      "success_count": 9,
+      "last_yield": 987
+    },
+    "7": {
+      "url": "/home/lin/Документы/Proxy/socks5.txt",
+      "added_at": "2026-05-02T22:57:53.115454",
+      "total_scrapes": 34,
+      "success_count": 8,
+      "last_yield": 1682
+    },
+    "8": {
+      "url": "/home/lin/Документы/Proxy/proxies(2).txt",
+      "added_at": "2026-05-02T22:57:53.115480",
+      "total_scrapes": 34,
+      "success_count": 8,
+      "last_yield": 3361
+    },
+    "9": {
+      "url": "/home/lin/Документы/Proxy/proxies.txt",
+      "added_at": "2026-05-02T22:57:53.115491",
+      "total_scrapes": 35,
+      "success_count": 9,
+      "last_yield": 4350
+    },
+    "10": {
+      "url": "https://proxymania.su/free-proxy?page=3",
+      "added_at": "2026-05-08T14:36:41.035526",
+      "total_scrapes": 36,
+      "success_count": 25,
+      "last_yield": 4
+    },
+    "11": {
+      "url": "https://proxymania.su/free-proxy?page=4",
+      "added_at": "2026-05-08T14:36:41.035558",
+      "total_scrapes": 36,
+      "success_count": 23,
+      "last_yield": 4
+    },
+    "12": {
+      "url": "https://proxymania.su/free-proxy?page=5",
+      "added_at": "2026-05-08T14:36:41.035573",
+      "total_scrapes": 36,
+      "success_count": 25,
+      "last_yield": 5
+    },
+    "13": {
+      "url": "https://proxymania.su/free-proxy?page=6",
+      "added_at": "2026-05-08T14:36:41.035584",
+      "total_scrapes": 36,
+      "success_count": 23,
+      "last_yield": 6
+    },
+    "14": {
+      "url": "/home/lin/Документы/Proxy/proxies_20260502_032819.txt",
+      "added_at": "2026-05-08T16:26:25.427846",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "15": {
+      "url": "/home/lin/Документы/Proxy/proxies_20260502_023426.txt",
+      "added_at": "2026-05-08T16:27:59.558464",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "16": {
+      "url": "/home/lin/Документы/Proxy/proxies(1).txt",
+      "added_at": "2026-05-08T16:27:59.558493",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "17": {
+      "url": "/home/lin/Документы/Proxy/proxies_20260502_021210.txt",
+      "added_at": "2026-05-08T16:27:59.558505",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "18": {
+      "url": "https://proxymania.su/free-proxy?page=7",
+      "added_at": "2026-05-08T16:50:59.255962",
+      "total_scrapes": 34,
+      "success_count": 22,
+      "last_yield": 9
+    },
+    "19": {
+      "url": "https://proxymania.su/free-proxy?page=8",
+      "added_at": "2026-05-08T16:50:59.256010",
+      "total_scrapes": 34,
+      "success_count": 22,
+      "last_yield": 6
+    },
+    "20": {
+      "url": "https://proxymania.su/free-proxy?page=9",
+      "added_at": "2026-05-08T16:50:59.256027",
+      "total_scrapes": 34,
+      "success_count": 19,
+      "last_yield": 6
+    },
+    "21": {
+      "url": "https://proxymania.su/free-proxy?page=10",
+      "added_at": "2026-05-08T16:50:59.256039",
+      "total_scrapes": 34,
+      "success_count": 19,
+      "last_yield": 6
+    },
+    "22": {
+      "url": "https://proxymania.su/free-proxy?page=11",
+      "added_at": "2026-05-08T16:50:59.256052",
+      "total_scrapes": 34,
+      "success_count": 15,
+      "last_yield": 5
+    },
+    "23": {
+      "url": "https://proxymania.su/free-proxy?page=12",
+      "added_at": "2026-05-08T16:50:59.256066",
+      "total_scrapes": 34,
+      "success_count": 14,
+      "last_yield": 11
+    },
+    "24": {
+      "url": "https://proxymania.su/free-proxy?page=13",
+      "added_at": "2026-05-08T16:50:59.256078",
+      "total_scrapes": 34,
+      "success_count": 13,
+      "last_yield": 7
+    },
+    "25": {
+      "url": "/home/lin/Документы/Proxy/cleaned-proxies.yaml",
+      "added_at": "2026-05-18T04:02:44.004078",
+      "total_scrapes": 27,
+      "success_count": 8,
+      "last_yield": 76
+    },
+    "26": {
+      "url": "/home/lin/Документы/Proxy/ermaozi.yaml",
+      "added_at": "2026-05-18T04:04:15.168776",
+      "total_scrapes": 26,
+      "success_count": 6,
+      "last_yield": 2
+    },
+    "27": {
+      "url": "/home/lin/Документы/Proxy/free-list.yaml",
+      "added_at": "2026-05-18T04:04:15.168809",
+      "total_scrapes": 26,
+      "success_count": 9,
+      "last_yield": 90
+    },
+    "28": {
+      "url": "/home/lin/Документы/Proxy/mihomo-pool.yaml",
+      "added_at": "2026-05-18T04:04:15.168822",
+      "total_scrapes": 26,
+      "success_count": 8,
+      "last_yield": 293
+    },
+    "29": {
+      "url": "/home/lin/Документы/Proxy/proxies-auto.yaml",
+      "added_at": "2026-05-18T04:04:15.168834",
+      "total_scrapes": 26,
+      "success_count": 8,
+      "last_yield": 461
+    },
+    "30": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwjy2dm6_sqUAxWOR1UIHVxlIboQPAgK",
+      "added_at": "2026-05-21T21:18:13.164072",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "31": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwjy2dm6_sqUAxWOR1UIHVxlIboQpYkNCAw",
+      "added_at": "2026-05-21T21:18:13.164121",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "32": {
+      "url": "https://www.google.ru/intl/ru/about/products?tab=wh",
+      "added_at": "2026-05-21T21:18:13.164147",
+      "total_scrapes": 18,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "33": {
+      "url": "https://maps.google.com/maps?sca_esv=52562783aded96c3&output=search&q=free+proxy&source=lnms&fbs=ADc_l-bJCqFtSa0c8eae-sV2anJ7dANLacTerfCK_7DPLpRPungmRKCzhFWsVhtatwhWT-otGuKxMe6qh0uVpU0l1lUXDagJIbXcEPrRTpRm3_gvr0J_O-6IIt5V0Q46UpSZj5fGg6U7t9w8WKEvNJSiUV-oRlLGRVzCjhxYDWeUX5k9i1ciTYVgDkMquC61JP_NUsIQ8k5KfmQpZALkWACImpstMrVKSXMxp1K7BKIrOKMd1mMoCAc-QYpypTibWNjO7DGMSPaXtDo6Xb3rWHdqlgQXWWPrsw&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-21T21:18:13.164168",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "34": {
+      "url": "https://www.google.com/travel/flights?sca_esv=52562783aded96c3&output=search&q=free+proxy&source=lnms&fbs=ADc_l-bJCqFtSa0c8eae-sV2anJ7dANLacTerfCK_7DPLpRPungmRKCzhFWsVhtatwhWT-otGuKxMe6qh0uVpU0l1lUXDagJIbXcEPrRTpRm3_gvr0J_O-6IIt5V0Q46UpSZj5fGg6U7t9w8WKEvNJSiUV-oRlLGRVzCjhxYDWeUX5k9i1ciTYVgDkMquC61JP_NUsIQ8k5KfmQpZALkWACImpstMrVKSXMxp1K7BKIrOKMd1mMoCAc-QYpypTibWNjO7DGMSPaXtDo6Xb3rWHdqlgQXWWPrsw&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-21T21:18:13.164188",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "35": {
+      "url": "https://github.com/proxifly/free-proxy-list",
+      "added_at": "2026-05-21T21:18:13.164209",
+      "total_scrapes": 8,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "36": {
+      "url": "https://translate.google.com/translate?u=https://github.com/proxifly/free-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:18:13.164229",
+      "total_scrapes": 6,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "37": {
+      "url": "https://www.webshare.io/features/free-proxy",
+      "added_at": "2026-05-21T21:18:13.164249",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "38": {
+      "url": "https://translate.google.com/translate?u=https://www.webshare.io/features/free-proxy&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:18:13.164270",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "39": {
+      "url": "https://best-proxies.ru/proxylist/free/",
+      "added_at": "2026-05-21T21:18:13.164291",
+      "total_scrapes": 4,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "40": {
+      "url": "https://proxy5.net/free-proxy",
+      "added_at": "2026-05-21T21:18:13.164311",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "41": {
+      "url": "https://translate.google.com/translate?u=https://proxy5.net/free-proxy&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:18:13.164332",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "42": {
+      "url": "https://www.proxysite.com/",
+      "added_at": "2026-05-21T21:18:13.164353",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "43": {
+      "url": "https://translate.google.com/translate?u=https://www.proxysite.com/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:18:13.164374",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "44": {
+      "url": "https://geonix.com/instruments/",
+      "added_at": "2026-05-21T21:18:13.164398",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "45": {
+      "url": "https://translate.google.com/translate?u=https://geonix.com/instruments/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:18:13.164420",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "46": {
+      "url": "http://free-proxy.cz/en/",
+      "added_at": "2026-05-21T21:18:13.164441",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "47": {
+      "url": "https://translate.google.com/translate?u=http://free-proxy.cz/en/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:18:13.164462",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "48": {
+      "url": "https://www.scraperapi.com/blog/best-10-free-proxies-and-free-proxy-lists-for-web-scraping/",
+      "added_at": "2026-05-21T21:18:13.164484",
+      "total_scrapes": 3,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "49": {
+      "url": "https://translate.google.com/translate?u=https://www.scraperapi.com/blog/best-10-free-proxies-and-free-proxy-lists-for-web-scraping/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:18:13.164505",
+      "total_scrapes": 3,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "50": {
+      "url": "https://chromewebstore.google.com/detail/free-vpn-proxy-vpnly/lneaocagcijjdpkcabeanfpdbmapcjjg?hl=ru",
+      "added_at": "2026-05-21T21:18:13.164527",
+      "total_scrapes": 20,
+      "success_count": 5,
+      "last_yield": 1
+    },
+    "51": {
+      "url": "https://hide.me/en/proxy",
+      "added_at": "2026-05-21T21:18:13.164549",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "52": {
+      "url": "https://translate.google.com/translate?u=https://hide.me/en/proxy&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:18:13.164571",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "53": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwiK0p2V_8qUAxXyLRAIHbZBEggQPAgK",
+      "added_at": "2026-05-21T21:19:58.735720",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "54": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwiK0p2V_8qUAxXyLRAIHbZBEggQpYkNCAw",
+      "added_at": "2026-05-21T21:19:58.735760",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "55": {
+      "url": "https://maps.google.com/maps?sca_esv=52562783aded96c3&output=search&q=%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B5+%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8&source=lnms&fbs=ADc_l-ZhZwqRfIRNTFz1njGTSUZt-oZYyuWjrWfVSrNYC75inD-_Me3mpmMgdLqScuUG0BYa46ZEelmDiJVxr-jgTP7HEjHw4Q1sM_ndfFtMAzKtZHRacjvHN51AIQKdNHYKSdTnshKlERyARSR7z9tVhP46lDeiItH8ok1kGz_4vJaAVub8ufzbGwrZmTeGXcKk1GdrkpiwV2H8coMZc-4wZI7tXUTC40JxJxy6VGkpb2IOwgLYjd8CtBJJ7oejVXQtNENBGinmu37cmqFeQdGsv45xsxVDcA&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-21T21:19:58.735786",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "56": {
+      "url": "https://www.google.com/travel/flights?sca_esv=52562783aded96c3&output=search&q=%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B5+%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8&source=lnms&fbs=ADc_l-ZhZwqRfIRNTFz1njGTSUZt-oZYyuWjrWfVSrNYC75inD-_Me3mpmMgdLqScuUG0BYa46ZEelmDiJVxr-jgTP7HEjHw4Q1sM_ndfFtMAzKtZHRacjvHN51AIQKdNHYKSdTnshKlERyARSR7z9tVhP46lDeiItH8ok1kGz_4vJaAVub8ufzbGwrZmTeGXcKk1GdrkpiwV2H8coMZc-4wZI7tXUTC40JxJxy6VGkpb2IOwgLYjd8CtBJJ7oejVXQtNENBGinmu37cmqFeQdGsv45xsxVDcA&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-21T21:19:58.735804",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "57": {
+      "url": "https://toproxylab.com/ru/spisok-besplatnyh-proksi-serverov",
+      "added_at": "2026-05-21T21:19:58.735829",
+      "total_scrapes": 21,
+      "success_count": 5,
+      "last_yield": 1
+    },
+    "58": {
+      "url": "https://2ip.ru/proxy/",
+      "added_at": "2026-05-21T21:19:58.735847",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "59": {
+      "url": "https://habr.com/ru/articles/886698/",
+      "added_at": "2026-05-21T21:19:58.735865",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "60": {
+      "url": "https://htmlweb.ru/analiz/proxy_list.php",
+      "added_at": "2026-05-21T21:19:58.735883",
+      "total_scrapes": 20,
+      "success_count": 15,
+      "last_yield": 10
+    },
+    "61": {
+      "url": "https://widum.ru/proxy/",
+      "added_at": "2026-05-21T21:19:58.735901",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "62": {
+      "url": "https://free.geonix.com/ru/",
+      "added_at": "2026-05-21T21:19:58.735920",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "63": {
+      "url": "https://www.sostav.ru/blogs/290061/87138",
+      "added_at": "2026-05-21T21:19:58.735949",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "64": {
+      "url": "https://proxyelite.info/ru/free/europe/",
+      "added_at": "2026-05-21T21:19:58.735968",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "65": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwju18jQgMuUAxXfTVUIHeBlAIIQPAgK",
+      "added_at": "2026-05-21T21:26:35.798571",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "66": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwju18jQgMuUAxXfTVUIHeBlAIIQpYkNCAw",
+      "added_at": "2026-05-21T21:26:35.798610",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "67": {
+      "url": "https://maps.google.com/maps?sca_esv=3c760e260642725e&output=search&q=site:github.com+free+proxies+txt&source=lnms&fbs=ADc_l-Yy5zHg-bbAkLepocZtZKWkvQdQRHB7lHFYrVkdad4b3QsGNxJ59z45Ybc9Ppp1ILpIOt1CXO-LvKrUD0c5mGXRzdbnd5cxKU787V7nIkL_bUbY2jTgWs7opaPdV_GpB5eqk4htmikDco6ZDwqnyLvJ94_zY3fi0n-oywNRJC-t11r-yyjEb0AEe10ZeJSope8Apl_g-4_pJikOBtBKni4VyOgCybvTflIgcxpwCnm2Wks86gTEGgEPmNv59k7TfFxZfwCHQv9BW-pbYKYPRrukrxTdcg&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-21T21:26:35.798633",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "68": {
+      "url": "https://www.google.com/travel/flights?sca_esv=3c760e260642725e&output=search&q=site:github.com+free+proxies+txt&source=lnms&fbs=ADc_l-Yy5zHg-bbAkLepocZtZKWkvQdQRHB7lHFYrVkdad4b3QsGNxJ59z45Ybc9Ppp1ILpIOt1CXO-LvKrUD0c5mGXRzdbnd5cxKU787V7nIkL_bUbY2jTgWs7opaPdV_GpB5eqk4htmikDco6ZDwqnyLvJ94_zY3fi0n-oywNRJC-t11r-yyjEb0AEe10ZeJSope8Apl_g-4_pJikOBtBKni4VyOgCybvTflIgcxpwCnm2Wks86gTEGgEPmNv59k7TfFxZfwCHQv9BW-pbYKYPRrukrxTdcg&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-21T21:26:35.798650",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "69": {
+      "url": "https://github.com/TheSpeedX/PROXY-List",
+      "added_at": "2026-05-21T21:26:35.798668",
+      "total_scrapes": 3,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "70": {
+      "url": "https://translate.google.com/translate?u=https://github.com/TheSpeedX/PROXY-List&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:26:35.798686",
+      "total_scrapes": 3,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "71": {
+      "url": "https://github.com/TheSpeedX/PROXY-List/blob/master/socks5.txt",
+      "added_at": "2026-05-21T21:26:35.798712",
+      "total_scrapes": 15,
+      "success_count": 13,
+      "last_yield": 1894
+    },
+    "72": {
+      "url": "https://translate.google.com/translate?u=https://github.com/TheSpeedX/PROXY-List/blob/master/socks5.txt&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:26:35.798730",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "73": {
+      "url": "https://github.com/iplocate/free-proxy-list",
+      "added_at": "2026-05-21T21:26:35.798748",
+      "total_scrapes": 22,
+      "success_count": 5,
+      "last_yield": 4
+    },
+    "74": {
+      "url": "https://translate.google.com/translate?u=https://github.com/iplocate/free-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:26:35.798765",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "75": {
+      "url": "https://github.com/topics/free-proxies?o=asc&s=stars",
+      "added_at": "2026-05-21T21:26:35.798782",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "76": {
+      "url": "https://translate.google.com/translate?u=https://github.com/topics/free-proxies?o%3Dasc%26s%3Dstars&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:26:35.798800",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "77": {
+      "url": "https://github.com/databay-labs/free-proxy-list",
+      "added_at": "2026-05-21T21:26:35.798819",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "78": {
+      "url": "https://translate.google.com/translate?u=https://github.com/databay-labs/free-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:26:35.798836",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "79": {
+      "url": "https://github.com/SoliSpirit/mtproto",
+      "added_at": "2026-05-21T21:26:35.798854",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "80": {
+      "url": "https://translate.google.com/translate?u=https://github.com/SoliSpirit/mtproto&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:26:35.798872",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "81": {
+      "url": "https://github.com/clarketm/proxy-list/blob/master/proxy-list.txt",
+      "added_at": "2026-05-21T21:26:35.798890",
+      "total_scrapes": 15,
+      "success_count": 5,
+      "last_yield": 394
+    },
+    "82": {
+      "url": "https://translate.google.com/translate?u=https://github.com/clarketm/proxy-list/blob/master/proxy-list.txt&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:26:35.798909",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "83": {
+      "url": "https://github.com/VPSLabCloud/VPSLab-Free-Proxy-List",
+      "added_at": "2026-05-21T21:26:35.798928",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "84": {
+      "url": "https://translate.google.com/translate?u=https://github.com/VPSLabCloud/VPSLab-Free-Proxy-List&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:26:35.798947",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "85": {
+      "url": "https://github.com/HUYDGD/AutoGetProxy/blob/main/proxy-list.txt",
+      "added_at": "2026-05-21T21:26:35.798965",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "86": {
+      "url": "https://translate.google.com/translate?u=https://github.com/HUYDGD/AutoGetProxy/blob/main/proxy-list.txt&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-21T21:26:35.798984",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "87": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwj6rIqMy82UAxUkFRAIHbpXKWgQPAgI",
+      "added_at": "2026-05-22T22:05:13.475853",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "88": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwj6rIqMy82UAxUkFRAIHbpXKWgQpYkNCAo",
+      "added_at": "2026-05-22T22:05:13.475904",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "89": {
+      "url": "https://maps.google.com/maps?sca_esv=1683bac0e7c4926b&output=search&q=free+proxy+github&source=lnms&fbs=ADc_l-ZNYiECt50Q2Di4dBBBAYOL5VvBLfqib0fcrHkoXQatSbIDceDitUN2yBmRBnPF3dLZFvzxdUCyeyFgb8g-C7QnWWyqKrsvydZVFihJH8-paNLU3s2KIzlmyPCEKt_qKyItBExdb157ipDm0KJWFbjKIQTEQma0h1wkSM6O3Y8P3PFcgsurT7qLEGvDUtzvNjxS--NOZIq3gatjhavMGkooUuY3jWwkAn60NF1apvVIK1EHTI56niM3lFtCX_Mgte7-tWd_y8haL2Fh6GvGyEbghhIWTQ&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-22T22:05:13.475937",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "90": {
+      "url": "https://www.google.com/travel/flights?sca_esv=1683bac0e7c4926b&output=search&q=free+proxy+github&source=lnms&fbs=ADc_l-ZNYiECt50Q2Di4dBBBAYOL5VvBLfqib0fcrHkoXQatSbIDceDitUN2yBmRBnPF3dLZFvzxdUCyeyFgb8g-C7QnWWyqKrsvydZVFihJH8-paNLU3s2KIzlmyPCEKt_qKyItBExdb157ipDm0KJWFbjKIQTEQma0h1wkSM6O3Y8P3PFcgsurT7qLEGvDUtzvNjxS--NOZIq3gatjhavMGkooUuY3jWwkAn60NF1apvVIK1EHTI56niM3lFtCX_Mgte7-tWd_y8haL2Fh6GvGyEbghhIWTQ&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-22T22:05:13.475957",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "91": {
+      "url": "https://github.com/topics/free-proxy-list",
+      "added_at": "2026-05-22T22:05:13.476012",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "92": {
+      "url": "https://translate.google.com/translate?u=https://github.com/topics/free-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:05:13.476032",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "93": {
+      "url": "https://github.com/proxygenerator1/ProxyGenerator",
+      "added_at": "2026-05-22T22:05:13.476052",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "94": {
+      "url": "https://translate.google.com/translate?u=https://github.com/proxygenerator1/ProxyGenerator&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:05:13.476072",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "95": {
+      "url": "https://github.com/topics/free-proxy?o=asc&s=forks",
+      "added_at": "2026-05-22T22:05:13.476093",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "96": {
+      "url": "https://translate.google.com/translate?u=https://github.com/topics/free-proxy?o%3Dasc%26s%3Dforks&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:05:13.476113",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "97": {
+      "url": "https://gist.github.com/3696014",
+      "added_at": "2026-05-22T22:05:13.476152",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "98": {
+      "url": "https://translate.google.com/translate?u=https://gist.github.com/3696014&hl=ru&sl=id&tl=ru&client=search",
+      "added_at": "2026-05-22T22:05:13.476172",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "99": {
+      "url": "https://github.com/Thordata/awesome-free-proxy-list",
+      "added_at": "2026-05-22T22:05:13.476193",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "100": {
+      "url": "https://translate.google.com/translate?u=https://github.com/Thordata/awesome-free-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:05:13.476213",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "101": {
+      "url": "https://github.com/topics/proxy-list",
+      "added_at": "2026-05-22T22:05:13.476233",
+      "total_scrapes": 4,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "102": {
+      "url": "https://translate.google.com/translate?u=https://github.com/topics/proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:05:13.476254",
+      "total_scrapes": 3,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "103": {
+      "url": "https://vakhov.github.io/fresh-proxy-list/",
+      "added_at": "2026-05-22T22:05:13.476275",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "104": {
+      "url": "https://translate.google.com/translate?u=https://vakhov.github.io/fresh-proxy-list/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:05:13.476297",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "105": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwj8hYPCy82UAxUsU1UIHc4wG7MQPAgI",
+      "added_at": "2026-05-22T22:06:50.378133",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "106": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwj8hYPCy82UAxUsU1UIHc4wG7MQpYkNCAo",
+      "added_at": "2026-05-22T22:06:50.378188",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "107": {
+      "url": "https://maps.google.com/maps?sca_esv=1683bac0e7c4926b&output=search&q=%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B5+%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8+%D0%B3%D0%B8%D1%82%D1%85%D0%B0%D0%B1&source=lnms&fbs=ADc_l-aLVSfogjMuLdjB55-xu1NHFHADGlwlwPKLcnK66ZGQlGFPpLLp47B-csErz6tzZvSt7uflZl5RhsumPlmL56ZRmzulv8w9hmv62fTvUp7bQigNCHaAtaesk7LIUIfP9UIbwyzOtQ_F5sg4FCXMCXrssxXGGl6coXUY7H4MJ1RQloa5UgFt_RyiK_foV_TXnZh-dmkh5H0rj4m4QYzAT3vWQN3uVSRkRS_D9SuMQ0469G0hSNOJURk_P5yM_IfHif-0MctIKmnxi0fWvL4Md-eu88nXyQ&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-22T22:06:50.378216",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "108": {
+      "url": "https://www.google.com/travel/flights?sca_esv=1683bac0e7c4926b&output=search&q=%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B5+%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8+%D0%B3%D0%B8%D1%82%D1%85%D0%B0%D0%B1&source=lnms&fbs=ADc_l-aLVSfogjMuLdjB55-xu1NHFHADGlwlwPKLcnK66ZGQlGFPpLLp47B-csErz6tzZvSt7uflZl5RhsumPlmL56ZRmzulv8w9hmv62fTvUp7bQigNCHaAtaesk7LIUIfP9UIbwyzOtQ_F5sg4FCXMCXrssxXGGl6coXUY7H4MJ1RQloa5UgFt_RyiK_foV_TXnZh-dmkh5H0rj4m4QYzAT3vWQN3uVSRkRS_D9SuMQ0469G0hSNOJURk_P5yM_IfHif-0MctIKmnxi0fWvL4Md-eu88nXyQ&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-22T22:06:50.378238",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "109": {
+      "url": "https://github.com/Vadim287/free-proxy",
+      "added_at": "2026-05-22T22:06:50.378288",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "110": {
+      "url": "https://github.com/anticensority/runet-censorship-bypass/issues/179",
+      "added_at": "2026-05-22T22:06:50.378335",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "111": {
+      "url": "https://selesnow.github.io/getProxy/",
+      "added_at": "2026-05-22T22:06:50.378358",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "112": {
+      "url": "https://github.com/kort0881/telegram-proxy-collector",
+      "added_at": "2026-05-22T22:06:50.378382",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "113": {
+      "url": "https://tproger.ru/news/mtproto-proxy",
+      "added_at": "2026-05-22T22:06:50.378406",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "114": {
+      "url": "https://www.reddit.com/r/nginx/comments/1if2m53/found_a_proxy_list_on_github_update_every_5_min/?tl=ru",
+      "added_at": "2026-05-22T22:06:50.378429",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "115": {
+      "url": "https://www.911proxy.com/ru/proxy-list-github/",
+      "added_at": "2026-05-22T22:06:50.378452",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "116": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwj4v-7zy82UAxVASFUIHRbrPKUQPAgI",
+      "added_at": "2026-05-22T22:08:39.483726",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "117": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwj4v-7zy82UAxVASFUIHRbrPKUQpYkNCAo",
+      "added_at": "2026-05-22T22:08:39.483771",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "118": {
+      "url": "https://maps.google.com/maps?sca_esv=1683bac0e7c4926b&output=search&q=free+proxy+list&source=lnms&fbs=ADc_l-ZNYiECt50Q2Di4dBBBAYOL5VvBLfqib0fcrHkoXQatSbIDceDitUN2yBmRBnPF3dLZFvzxdUCyeyFgb8g-C7QnWWyqKrsvydZVFihJH8-paNLU3s2KIzlmyPCEKt_qKyItBExdb157ipDm0KJWFbjKIQTEQma0h1wkSM6O3Y8P3PFcgsurT7qLEGvDUtzvNjxS--NOZIq3gatjhavMGkooUuY3jWwkAn60NF1apvVIK1EHTI56niM3lFtCX_Mgte7-tWd_y8haL2Fh6GvGyEbghhIWTQ&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-22T22:08:39.483799",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "119": {
+      "url": "https://www.google.com/travel/flights?sca_esv=1683bac0e7c4926b&output=search&q=free+proxy+list&source=lnms&fbs=ADc_l-ZNYiECt50Q2Di4dBBBAYOL5VvBLfqib0fcrHkoXQatSbIDceDitUN2yBmRBnPF3dLZFvzxdUCyeyFgb8g-C7QnWWyqKrsvydZVFihJH8-paNLU3s2KIzlmyPCEKt_qKyItBExdb157ipDm0KJWFbjKIQTEQma0h1wkSM6O3Y8P3PFcgsurT7qLEGvDUtzvNjxS--NOZIq3gatjhavMGkooUuY3jWwkAn60NF1apvVIK1EHTI56niM3lFtCX_Mgte7-tWd_y8haL2Fh6GvGyEbghhIWTQ&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-22T22:08:39.483822",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "120": {
+      "url": "https://free-proxy-list.net/",
+      "added_at": "2026-05-22T22:08:39.483845",
+      "total_scrapes": 18,
+      "success_count": 12,
+      "last_yield": 41
+    },
+    "121": {
+      "url": "https://translate.google.com/translate?u=https://free-proxy-list.net/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:08:39.483868",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "122": {
+      "url": "https://proxyscrape.com/free-proxy-list",
+      "added_at": "2026-05-22T22:08:39.483901",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "123": {
+      "url": "https://translate.google.com/translate?u=https://proxyscrape.com/free-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:08:39.483927",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "124": {
+      "url": "https://geonode.com/free-proxy-list",
+      "added_at": "2026-05-22T22:08:39.483962",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "125": {
+      "url": "https://translate.google.com/translate?u=https://geonode.com/free-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:08:39.483986",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "126": {
+      "url": "https://spys.one/en/https-ssl-proxy/",
+      "added_at": "2026-05-22T22:08:39.484010",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "127": {
+      "url": "https://translate.google.com/translate?u=https://spys.one/en/https-ssl-proxy/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:08:39.484035",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "128": {
+      "url": "https://www.proxydb.net/",
+      "added_at": "2026-05-22T22:08:39.484069",
+      "total_scrapes": 18,
+      "success_count": 10,
+      "last_yield": 1
+    },
+    "129": {
+      "url": "https://translate.google.com/translate?u=https://www.proxydb.net/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:08:39.484093",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "130": {
+      "url": "https://hide.mn/en/proxy-list/",
+      "added_at": "2026-05-22T22:08:39.484116",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "131": {
+      "url": "https://translate.google.com/translate?u=https://hide.mn/en/proxy-list/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-22T22:08:39.484139",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "132": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwjR06-Uu9WUAxWPBRAIHTdRMBwQPAgI",
+      "added_at": "2026-05-26T01:17:03.738403",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "133": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwjR06-Uu9WUAxWPBRAIHTdRMBwQpYkNCAo",
+      "added_at": "2026-05-26T01:17:03.738472",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "134": {
+      "url": "https://maps.google.com/maps?sca_esv=0f8fcae09bab6450&output=search&q=free+proxy+list+YAML+txt+yson+xls&source=lnms&fbs=ADc_l-bs2zYa4_vOddERTHH0rF8CHY6CO8FT9rC93FP5H2Gfjc9gAkaWlBIIxWpysuUmVELsRPt_M2mREi0McdfFf9Kbd6OV2Cz2HKsh0U3Q_x1pt1qeISRqB3WUVe38GUvLCOP_BzmFRi7o4Lz5RhzEtCeulQvLPf23Z8YTFin_-Dr__gNIP_jGq1RrqJx9NgwnFAnHndDZ1nXvhTZEAcODUcyWrKJ5t-d35GK2ZYUq4HyWDvbOqznh8yCxYJ85lFD5v9o1qDs1Dd0GI2stHoNkFDduimHXCA&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-26T01:17:03.738525",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "135": {
+      "url": "https://www.google.com/travel/flights?sca_esv=0f8fcae09bab6450&output=search&q=free+proxy+list+YAML+txt+yson+xls&source=lnms&fbs=ADc_l-bs2zYa4_vOddERTHH0rF8CHY6CO8FT9rC93FP5H2Gfjc9gAkaWlBIIxWpysuUmVELsRPt_M2mREi0McdfFf9Kbd6OV2Cz2HKsh0U3Q_x1pt1qeISRqB3WUVe38GUvLCOP_BzmFRi7o4Lz5RhzEtCeulQvLPf23Z8YTFin_-Dr__gNIP_jGq1RrqJx9NgwnFAnHndDZ1nXvhTZEAcODUcyWrKJ5t-d35GK2ZYUq4HyWDvbOqznh8yCxYJ85lFD5v9o1qDs1Dd0GI2stHoNkFDduimHXCA&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-26T01:17:03.738560",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "136": {
+      "url": "https://github.com/topics/free-proxy-ip",
+      "added_at": "2026-05-26T01:17:03.738613",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "137": {
+      "url": "https://proxiware.com/free-proxy-list",
+      "added_at": "2026-05-26T01:17:03.738669",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "138": {
+      "url": "https://proxyway.com/best/free-proxy-list",
+      "added_at": "2026-05-26T01:17:03.738703",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "139": {
+      "url": "https://github.com/oxylabs/free-proxy-list",
+      "added_at": "2026-05-26T01:17:03.738738",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "140": {
+      "url": "https://github.com/vakhov/fresh-proxy-list",
+      "added_at": "2026-05-26T01:17:03.738772",
+      "total_scrapes": 3,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "141": {
+      "url": "https://aimultiple.com/free-socks5-proxies",
+      "added_at": "2026-05-26T01:17:03.738821",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "142": {
+      "url": "https://www.scrapingbee.com/blog/best-free-proxy-list-web-scraping/",
+      "added_at": "2026-05-26T01:17:03.738870",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "143": {
+      "url": "https://translate.google.com/translate?u=https://proxiware.com/free-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-26T01:17:03.738906",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "144": {
+      "url": "https://github.com/fyvri/fresh-proxy-list",
+      "added_at": "2026-05-26T01:17:03.738951",
+      "total_scrapes": 17,
+      "success_count": 12,
+      "last_yield": 35
+    },
+    "145": {
+      "url": "https://translate.google.com/translate?u=https://github.com/fyvri/fresh-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-26T01:17:03.738986",
+      "total_scrapes": 15,
+      "success_count": 4,
+      "last_yield": 40
+    },
+    "146": {
+      "url": "https://proxifly.dev/tools/proxy-list",
+      "added_at": "2026-05-26T01:17:03.739041",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "147": {
+      "url": "https://translate.google.com/translate?u=https://proxifly.dev/tools/proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-26T01:17:03.739077",
+      "total_scrapes": 16,
+      "success_count": 3,
+      "last_yield": 1
+    },
+    "148": {
+      "url": "https://www.911proxy.com/ru/proxy-lists-txt/",
+      "added_at": "2026-05-26T01:17:03.739112",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "149": {
+      "url": "https://aimultiple.com/free-socks5-proxies#:~:text=Hidemy.name%20is%20a%20VPN,country%2C%20and%20degree%20of%20anonymity.",
+      "added_at": "2026-05-26T01:17:03.739148",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "150": {
+      "url": "https://oxylabs.io/products/free-proxies#:~:text=Free%20proxies%20are%20often%20unreliable%20for%20scraping%20due%20to%20slow,that%20also%20offers%20premium%20solutions.",
+      "added_at": "2026-05-26T01:17:03.739184",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "151": {
+      "url": "https://www.scribd.com/document/852162488/Proxy-lists-free-list-of-anonymous-proxy-servers-HTTPS-Socks4-Socks5-txt-export-ip-port-and-API-access-hidemy-name",
+      "added_at": "2026-05-26T01:17:03.739238",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "152": {
+      "url": "https://translate.google.com/translate?u=https://www.scribd.com/document/852162488/Proxy-lists-free-list-of-anonymous-proxy-servers-HTTPS-Socks4-Socks5-txt-export-ip-port-and-API-access-hidemy-name&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-26T01:17:03.739276",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "153": {
+      "url": "https://github.com/jetkai/proxy-list",
+      "added_at": "2026-05-26T01:17:03.739313",
+      "total_scrapes": 17,
+      "success_count": 5,
+      "last_yield": 128
+    },
+    "154": {
+      "url": "https://translate.google.com/translate?u=https://github.com/jetkai/proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-26T01:17:03.739349",
+      "total_scrapes": 15,
+      "success_count": 4,
+      "last_yield": 128
+    },
+    "155": {
+      "url": "https://www.scribd.com/document/1021888445/Free-Online-Proxy-List-HTTPS-SOCKS5-Proxies-From-100-Countries-Proxifly",
+      "added_at": "2026-05-26T01:17:03.739386",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "156": {
+      "url": "https://translate.google.com/translate?u=https://www.scribd.com/document/1021888445/Free-Online-Proxy-List-HTTPS-SOCKS5-Proxies-From-100-Countries-Proxifly&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-26T01:17:03.739423",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "157": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwiyuMKRhNiUAxXMCRAIHeeKGn0QPAgI",
+      "added_at": "2026-05-27T01:47:15.562319",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "158": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwiyuMKRhNiUAxXMCRAIHeeKGn0QpYkNCAo",
+      "added_at": "2026-05-27T01:47:15.562380",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "159": {
+      "url": "https://maps.google.com/maps?sca_esv=eaf5d82a5c8d6869&output=search&q=%D0%9F%D1%80%D0%BE%D0%BA%D1%81%D0%B8+socks5&source=lnms&fbs=ADc_l-ZhZwqRfIRNTFz1njGTSUZt-oZYyuWjrWfVSrNYC75inD-_Me3mpmMgdLqScuUG0BY7i-47fToAVN0k7QldPXrarLqxiiRp7MmVXnWk8juRazRMHHLe0_1avoSfB3jmK5rE8Pl7Rq0eMqqpoR-QyULHKhyH4QQdMPCa7ZTqS2-B3aqJQgToG2QcXMzc_DzuL79k1v-ZefajCT7kYmV_SbGDg_FjsvYQhwfTqiGnftMvnuPK3WqAThQ4p8SrdpjZCIAM20sz-Ofyf1AZQZEKpnYRyEr2_A&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-27T01:47:15.562420",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "160": {
+      "url": "https://www.google.com/travel/flights?sca_esv=eaf5d82a5c8d6869&output=search&q=%D0%9F%D1%80%D0%BE%D0%BA%D1%81%D0%B8+socks5&source=lnms&fbs=ADc_l-ZhZwqRfIRNTFz1njGTSUZt-oZYyuWjrWfVSrNYC75inD-_Me3mpmMgdLqScuUG0BY7i-47fToAVN0k7QldPXrarLqxiiRp7MmVXnWk8juRazRMHHLe0_1avoSfB3jmK5rE8Pl7Rq0eMqqpoR-QyULHKhyH4QQdMPCa7ZTqS2-B3aqJQgToG2QcXMzc_DzuL79k1v-ZefajCT7kYmV_SbGDg_FjsvYQhwfTqiGnftMvnuPK3WqAThQ4p8SrdpjZCIAM20sz-Ofyf1AZQZEKpnYRyEr2_A&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-27T01:47:15.562446",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "161": {
+      "url": "https://ru.proxy-tools.com/proxy/socks5",
+      "added_at": "2026-05-27T01:47:15.562478",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "162": {
+      "url": "https://advanced.name/ru/freeproxy?type=socks5",
+      "added_at": "2026-05-27T01:47:15.562504",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "163": {
+      "url": "https://www.expressvpn.com/ru/blog/%D0%B2%D1%81%D0%B5-%D0%BF%D1%80%D0%BE-socks-%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8-%D1%87%D1%82%D0%BE-%D1%8D%D1%82%D0%BE-%D0%B8-%D0%BA%D0%B0%D0%BA-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B5%D1%82/#:~:text=%D0%9E%D1%82%D0%BA%D1%80%D0%BE%D0%B9%D1%82%D0%B5%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D1%8B%D0%B5%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8%20%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%D0%B8%D0%BB%D0%B8,%D0%A1%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D0%B5%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8%2C%20%D0%BF%D1%80%D0%BE%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D1%83%D0%B9%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5.",
+      "added_at": "2026-05-27T01:47:15.562540",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "164": {
+      "url": "https://proxys.io/ru/p/privatnye-socks5-proksi-dlya-raboty-lyubyh-prilozheniy-vygodnye-ceny-i-garantii-kachestva",
+      "added_at": "2026-05-27T01:47:15.562566",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "165": {
+      "url": "https://ru.wikipedia.org/wiki/SOCKS#:~:text=SOCKS%205%20%E2%80%94%20%D1%8D%D1%82%D0%BE%20%D0%BD%D0%B5%D1%81%D0%BE%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%B8%D0%BC%D0%BE%D0%B5%20%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%B8%D0%B5,%D0%B4%D0%BE%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D1%85%20%D0%B8%D0%BC%D0%B5%D0%BD%20%D0%B8%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BE%D0%B2%20IPv6.",
+      "added_at": "2026-05-27T01:47:15.562592",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "166": {
+      "url": "https://blog.froxy.com/ru/unblock-telegram#:~:text=%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0%20%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8%20%D0%B2%20Telegram%20%D0%BD%D0%B0%20iOS%20%D0%B8%20Android,-%D0%92%D0%BE%D1%82%20%D0%BA%D0%B0%D0%BA%20%D0%B2%D1%8B%D0%B3%D0%BB%D1%8F%D0%B4%D0%B8%D1%82&text=%D0%9F%D0%B5%D1%80%D0%B5%D0%B9%D0%B4%D0%B8%D1%82%D0%B5%20%D0%B2%20%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%20%C2%AB%D0%94%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B8,%D0%B8%20%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%20%D0%B2%D1%8B%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5%20%D1%82%D0%B8%D0%BF%20SOCKS5.",
+      "added_at": "2026-05-27T01:47:15.562618",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "167": {
+      "url": "https://play.google.com/store/apps/details?id=com.giamping.socks5&hl=ru",
+      "added_at": "2026-05-27T01:47:15.562644",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "168": {
+      "url": "https://ru.wikipedia.org/wiki/SOCKS",
+      "added_at": "2026-05-27T01:47:15.562670",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "169": {
+      "url": "https://spys.one/socks/",
+      "added_at": "2026-05-27T01:47:15.562697",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "170": {
+      "url": "https://www.expressvpn.com/ru/blog/%D0%B2%D1%81%D0%B5-%D0%BF%D1%80%D0%BE-socks-%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8-%D1%87%D1%82%D0%BE-%D1%8D%D1%82%D0%BE-%D0%B8-%D0%BA%D0%B0%D0%BA-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B5%D1%82/?srsltid=AfmBOopJHmpwkDILZFGYXVMcDcB7aXRcmv8p12qM8dYyaxh8o_5VD5Ue",
+      "added_at": "2026-05-27T01:47:15.562723",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "171": {
+      "url": "https://ru.tophosts.net/articles/glossary/docs/socks5-proxy-telegram/",
+      "added_at": "2026-05-27T01:47:15.562749",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "172": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwiT0NrlhNiUAxUXBxAIHc6uBgYQPAgI",
+      "added_at": "2026-05-27T01:51:48.673331",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "173": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwiT0NrlhNiUAxUXBxAIHc6uBgYQpYkNCAo",
+      "added_at": "2026-05-27T01:51:48.673394",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "174": {
+      "url": "https://maps.google.com/maps?sca_esv=eaf5d82a5c8d6869&output=search&q=proxy+lists+html+txt+yson+yaml+socks5+socks4&source=lnms&fbs=ADc_l-bs2zYa4_vOddERTHH0rF8CxyY9SDsuyGcI7r7WrzBloJGHjFGtKnFZnmzfLiXRAPaHMj25gLp1Hyz2cMCEwvGSIC7AgiBk4NVgxhfU-n5OhrXK-4GxVL1ewceE3VrvwVBYhDw7xhlmkxYDb1XSGg5CQA_nhfee-wfomMTa4hSKCRQqL4XLwvH_Z9DoSsz7dBz9ROLnF492jrwvhwLz0ZvKY5DDbRorRGn2QnGS3c5mnmZXPfwJLpS2evphGobM0P1f1iw_K7ZUq9ZA3TctSDCHwRqwzw&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-27T01:51:48.673440",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "175": {
+      "url": "https://www.google.com/travel/flights?sca_esv=eaf5d82a5c8d6869&output=search&q=proxy+lists+html+txt+yson+yaml+socks5+socks4&source=lnms&fbs=ADc_l-bs2zYa4_vOddERTHH0rF8CxyY9SDsuyGcI7r7WrzBloJGHjFGtKnFZnmzfLiXRAPaHMj25gLp1Hyz2cMCEwvGSIC7AgiBk4NVgxhfU-n5OhrXK-4GxVL1ewceE3VrvwVBYhDw7xhlmkxYDb1XSGg5CQA_nhfee-wfomMTa4hSKCRQqL4XLwvH_Z9DoSsz7dBz9ROLnF492jrwvhwLz0ZvKY5DDbRorRGn2QnGS3c5mnmZXPfwJLpS2evphGobM0P1f1iw_K7ZUq9ZA3TctSDCHwRqwzw&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-27T01:51:48.673480",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "176": {
+      "url": "https://github.com/topics/socks4-proxy?o=desc&s=stars",
+      "added_at": "2026-05-27T01:51:48.673519",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "177": {
+      "url": "https://hide.mn/en/proxy-list/%23list",
+      "added_at": "2026-05-27T01:51:48.673558",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "178": {
+      "url": "https://github.com/topics/socks4",
+      "added_at": "2026-05-27T01:51:48.673597",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "179": {
+      "url": "https://github.com/haithamaouati/ProxyList",
+      "added_at": "2026-05-27T01:51:48.673677",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "180": {
+      "url": "https://www.911proxy.com/socks-5-proxy-list-txt/",
+      "added_at": "2026-05-27T01:51:48.673716",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "181": {
+      "url": "https://docs.cribl.io/edge/4.9/proxy-socks-config/",
+      "added_at": "2026-05-27T01:51:48.673756",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "182": {
+      "url": "https://proxyway.com/best/socks5-proxies",
+      "added_at": "2026-05-27T01:51:48.673796",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "183": {
+      "url": "https://www.ipvanish.com/socks5-proxy/",
+      "added_at": "2026-05-27T01:51:48.673836",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "184": {
+      "url": "https://opendata.stackexchange.com/questions/12686/list-of-socks4-5-proxies-in-a-plain-text",
+      "added_at": "2026-05-27T01:51:48.673877",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "185": {
+      "url": "https://translate.google.com/translate?u=https://github.com/topics/socks4&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-27T01:51:48.673917",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "186": {
+      "url": "https://translate.google.com/translate?u=https://opendata.stackexchange.com/questions/12686/list-of-socks4-5-proxies-in-a-plain-text&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-27T01:51:48.673957",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "187": {
+      "url": "https://translate.google.com/translate?u=https://github.com/topics/socks4-proxy?o%3Ddesc%26s%3Dstars&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-27T01:51:48.673999",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "188": {
+      "url": "https://translate.google.com/translate?u=https://www.911proxy.com/socks-5-proxy-list-txt/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-27T01:51:48.674040",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "189": {
+      "url": "https://ru.proxyscrape.com/%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA-%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D1%85-%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BE%D0%B2/%D0%A1%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D1%91%D0%BD%D0%BD%D0%BE%D0%B5-%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D1%81%D1%82%D0%B2%D0%BE",
+      "added_at": "2026-05-27T01:51:48.674080",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "190": {
+      "url": "https://translate.google.com/translate?u=https://ru.proxyscrape.com/%25D1%2581%25D0%25BF%25D0%25B8%25D1%2581%25D0%25BE%25D0%25BA-%25D0%25B1%25D0%25B5%25D1%2581%25D0%25BF%25D0%25BB%25D0%25B0%25D1%2582%25D0%25BD%25D1%258B%25D1%2585-%25D0%25BF%25D1%2580%25D0%25BE%25D0%25BA%25D1%2581%25D0%25B8-%25D1%2581%25D0%25B5%25D1%2580%25D0%25B2%25D0%25B5%25D1%2580%25D0%25BE%25D0%25B2/%25D0%25A1%25D0%25BE%25D0%25B5%25D0%25B4%25D0%25B8%25D0%25BD%25D1%2591%25D0%25BD%25D0%25BD%25D0%25BE%25D0%25B5-%25D0%259A%25D0%25BE%25D1%2580%25D0%25BE%25D0%25BB%25D0%25B5%25D0%25B2%25D1%2581%25D1%2582%25D0%25B2%25D0%25BE&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-27T01:51:48.674121",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "191": {
+      "url": "https://free-proxy-list.net/en/socks-proxy.html",
+      "added_at": "2026-05-27T01:51:48.674162",
+      "total_scrapes": 16,
+      "success_count": 9,
+      "last_yield": 43
+    },
+    "192": {
+      "url": "https://translate.google.com/translate?u=https://free-proxy-list.net/en/socks-proxy.html&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-27T01:51:48.674203",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "193": {
+      "url": "https://translate.google.com/translate?u=https://hide.mn/en/proxy-list/%2523list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-27T01:51:48.674244",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "194": {
+      "url": "https://docs.cribl.io/edge/4.9/proxy-socks-config/#:~:text=To%20authenticate%20on%20a%20SOCKS4,hostname%20%2C%20IPv4%20%2C%20or%20IPv6%20.",
+      "added_at": "2026-05-27T01:51:48.674316",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "195": {
+      "url": "https://www.ipvanish.com/socks5-proxy/#:~:text=A%20SOCKS5%20proxy%20routes%20data,SOCKS5%20proxies%20are%20more%20flexible.",
+      "added_at": "2026-05-27T01:51:48.674357",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "196": {
+      "url": "https://oxylabs.io/products/free-proxies#:~:text=Our%20free%20SOCKS5%20proxies%20work,web%20and%20web%20scraping%20tasks.",
+      "added_at": "2026-05-27T01:51:48.674399",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "197": {
+      "url": "https://www.webshare.io/blog/how-to-use-socks5-proxy",
+      "added_at": "2026-05-27T01:51:48.674441",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "198": {
+      "url": "https://fineproxy.org/free-proxy/",
+      "added_at": "2026-05-27T01:51:48.674483",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "199": {
+      "url": "https://translate.google.com/translate?u=https://fineproxy.org/free-proxy/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-27T01:51:48.674524",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "200": {
+      "url": "https://good-proxies.ru/en/proxy-list/",
+      "added_at": "2026-05-27T01:51:48.674567",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "201": {
+      "url": "https://translate.google.com/translate?u=https://good-proxies.ru/en/proxy-list/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-27T01:51:48.674609",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "202": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwiu-6623d6UAxVaAxAIHT8UBW4QPAgI",
+      "added_at": "2026-05-29T17:42:32.109292",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "203": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwiu-6623d6UAxVaAxAIHT8UBW4QpYkNCAo",
+      "added_at": "2026-05-29T17:42:32.109357",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "204": {
+      "url": "https://maps.google.com/maps?sca_esv=40359f8c13b0d589&output=search&q=proxy&source=lnms&fbs=ADc_l-aLVSfogjMuLdjB55-xu1NHR41OTS6qmInJt8xfVAQrygpnCBTO4tMUeiE8uidYRjvCrTy4VOFHMxoKO7cz2h82KzL3dL_KW4fHcpJp0-LBeh8H1R5EkgNtBK89NqHQtJhggo3ZQT1NoljV5UCjsCmy9n6lPvAXXbI-cONfDb8RPEZbX50A7h8ES2TPgNoDUJqdA62tDDz10CfOlSq9SgcOfy7d_amRh6iJIW-Z7qMAFjWPkwEuOh-qZfw7x6IM71-rmsHy&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-29T17:42:32.109400",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "205": {
+      "url": "https://www.google.com/travel/flights?sca_esv=40359f8c13b0d589&output=search&q=proxy&source=lnms&fbs=ADc_l-aLVSfogjMuLdjB55-xu1NHR41OTS6qmInJt8xfVAQrygpnCBTO4tMUeiE8uidYRjvCrTy4VOFHMxoKO7cz2h82KzL3dL_KW4fHcpJp0-LBeh8H1R5EkgNtBK89NqHQtJhggo3ZQT1NoljV5UCjsCmy9n6lPvAXXbI-cONfDb8RPEZbX50A7h8ES2TPgNoDUJqdA62tDDz10CfOlSq9SgcOfy7d_amRh6iJIW-Z7qMAFjWPkwEuOh-qZfw7x6IM71-rmsHy&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-29T17:42:32.109431",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "206": {
+      "url": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D0%BA%D1%81%D0%B8-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+      "added_at": "2026-05-29T17:42:32.109461",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "207": {
+      "url": "https://www.kaspersky.ru/resource-center/preemptive-safety/vpn-vs-proxy-server",
+      "added_at": "2026-05-29T17:42:32.109492",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "208": {
+      "url": "https://free.geonix.com/",
+      "added_at": "2026-05-29T17:42:32.109522",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "209": {
+      "url": "https://proxys.io/ru",
+      "added_at": "2026-05-29T17:42:32.109563",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "210": {
+      "url": "https://proxy6.net/ru/",
+      "added_at": "2026-05-29T17:42:32.109593",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "211": {
+      "url": "https://support.microsoft.com/ru-ru/windows/%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D1%80%D0%BE%D0%BA%D1%81%D0%B8-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B0-%D0%B2-windows-03096c53-0554-4ffe-b6ab-8b1deee8dae1",
+      "added_at": "2026-05-29T17:42:32.109623",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "212": {
+      "url": "https://selectel.ru/blog/what-is-proxy/",
+      "added_at": "2026-05-29T17:42:32.109653",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "213": {
+      "url": "https://aws.amazon.com/ru/compare/the-difference-between-proxy-and-vpn/",
+      "added_at": "2026-05-29T17:42:32.109686",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "214": {
+      "url": "https://timeweb.cloud/blog/chto-takoe-proksi-prostoe-obyasnenie-i-nastrojka",
+      "added_at": "2026-05-29T17:42:32.109716",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "215": {
+      "url": "https://secrets.tbank.ru/glossarij/proxy-server/",
+      "added_at": "2026-05-29T17:42:32.109747",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "216": {
+      "url": "https://www.mozilla.org/ru/products/vpn/resource-center/the-difference-between-a-vpn-and-a-web-proxy/",
+      "added_at": "2026-05-29T17:42:32.109777",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "217": {
+      "url": "https://selectel.ru/blog/vpn-vs-proxy/",
+      "added_at": "2026-05-29T17:42:32.109818",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "218": {
+      "url": "https://habr.com/ru/articles/1003800/",
+      "added_at": "2026-05-29T17:42:32.109848",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "219": {
+      "url": "https://www.reddit.com/r/CompTIA/comments/1gzpge7/any_key_difference_between_a_proxy_server_and_a/?tl=ru",
+      "added_at": "2026-05-29T17:42:32.109879",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "220": {
+      "url": "https://www.nic.ru/help/dlya-chego-ispol6zuyut-proksi-server-kakie-zadachi-on-vypolnyaet_11891.html",
+      "added_at": "2026-05-29T17:42:32.109910",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "221": {
+      "url": "https://translate.google.com/translate?u=https://www.fortinet.com/resources/cyberglossary/proxy-vs-vpn&hl=ru&sl=en&tl=ru&client=sge",
+      "added_at": "2026-05-29T17:42:32.109940",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "222": {
+      "url": "https://learn.microsoft.com/ru-ru/microsoft-cloud/dev/dev-proxy/concepts/what-is-proxy",
+      "added_at": "2026-05-29T17:42:32.109971",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "223": {
+      "url": "https://play.google.com/store/apps/details?id=com.scheler.superproxy&hl=ru",
+      "added_at": "2026-05-29T17:42:32.110002",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "224": {
+      "url": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Proxy",
+      "added_at": "2026-05-29T17:42:32.110032",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "225": {
+      "url": "https://3proxy.ru/",
+      "added_at": "2026-05-29T17:42:32.110064",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "226": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwiM877-3d6UAxW8GBAIHV8EOcwQPAgI",
+      "added_at": "2026-05-29T17:44:48.710014",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "227": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwiM877-3d6UAxW8GBAIHV8EOcwQpYkNCAo",
+      "added_at": "2026-05-29T17:44:48.710075",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "228": {
+      "url": "https://maps.google.com/maps?sca_esv=40359f8c13b0d589&output=search&q=proxy+github+yson+yaml&source=lnms&fbs=ADc_l-ZNYiECt50Q2Di4dBBBAYOL5VvBLfqib0fcrHkoXQatSbIDceDitUN2yBmRBnPF3dLZFvzxdUCyeyFgb8g-C7QnWWyqKrsvydZVFihJH8-paNLU3s2KIzlmyPCEKt_qKyItBExdb157ipDm0KJWFbjKIQTEQma0h1wkSM6O3Y8P3PFcgsurT7qLEGvDUtzvNjxS--NOZIq3gatjhavMGkooUuY3jWwkAn60NF1apvVIK1EHTI56niM3lFtCX_Mgte7-tWd_y8haL2Fh6GvGyEbghhIWTQ&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-29T17:44:48.710114",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "229": {
+      "url": "https://www.google.com/travel/flights?sca_esv=40359f8c13b0d589&output=search&q=proxy+github+yson+yaml&source=lnms&fbs=ADc_l-ZNYiECt50Q2Di4dBBBAYOL5VvBLfqib0fcrHkoXQatSbIDceDitUN2yBmRBnPF3dLZFvzxdUCyeyFgb8g-C7QnWWyqKrsvydZVFihJH8-paNLU3s2KIzlmyPCEKt_qKyItBExdb157ipDm0KJWFbjKIQTEQma0h1wkSM6O3Y8P3PFcgsurT7qLEGvDUtzvNjxS--NOZIq3gatjhavMGkooUuY3jWwkAn60NF1apvVIK1EHTI56niM3lFtCX_Mgte7-tWd_y8haL2Fh6GvGyEbghhIWTQ&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-29T17:44:48.710146",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "230": {
+      "url": "https://github.com/JSONScript/jsonscript-proxy",
+      "added_at": "2026-05-29T17:44:48.710178",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "231": {
+      "url": "https://translate.google.com/translate?u=https://github.com/JSONScript/jsonscript-proxy&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T17:44:48.710211",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "232": {
+      "url": "https://github.com/ytsaurus/ytsaurus/blob/main/yt/python/yt/yson/yson_types.py",
+      "added_at": "2026-05-29T17:44:48.710242",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "233": {
+      "url": "https://ytsaurus.tech/docs/en/user-guide/storage/formats",
+      "added_at": "2026-05-29T17:44:48.710275",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "234": {
+      "url": "https://github.com/Everbridge/go-proxy",
+      "added_at": "2026-05-29T17:44:48.710307",
+      "total_scrapes": 15,
+      "success_count": 4,
+      "last_yield": 1
+    },
+    "235": {
+      "url": "https://github.com/buhuipao/anyproxy",
+      "added_at": "2026-05-29T17:44:48.710340",
+      "total_scrapes": 15,
+      "success_count": 4,
+      "last_yield": 1
+    },
+    "236": {
+      "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/3.69/html/configuring/configure-proxy",
+      "added_at": "2026-05-29T17:44:48.710375",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "237": {
+      "url": "https://pkg.go.dev/github.com/c2FmZQ/tlsproxy",
+      "added_at": "2026-05-29T17:44:48.710408",
+      "total_scrapes": 15,
+      "success_count": 4,
+      "last_yield": 8
+    },
+    "238": {
+      "url": "https://github.com/mirkolenz/grpc-proxy/blob/main/envoy.yaml",
+      "added_at": "2026-05-29T17:44:48.710441",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "239": {
+      "url": "https://translate.google.com/translate?u=https://github.com/mirkolenz/grpc-proxy/blob/main/envoy.yaml&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T17:44:48.710474",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "240": {
+      "url": "https://github.com/ironsh/iron-proxy/blob/main/iron-proxy.example.yaml",
+      "added_at": "2026-05-29T17:44:48.710507",
+      "total_scrapes": 10,
+      "success_count": 4,
+      "last_yield": 2
+    },
+    "241": {
+      "url": "https://translate.google.com/translate?u=https://github.com/ironsh/iron-proxy/blob/main/iron-proxy.example.yaml&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T17:44:48.710540",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "242": {
+      "url": "https://github.com/envoyproxy/envoy",
+      "added_at": "2026-05-29T17:44:48.710573",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "243": {
+      "url": "https://translate.google.com/translate?u=https://github.com/envoyproxy/envoy&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T17:44:48.710606",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "244": {
+      "url": "https://translate.google.com/translate?u=https://ytsaurus.tech/docs/en/user-guide/storage/formats&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T17:44:48.710640",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "245": {
+      "url": "https://github.com/piomin/sample-envoy-proxy",
+      "added_at": "2026-05-29T17:44:48.710673",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "246": {
+      "url": "https://translate.google.com/translate?u=https://github.com/piomin/sample-envoy-proxy&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T17:44:48.710706",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "247": {
+      "url": "https://stackoverflow.com/questions/783811/getting-git-to-work-with-a-proxy-server-fails-with-request-timed-out",
+      "added_at": "2026-05-29T17:44:48.710740",
+      "total_scrapes": 15,
+      "success_count": 4,
+      "last_yield": 5
+    },
+    "248": {
+      "url": "https://stackoverflow.com/a/8248484",
+      "added_at": "2026-05-29T17:44:48.710774",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "249": {
+      "url": "https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/3.69/html/configuring/configure-proxy#:~:text=You%20can%20configure%20a%20proxy,by%20both%20Central%20and%20Scanner.&text=Open%20the%20configuration%20file%20central%2Fproxy%2Dconfig%2Dsecret.",
+      "added_at": "2026-05-29T17:44:48.710807",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "250": {
+      "url": "https://analyticsindiamag.com/ai-trends/why-developers-are-abandoning-github-again#:~:text=A%20few%20months%20ago%2C%20several,unease%20about%20Microsoft's%20complete%20acquisition.",
+      "added_at": "2026-05-29T17:44:48.710841",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "251": {
+      "url": "https://translate.google.com/translate?u=https://github.com/ytsaurus/ytsaurus/blob/main/yt/python/yt/yson/yson_types.py&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T17:44:48.710875",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "252": {
+      "url": "https://github.com/yusing/godoxy",
+      "added_at": "2026-05-29T17:44:48.710909",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "253": {
+      "url": "https://translate.google.com/translate?u=https://github.com/yusing/godoxy&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T17:44:48.710943",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "254": {
+      "url": "https://davidisaksson.dev/posts/reverse-proxy/",
+      "added_at": "2026-05-29T17:44:48.710978",
+      "total_scrapes": 15,
+      "success_count": 4,
+      "last_yield": 1
+    },
+    "255": {
+      "url": "https://translate.google.com/translate?u=https://davidisaksson.dev/posts/reverse-proxy/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T17:44:48.711020",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "256": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwj_qLGPmN-UAxWQJhAIHfJmB78QPAgI",
+      "added_at": "2026-05-29T22:05:42.975449",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "257": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwj_qLGPmN-UAxWQJhAIHfJmB78QpYkNCAo",
+      "added_at": "2026-05-29T22:05:42.975537",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "258": {
+      "url": "https://maps.google.com/maps?sca_esv=7dbb87c75a549eac&output=search&q=proxy-list+proxy_list+proxy+list+yaml+json+txt+github&source=lnms&fbs=ADc_l-YxK3swBjTDQHhZTLkQayPp8J3xDQx5UkCsZuZ8t3xJWjr8s4I_XWW18P-gFr_f6irpQg8mZQU7P7KJJ1EFMEYEySYiVYcQrlCoLrPfJQiynRmVx3zBUI9LHJlJHfTKF0GIS_Mhcl6TPfVOXei0WS6sm_GeG-yc3uPWT1A3Uz0ScBceK7cR3lNZrari5pjrAi8PkgISKW0rGJd-YpxuIWB2PuTeyj71gIrAyEiiKS_y7-wDlifTEUew4Vnzs2SO473_VZGCnEzl684_eJtOvZ-gow-04w&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-29T22:05:42.975609",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "259": {
+      "url": "https://www.google.com/travel/flights?sca_esv=7dbb87c75a549eac&output=search&q=proxy-list+proxy_list+proxy+list+yaml+json+txt+github&source=lnms&fbs=ADc_l-YxK3swBjTDQHhZTLkQayPp8J3xDQx5UkCsZuZ8t3xJWjr8s4I_XWW18P-gFr_f6irpQg8mZQU7P7KJJ1EFMEYEySYiVYcQrlCoLrPfJQiynRmVx3zBUI9LHJlJHfTKF0GIS_Mhcl6TPfVOXei0WS6sm_GeG-yc3uPWT1A3Uz0ScBceK7cR3lNZrari5pjrAi8PkgISKW0rGJd-YpxuIWB2PuTeyj71gIrAyEiiKS_y7-wDlifTEUew4Vnzs2SO473_VZGCnEzl684_eJtOvZ-gow-04w&ved=1t:200715&ictx=111",
+      "added_at": "2026-05-29T22:05:42.975662",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "260": {
+      "url": "https://github.com/topics/proxylist",
+      "added_at": "2026-05-29T22:05:42.975766",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "261": {
+      "url": "https://github.com/10ium/free-config/blob/main/worker/iran_proxy.txt",
+      "added_at": "2026-05-29T22:05:42.975867",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "262": {
+      "url": "https://github.com/Ian-Lusule/Proxies",
+      "added_at": "2026-05-29T22:05:42.975920",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "263": {
+      "url": "https://github.com/vakhov/fresh-proxy-list/blob/master/proxylist.txt",
+      "added_at": "2026-05-29T22:05:42.975995",
+      "total_scrapes": 9,
+      "success_count": 4,
+      "last_yield": 639
+    },
+    "264": {
+      "url": "https://github.com/ProxyScraper/ProxyScraper",
+      "added_at": "2026-05-29T22:05:42.976048",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "265": {
+      "url": "https://github.com/almroot/proxylist",
+      "added_at": "2026-05-29T22:05:42.976101",
+      "total_scrapes": 14,
+      "success_count": 4,
+      "last_yield": 7
+    },
+    "266": {
+      "url": "https://translate.google.com/translate?u=https://github.com/topics/proxylist&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T22:05:42.976176",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "267": {
+      "url": "https://translate.google.com/translate?u=https://github.com/vakhov/fresh-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T22:05:42.976230",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "268": {
+      "url": "https://translate.google.com/translate?u=https://github.com/10ium/free-config/blob/main/worker/iran_proxy.txt&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T22:05:42.976298",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "269": {
+      "url": "https://github.com/topics/proxy-list?l=go",
+      "added_at": "2026-05-29T22:05:42.976384",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "270": {
+      "url": "https://translate.google.com/translate?u=https://github.com/topics/proxy-list?l%3Dgo&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-05-29T22:05:42.976437",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "271": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwiEi6LFpvqUAxWFlMMKHaEjDdIQPAgI",
+      "added_at": "2026-06-09T16:51:49.636892",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "272": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwiEi6LFpvqUAxWFlMMKHaEjDdIQpYkNCAo",
+      "added_at": "2026-06-09T16:51:49.636949",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "273": {
+      "url": "https://maps.google.com/maps?sca_esv=bcc915fd4b92abab&output=search&q=vmess+vless+trojan+ss+lists+proxy&source=lnms&fbs=ADc_l-YxK3swBjTDQHhZTLkQayPpzL-fCgvQJdVsjLM3XmPXz_Q8TTdRdCKSRBDXflEWowJOq-Ehpa3WT5I9z0OHaQrxjsvzlPM9gEGAs5p1IAYcqCDuQ1NW31UKw35-pPAA_peCfLBSsnqsQPshjtafgcxbWKru_tmDkE3K2IODi4OiXieE0DRnH8UOKRnOH6Z7u6S96aQFYBO-F_1IL5qqUODsJ_6pGDBmCAloJSO88jPIoX91KBDwevFukKQ3xo6MUcP1lB14gZ5uN85cem_D9jQ-qtCUmw&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-09T16:51:49.637002",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "274": {
+      "url": "https://www.google.com/travel/flights?sca_esv=bcc915fd4b92abab&output=search&q=vmess+vless+trojan+ss+lists+proxy&source=lnms&fbs=ADc_l-YxK3swBjTDQHhZTLkQayPpzL-fCgvQJdVsjLM3XmPXz_Q8TTdRdCKSRBDXflEWowJOq-Ehpa3WT5I9z0OHaQrxjsvzlPM9gEGAs5p1IAYcqCDuQ1NW31UKw35-pPAA_peCfLBSsnqsQPshjtafgcxbWKru_tmDkE3K2IODi4OiXieE0DRnH8UOKRnOH6Z7u6S96aQFYBO-F_1IL5qqUODsJ_6pGDBmCAloJSO88jPIoX91KBDwevFukKQ3xo6MUcP1lB14gZ5uN85cem_D9jQ-qtCUmw&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-09T16:51:49.637068",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "275": {
+      "url": "https://github.com/ebrasha/free-v2ray-public-list",
+      "added_at": "2026-06-09T16:51:49.637110",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "276": {
+      "url": "https://translate.google.com/translate?u=https://github.com/ebrasha/free-v2ray-public-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T16:51:49.637151",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "277": {
+      "url": "https://github.com/FreeFolksOn/abc-configs-free-vpn-proxy-list",
+      "added_at": "2026-06-09T16:51:49.637192",
+      "total_scrapes": 7,
+      "success_count": 4,
+      "last_yield": 14
+    },
+    "278": {
+      "url": "https://translate.google.com/translate?u=https://github.com/FreeFolksOn/abc-configs-free-vpn-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T16:51:49.637232",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "279": {
+      "url": "https://forum.mikrotik.com/t/feature-request-discussion-native-xray-core-vmess-vless-trojan-shadowsocks-support-in-routeros/267261",
+      "added_at": "2026-06-09T16:51:49.637273",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "280": {
+      "url": "https://translate.google.com/translate?u=https://forum.mikrotik.com/t/feature-request-discussion-native-xray-core-vmess-vless-trojan-shadowsocks-support-in-routeros/267261&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T16:51:49.637314",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "281": {
+      "url": "https://andrevi.ch/2023/12/12/%D0%BE%D0%B1%D1%85%D0%BE%D0%B4-%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D0%BA-%D0%BD%D0%B0-openwrt-%D1%81-%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E-sing-box-vless-vmess-trojan-ss202/",
+      "added_at": "2026-06-09T16:51:49.637355",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "282": {
+      "url": "https://pypi.org/project/v2ray2proxy/",
+      "added_at": "2026-06-09T16:51:49.637396",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "283": {
+      "url": "https://translate.google.com/translate?u=https://pypi.org/project/v2ray2proxy/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T16:51:49.637437",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "284": {
+      "url": "https://gitverse.ru/RUVIPIEN/russian-white-bolt",
+      "added_at": "2026-06-09T16:51:49.637478",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "285": {
+      "url": "https://proxy-solutions.net/en/services/multi-protocol-proxies",
+      "added_at": "2026-06-09T16:51:49.637519",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "286": {
+      "url": "https://translate.google.com/translate?u=https://proxy-solutions.net/en/services/multi-protocol-proxies&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T16:51:49.637561",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "287": {
+      "url": "https://vk.com/wall-214853418_6465",
+      "added_at": "2026-06-09T16:51:49.637602",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "288": {
+      "url": "https://www.scribd.com/document/826831810/3",
+      "added_at": "2026-06-09T16:51:49.637643",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "289": {
+      "url": "https://translate.google.com/translate?u=https://www.scribd.com/document/826831810/3&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T16:51:49.637685",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "290": {
+      "url": "https://habr.com/en/articles/990542/",
+      "added_at": "2026-06-09T16:51:49.637727",
+      "total_scrapes": 7,
+      "success_count": 2,
+      "last_yield": 1
+    },
+    "291": {
+      "url": "https://translate.google.com/translate?u=https://habr.com/en/articles/990542/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T16:51:49.637769",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "292": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwiKuLzuxPqUAxVOFxAIHfmnOsgQPAgI",
+      "added_at": "2026-06-09T19:08:19.532123",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "293": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwiKuLzuxPqUAxVOFxAIHfmnOsgQpYkNCAo",
+      "added_at": "2026-06-09T19:08:19.532193",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "294": {
+      "url": "https://maps.google.com/maps?sca_esv=bcc915fd4b92abab&output=search&q=trojan-list+trojan-lists&source=lnms&fbs=ADc_l-ZhZwqRfIRNTFz1njGTSUZt-oZYyuWjrWfVSrNYC75inD-_Me3mpmMgdLqScuUG0BY7i-47fToAVN0k7QldPXrarLqxiiRp7MmVXnWk8juRazRMHHLe0_1avoSfB3jmK5rE8Pl7Rq0eMqqpoR-QyULHKhyH4QQdMPCa7ZTqS2-B3aqJQgToG2QcXMzc_DzuL79k1v-ZefajCT7kYmV_SbGDg_FjsvYQhwfTqiGnftMvnuPK3WqAThQ4p8SrdpjZCIAM20sz-Ofyf1AZQZEKpnYRyEr2_A&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-09T19:08:19.532256",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "295": {
+      "url": "https://www.google.com/travel/flights?sca_esv=bcc915fd4b92abab&output=search&q=trojan-list+trojan-lists&source=lnms&fbs=ADc_l-ZhZwqRfIRNTFz1njGTSUZt-oZYyuWjrWfVSrNYC75inD-_Me3mpmMgdLqScuUG0BY7i-47fToAVN0k7QldPXrarLqxiiRp7MmVXnWk8juRazRMHHLe0_1avoSfB3jmK5rE8Pl7Rq0eMqqpoR-QyULHKhyH4QQdMPCa7ZTqS2-B3aqJQgToG2QcXMzc_DzuL79k1v-ZefajCT7kYmV_SbGDg_FjsvYQhwfTqiGnftMvnuPK3WqAThQ4p8SrdpjZCIAM20sz-Ofyf1AZQZEKpnYRyEr2_A&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-09T19:08:19.532311",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "296": {
+      "url": "https://docs.trendmicro.com/all/ent/officescan/v10.5/en-us/osce_10.5_olhcl/osce_topics/what_are_trojan_ports_.htm",
+      "added_at": "2026-06-09T19:08:19.532366",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "297": {
+      "url": "https://www.bankvault.com/14-types-of-trojans/",
+      "added_at": "2026-06-09T19:08:19.532422",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "298": {
+      "url": "https://www.f5.com/labs/articles/banking-trojans-a-reference-guide-to-the-malware-family-tree",
+      "added_at": "2026-06-09T19:08:19.532477",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "299": {
+      "url": "https://seclists.org/ids/1999/Aug/16",
+      "added_at": "2026-06-09T19:08:19.532532",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "300": {
+      "url": "https://www.imperva.com/learn/application-security/trojans/",
+      "added_at": "2026-06-09T19:08:19.532587",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "301": {
+      "url": "https://www.advantex.uk.com/trojan-malware/",
+      "added_at": "2026-06-09T19:08:19.532643",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "302": {
+      "url": "https://en.wikipedia.org/wiki/Category:Windows_trojans",
+      "added_at": "2026-06-09T19:08:19.532698",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "303": {
+      "url": "https://www.macworld.com/article/672879/list-of-mac-viruses-malware-and-security-flaws.html",
+      "added_at": "2026-06-09T19:08:19.532754",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "304": {
+      "url": "https://github.com/mthcht/awesome-lists/blob/main/Lists/suspicious_ports_list.csv",
+      "added_at": "2026-06-09T19:08:19.532810",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "305": {
+      "url": "https://www.acte.in/trojan-horse-virus",
+      "added_at": "2026-06-09T19:08:19.532872",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "306": {
+      "url": "https://www.proofpoint.com/uk/threat-reference/trojan-horse",
+      "added_at": "2026-06-09T19:08:19.532942",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "307": {
+      "url": "https://www.connect2geek.com/cyberthreats-steal-banking-info/",
+      "added_at": "2026-06-09T19:08:19.532998",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "308": {
+      "url": "https://www.quickheal.com/blogs/the-persistent-threat-of-pc-malware-top-windows-malware-families-of-2012/",
+      "added_at": "2026-06-09T19:08:19.533054",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "309": {
+      "url": "https://runestone.academy/ns/books/published/comp-sys-sec/malware-targets.html",
+      "added_at": "2026-06-09T19:08:19.533111",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "310": {
+      "url": "https://translate.google.com/translate?u=https://en.wikipedia.org/wiki/Category:Windows_trojans&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:08:19.533167",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "311": {
+      "url": "https://translate.google.com/translate?u=https://docs.trendmicro.com/all/ent/officescan/v10.5/en-us/osce_10.5_olhcl/osce_topics/what_are_trojan_ports_.htm&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:08:19.533224",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "312": {
+      "url": "https://translate.google.com/translate?u=https://github.com/mthcht/awesome-lists/blob/main/Lists/suspicious_ports_list.csv&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:08:19.533281",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "313": {
+      "url": "https://translate.google.com/translate?u=https://www.macworld.com/article/672879/list-of-mac-viruses-malware-and-security-flaws.html&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:08:19.533338",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "314": {
+      "url": "https://translate.google.com/translate?u=https://seclists.org/ids/1999/Aug/16&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:08:19.533396",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "315": {
+      "url": "https://translate.google.com/translate?u=https://www.bankvault.com/14-types-of-trojans/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:08:19.533453",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "316": {
+      "url": "https://www.mcafee.com/blogs/tips-tricks/best-ways-to-check-for-a-trojan-on-your-pc/",
+      "added_at": "2026-06-09T19:08:19.533510",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "317": {
+      "url": "https://www.scribd.com/document/6554308/Trojan-Port-List",
+      "added_at": "2026-06-09T19:08:19.533568",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "318": {
+      "url": "https://translate.google.com/translate?u=https://www.scribd.com/document/6554308/Trojan-Port-List&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:08:19.533626",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "319": {
+      "url": "https://www.csoonline.com/article/570233/17-types-of-trojans-and-how-to-defend-against-them.html",
+      "added_at": "2026-06-09T19:08:19.533683",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "320": {
+      "url": "https://translate.google.com/translate?u=https://www.csoonline.com/article/570233/17-types-of-trojans-and-how-to-defend-against-them.html&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:08:19.533741",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "321": {
+      "url": "https://community.avast.com/t/spyware-and-trojan-lists/617443",
+      "added_at": "2026-06-09T19:08:19.533799",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "322": {
+      "url": "https://translate.google.com/translate?u=https://community.avast.com/t/spyware-and-trojan-lists/617443&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:08:19.533859",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "323": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwjRo9XcxfqUAxVUKRAIHVFpNVkQPAgI",
+      "added_at": "2026-06-09T19:12:08.790646",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "324": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwjRo9XcxfqUAxVUKRAIHVFpNVkQpYkNCAo",
+      "added_at": "2026-06-09T19:12:08.790718",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "325": {
+      "url": "https://maps.google.com/maps?sca_esv=bcc915fd4b92abab&output=search&q=trojan+proxy-list&source=lnms&fbs=ADc_l-aLVSfogjMuLdjB55-xu1NHFHADGlwlwPKLcnK66ZGQlGFPpLLp47B-csErz6tzZvTawiUangh2MZkwWIfzhAC-Sk8iB7r7h0PnPnrfst5taRVbG6f4IFn7z0B8jfAsZXVqF3Sp3GdL2wFWpoZzvHQviP0Bj46A5yRPJk_cTQQNNWidmcR5htcNKJSoPEWMZ_gz1RhF2gA6RlTtHlRZEaO_GbmtI8FG9qdGbQDY9SM9kojVvGGlW1KdOxC-h--9LkwMaBM3tgXdeBe_tiShCKkQa2Uvmg&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-09T19:12:08.790786",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "326": {
+      "url": "https://www.google.com/travel/flights?sca_esv=bcc915fd4b92abab&output=search&q=trojan+proxy-list&source=lnms&fbs=ADc_l-aLVSfogjMuLdjB55-xu1NHFHADGlwlwPKLcnK66ZGQlGFPpLLp47B-csErz6tzZvTawiUangh2MZkwWIfzhAC-Sk8iB7r7h0PnPnrfst5taRVbG6f4IFn7z0B8jfAsZXVqF3Sp3GdL2wFWpoZzvHQviP0Bj46A5yRPJk_cTQQNNWidmcR5htcNKJSoPEWMZ_gz1RhF2gA6RlTtHlRZEaO_GbmtI8FG9qdGbQDY9SM9kojVvGGlW1KdOxC-h--9LkwMaBM3tgXdeBe_tiShCKkQa2Uvmg&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-09T19:12:08.790847",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "327": {
+      "url": "https://github.com/gfpcom/free-proxy-list",
+      "added_at": "2026-06-09T19:12:08.790907",
+      "total_scrapes": 7,
+      "success_count": 1,
+      "last_yield": 2
+    },
+    "328": {
+      "url": "https://translate.google.com/translate?u=https://github.com/gfpcom/free-proxy-list&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:12:08.790968",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "329": {
+      "url": "https://outlinekeys.com/",
+      "added_at": "2026-06-09T19:12:08.791028",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "330": {
+      "url": "https://proxysocks5.com/product/trojan-proxy/",
+      "added_at": "2026-06-09T19:12:08.791129",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "331": {
+      "url": "https://proxysocks5.com/blog/tutorial/trojan-proxies-windows-how-to-use-them-on-windows/",
+      "added_at": "2026-06-09T19:12:08.791189",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "332": {
+      "url": "https://github.com/whoahaow/rjsxrd",
+      "added_at": "2026-06-09T19:12:08.791249",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "333": {
+      "url": "https://vms.drweb.com/search/?q=Trojan.Proxy.27552",
+      "added_at": "2026-06-09T19:12:08.791309",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "334": {
+      "url": "https://blog.torguard.net/beyond-vpns-how-v2ray-vmess-vless-trojan-powers-the-next-gen-stealth-proxy/",
+      "added_at": "2026-06-09T19:12:08.791370",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "335": {
+      "url": "https://translate.google.com/translate?u=https://proxysocks5.com/product/trojan-proxy/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:12:08.791430",
+      "total_scrapes": 7,
+      "success_count": 1,
+      "last_yield": 2
+    },
+    "336": {
+      "url": "https://translate.google.com/translate?u=https://outlinekeys.com/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:12:08.791491",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "337": {
+      "url": "https://anonymous-proxies.net/knowledgebase/trojan-proxies-windows-how-to-use-them/",
+      "added_at": "2026-06-09T19:12:08.791552",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "338": {
+      "url": "https://translate.google.com/translate?u=https://anonymous-proxies.net/knowledgebase/trojan-proxies-windows-how-to-use-them/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:12:08.791613",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "339": {
+      "url": "https://securelist.com/trojan-proxy-for-macos/111325/",
+      "added_at": "2026-06-09T19:12:08.791675",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "340": {
+      "url": "https://translate.google.com/translate?u=https://securelist.com/trojan-proxy-for-macos/111325/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:12:08.791736",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "341": {
+      "url": "https://github.com/samuelhbne/proxy-trojan",
+      "added_at": "2026-06-09T19:12:08.791798",
+      "total_scrapes": 7,
+      "success_count": 2,
+      "last_yield": 1
+    },
+    "342": {
+      "url": "https://translate.google.com/translate?u=https://github.com/samuelhbne/proxy-trojan&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:12:08.791860",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "343": {
+      "url": "https://www.scribd.com/document/887621404/4-14%E5%85%8D%E8%B4%B9%E8%8A%82%E7%82%B9",
+      "added_at": "2026-06-09T19:12:08.791929",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "344": {
+      "url": "https://translate.google.com/translate?u=https://www.scribd.com/document/887621404/4-14%25E5%2585%258D%25E8%25B4%25B9%25E8%258A%2582%25E7%2582%25B9&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:12:08.791991",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "345": {
+      "url": "https://translate.google.com/translate?u=https://vms.drweb.com/search/?q%3DTrojan.Proxy.27552&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-09T19:12:08.792053",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "346": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwj8_Mjb8YKVAxX7HhAIHQWMGh4QPAgI",
+      "added_at": "2026-06-13T02:49:55.134075",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "347": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwj8_Mjb8YKVAxX7HhAIHQWMGh4QpYkNCAo",
+      "added_at": "2026-06-13T02:49:55.134180",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "348": {
+      "url": "https://maps.google.com/maps?sca_esv=9063533dd0cd7df7&output=search&q=vmess://,+ss://+YAML+proxy&source=lnms&fbs=ADc_l-bs2zYa4_vOddERTHH0rF8CDbOPXIO2Jmt3O1q1mG8sqIBodZU9EysgsK8u7QK6IWDOptN89aOQj40J5PwHNgDxoMwPOlM4YRGOS6sBFB0xNiWcJvUB9-984xVL_FDQJZMzwVuMMVdUmLm4_ytgIX8K0XjgtAjEWZmArpwSN1edSe-6XWT6DtruYUiIxSLLxS14rVxgzyc3HdOoTsnkDnzX6VEiqcb_m1m-eg7T96Y6D1cfe8VzDXcaNtyNN5MUGiSr63j-vxQ43gcbH4i3ctYDR5M88w&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-13T02:49:55.134275",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "349": {
+      "url": "https://www.google.com/travel/flights?sca_esv=9063533dd0cd7df7&output=search&q=vmess://,+ss://+YAML+proxy&source=lnms&fbs=ADc_l-bs2zYa4_vOddERTHH0rF8CDbOPXIO2Jmt3O1q1mG8sqIBodZU9EysgsK8u7QK6IWDOptN89aOQj40J5PwHNgDxoMwPOlM4YRGOS6sBFB0xNiWcJvUB9-984xVL_FDQJZMzwVuMMVdUmLm4_ytgIX8K0XjgtAjEWZmArpwSN1edSe-6XWT6DtruYUiIxSLLxS14rVxgzyc3HdOoTsnkDnzX6VEiqcb_m1m-eg7T96Y6D1cfe8VzDXcaNtyNN5MUGiSr63j-vxQ43gcbH4i3ctYDR5M88w&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-13T02:49:55.134339",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "350": {
+      "url": "https://medium.com/@mohsentaleb/deploying-v2ray-vmess-on-ubuntu-with-aws-cloudfront-as-a-reverse-proxy-7393aff571df",
+      "added_at": "2026-06-13T02:49:55.134404",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "351": {
+      "url": "https://torguard.net/support/articles/OS-and-Apps/v2raya-vmess-proxy-windows-setup.php",
+      "added_at": "2026-06-13T02:49:55.134467",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "352": {
+      "url": "https://github.com/mamadiam/vmess-proxy",
+      "added_at": "2026-06-13T02:49:55.134531",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "353": {
+      "url": "https://translate.google.com/translate?u=https://github.com/mamadiam/vmess-proxy&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:49:55.134595",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "354": {
+      "url": "https://wiki.metacubex.one/en/config/proxy-providers/content/",
+      "added_at": "2026-06-13T02:49:55.134671",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "355": {
+      "url": "https://translate.google.com/translate?u=https://wiki.metacubex.one/en/config/proxy-providers/content/&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:49:55.134735",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "356": {
+      "url": "https://github.com/lagzian/SS-Collector/blob/main/vmess_tvc_clash.yaml",
+      "added_at": "2026-06-13T02:49:55.134799",
+      "total_scrapes": 2,
+      "success_count": 1,
+      "last_yield": 1
+    },
+    "357": {
+      "url": "https://translate.google.com/translate?u=https://github.com/lagzian/SS-Collector/blob/main/vmess_tvc_clash.yaml&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:49:55.134864",
+      "total_scrapes": 2,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "358": {
+      "url": "https://forum.qubes-os.org/t/clash-gateway-transparent-proxy-guide/41016",
+      "added_at": "2026-06-13T02:49:55.134928",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "359": {
+      "url": "https://translate.google.com/translate?u=https://forum.qubes-os.org/t/clash-gateway-transparent-proxy-guide/41016&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:49:55.134992",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "360": {
+      "url": "https://maj0rmil4d.medium.com/how-to-create-v2ray-vmess-proxy-to-tunnel-the-system-vpn-linux-windows-11dcd4c4f812",
+      "added_at": "2026-06-13T02:49:55.135057",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "361": {
+      "url": "https://www.scribd.com/document/838451223/Vmess-Ws-Yaml",
+      "added_at": "2026-06-13T02:49:55.135122",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "362": {
+      "url": "https://translate.google.com/translate?u=https://www.scribd.com/document/838451223/Vmess-Ws-Yaml&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:49:55.135187",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "363": {
+      "url": "https://pkg.go.dev/github.com/sejust/v2ray-core/proxy/vmess",
+      "added_at": "2026-06-13T02:49:55.135251",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "364": {
+      "url": "https://translate.google.com/translate?u=https://pkg.go.dev/github.com/sejust/v2ray-core/proxy/vmess&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:49:55.135316",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "365": {
+      "url": "http://eadst.com/blog/248",
+      "added_at": "2026-06-13T02:49:55.135381",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "366": {
+      "url": "https://translate.google.com/translate?u=http://eadst.com/blog/248&hl=ru&sl=zh-CN&tl=ru&client=search",
+      "added_at": "2026-06-13T02:49:55.135447",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "367": {
+      "url": "https://xtls.github.io/en/config/outbounds/vmess.html#:~:text=VMess%20is%20an%20encrypted%20transport,the%20Xray%20client%20and%20server.",
+      "added_at": "2026-06-13T02:49:55.135517",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "368": {
+      "url": "https://habr.com/ru/articles/728696/",
+      "added_at": "2026-06-13T02:49:55.135583",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "369": {
+      "url": "https://atlassc.net/2025/06/15/proxy-protocols",
+      "added_at": "2026-06-13T02:49:55.135648",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "370": {
+      "url": "https://translate.google.com/translate?u=https://atlassc.net/2025/06/15/proxy-protocols&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:49:55.135714",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "371": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwjQ5b7E8oKVAxVmFRAIHWUDFe0QPAgI",
+      "added_at": "2026-06-13T02:53:51.130087",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "372": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwjQ5b7E8oKVAxVmFRAIHWUDFe0QpYkNCAo",
+      "added_at": "2026-06-13T02:53:51.130177",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "373": {
+      "url": "https://maps.google.com/maps?sca_esv=9063533dd0cd7df7&output=search&q=VMESS.txt&source=lnms&fbs=ADc_l-aLVSfogjMuLdjB55-xu1NHFHADGlwlwPKLcnK66ZGQlGFPpLLp47B-csErz6tzZvTelPt_hIm7Pt6pg9ovgVUx5wNVv8mKZjYDCKSa6IWHsdeAaH125PAAsir7V3YBvYc7Sg7CFwfOGkO-jxmYyLce0SgnNgXrkppV4x38etN-yvXPIf9qdnm4zCPUQ5TJUugVyPbRUaJ3k6lk4G_y8rZi5FVN6_HSugs5cyLzDAcx1XiSSnGVgI9aBUoodXkM-T-FrPLTRhm4S358R7Pyq0yoDdqZvg&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-13T02:53:51.130252",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "374": {
+      "url": "https://www.google.com/travel/flights?sca_esv=9063533dd0cd7df7&output=search&q=VMESS.txt&source=lnms&fbs=ADc_l-aLVSfogjMuLdjB55-xu1NHFHADGlwlwPKLcnK66ZGQlGFPpLLp47B-csErz6tzZvTelPt_hIm7Pt6pg9ovgVUx5wNVv8mKZjYDCKSa6IWHsdeAaH125PAAsir7V3YBvYc7Sg7CFwfOGkO-jxmYyLce0SgnNgXrkppV4x38etN-yvXPIf9qdnm4zCPUQ5TJUugVyPbRUaJ3k6lk4G_y8rZi5FVN6_HSugs5cyLzDAcx1XiSSnGVgI9aBUoodXkM-T-FrPLTRhm4S358R7Pyq0yoDdqZvg&ved=1t:200715&ictx=111",
+      "added_at": "2026-06-13T02:53:51.130319",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "375": {
+      "url": "https://xtls.github.io/ru/config/inbounds/vmess.html",
+      "added_at": "2026-06-13T02:53:51.130385",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "376": {
+      "url": "https://github.com/Farid-Karimi/Config-Collector/blob/main/vmess_iran.txt",
+      "added_at": "2026-06-13T02:53:51.130459",
+      "total_scrapes": 14,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "377": {
+      "url": "https://github.com/kort0881/vpn-vless-configs-russia",
+      "added_at": "2026-06-13T02:53:51.130526",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "378": {
+      "url": "https://github.com/2dust/v2rayN",
+      "added_at": "2026-06-13T02:53:51.130593",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "379": {
+      "url": "https://github.com/barry-far/V2ray-config/blob/main/Russian-README.md",
+      "added_at": "2026-06-13T02:53:51.130660",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "380": {
+      "url": "https://translate.google.com/translate?u=https://github.com/Farid-Karimi/Config-Collector/blob/main/vmess_iran.txt&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:53:51.130727",
+      "total_scrapes": 7,
+      "success_count": 7,
+      "last_yield": 14
+    },
+    "381": {
+      "url": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/sub/splitted/vmess.txt",
+      "added_at": "2026-06-13T02:53:51.130794",
+      "total_scrapes": 7,
+      "success_count": 5,
+      "last_yield": 33
+    },
+    "382": {
+      "url": "https://translate.google.com/translate?u=https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/sub/splitted/vmess.txt&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:53:51.130886",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "383": {
+      "url": "https://huggingface.co/datasets/FarnamTaheri/ConfigStream/commit/d8d44187e1db5de22e2c28a559fc3dec30ffb6b5.diff?file=vmess.txt",
+      "added_at": "2026-06-13T02:53:51.130955",
+      "total_scrapes": 7,
+      "success_count": 2,
+      "last_yield": 73
+    },
+    "384": {
+      "url": "https://translate.google.com/translate?u=https://huggingface.co/datasets/FarnamTaheri/ConfigStream/commit/d8d44187e1db5de22e2c28a559fc3dec30ffb6b5.diff?file%3Dvmess.txt&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:53:51.131020",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "385": {
+      "url": "https://xtls.github.io/en/development/protocols/vmess.html",
+      "added_at": "2026-06-13T02:53:51.131073",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "386": {
+      "url": "https://translate.google.com/translate?u=https://xtls.github.io/en/development/protocols/vmess.html&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:53:51.131124",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "387": {
+      "url": "https://hamgit.ir/endurance/endurance-aggregator/-/blob/master/update/2412/241225.txt?ref_type=heads",
+      "added_at": "2026-06-13T02:53:51.131175",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "388": {
+      "url": "https://translate.google.com/translate?u=https://hamgit.ir/endurance/endurance-aggregator/-/blob/master/update/2412/241225.txt?ref_type%3Dheads&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:53:51.131226",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "389": {
+      "url": "https://t.me/s/SSRSUB?before=2930",
+      "added_at": "2026-06-13T02:53:51.131278",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "390": {
+      "url": "https://translate.google.com/translate?u=https://t.me/s/SSRSUB?before%3D2930&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:53:51.131330",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "391": {
+      "url": "https://www.v2fly.org/en_US/developer/protocols/vmess.html",
+      "added_at": "2026-06-13T02:53:51.131382",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "392": {
+      "url": "https://translate.google.com/translate?u=https://www.v2fly.org/en_US/developer/protocols/vmess.html&hl=ru&sl=en&tl=ru&client=search",
+      "added_at": "2026-06-13T02:53:51.131433",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "393": {
+      "url": "https://www.securitylab.ru/blog/personal/SimlpeHacker/360759.php",
+      "added_at": "2026-06-13T02:53:51.131485",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "394": {
+      "url": "https://cloudzy.com/ru/blog/v2ray-vmess-vs-vless-vs-trojan/",
+      "added_at": "2026-06-13T02:53:51.131537",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "395": {
+      "url": "https://github.com/Farid-Karimi/Config-Collector/blob/main/trojan_iran.txt",
+      "added_at": "2026-06-13T03:20:29.682242",
+      "total_scrapes": 9,
+      "success_count": 4,
+      "last_yield": 344
+    },
+    "396": {
+      "url": "https://github.com/Farid-Karimi/Config-Collector/blob/main/mixed_iran.txt",
+      "added_at": "2026-06-13T03:20:29.682334",
+      "total_scrapes": 10,
+      "success_count": 4,
+      "last_yield": 314
+    },
+    "397": {
+      "url": "https://github.com/Farid-Karimi/Config-Collector/blob/main/ss_iran.txt",
+      "added_at": "2026-06-13T03:20:29.682405",
+      "total_scrapes": 8,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "398": {
+      "url": "https://github.com/Farid-Karimi/Config-Collector/blob/main/vless_iran.txt",
+      "added_at": "2026-06-13T03:20:29.682475",
+      "total_scrapes": 9,
+      "success_count": 4,
+      "last_yield": 779
+    },
+    "399": {
+      "url": "https://raw.githubusercontent.com/Farid-Karimi/Config-Collector/main/vmess_iran.txt",
+      "added_at": "2026-06-13T18:42:58.229410",
+      "total_scrapes": 6,
+      "success_count": 5,
+      "last_yield": 14
+    },
+    "400": {
+      "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/vmess_iran.txt",
+      "added_at": "2026-06-13T19:13:57.279872",
+      "total_scrapes": 7,
+      "success_count": 4,
+      "last_yield": 14
+    },
+    "401": {
+      "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/vless_iran.txt",
+      "added_at": "2026-06-13T19:19:39.985487",
+      "total_scrapes": 9,
+      "success_count": 8,
+      "last_yield": 816
+    },
+    "402": {
+      "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/trojan_iran.txt",
+      "added_at": "2026-06-13T19:19:39.985559",
+      "total_scrapes": 6,
+      "success_count": 5,
+      "last_yield": 31
+    },
+    "403": {
+      "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/ss_iran.txt",
+      "added_at": "2026-06-13T19:19:39.985609",
+      "total_scrapes": 7,
+      "success_count": 6,
+      "last_yield": 1338
+    },
+    "404": {
+      "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/mixed_iran.txt",
+      "added_at": "2026-06-13T19:19:39.985658",
+      "total_scrapes": 9,
+      "success_count": 5,
+      "last_yield": 278
+    },
+    "405": {
+      "url": "/home/lin/Scripts/MH-CONTROL/proxy/3.json",
+      "added_at": "2026-06-13T21:24:51.398822",
+      "total_scrapes": 8,
+      "success_count": 1,
+      "last_yield": 290
+    },
+    "406": {
+      "url": "/home/lin/Scripts/MH-CONTROL/proxy/4.json",
+      "added_at": "2026-06-13T22:38:39.625551",
+      "total_scrapes": 7,
+      "success_count": 1,
+      "last_yield": 1430
+    },
+    "407": {
+      "url": "/home/lin/Scripts/MH-CONTROL/proxy/2.json",
+      "added_at": "2026-06-13T22:58:57.925468",
+      "total_scrapes": 6,
+      "success_count": 1,
+      "last_yield": 349
+    },
+    "408": {
+      "url": "/home/lin/Scripts/MH-CONTROL/proxy/1.json",
+      "added_at": "2026-06-13T22:58:57.925550",
+      "total_scrapes": 6,
+      "success_count": 1,
+      "last_yield": 45822
+    },
+    "409": {
+      "url": "/home/lin/Scripts/MH-CONTROL/proxy/0.json",
+      "added_at": "2026-06-13T22:58:57.925601",
+      "total_scrapes": 6,
+      "success_count": 1,
+      "last_yield": 24197
+    },
+    "410": {
+      "url": "https://raw.githubusercontent.com//TheSpeedX/PROXY-List/master/socks5.txt",
+      "added_at": "2026-06-14T00:01:15.910810",
+      "total_scrapes": 5,
+      "success_count": 4,
+      "last_yield": 935
+    },
+    "411": {
+      "url": "https://raw.githubusercontent.com//clarketm/proxy-list/master/proxy-list.txt",
+      "added_at": "2026-06-14T00:01:15.910887",
+      "total_scrapes": 5,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "412": {
+      "url": "https://raw.githubusercontent.com//ironsh/iron-proxy/main/iron-proxy.example.yaml",
+      "added_at": "2026-06-14T00:01:15.911119",
+      "total_scrapes": 5,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "413": {
+      "url": "https://raw.githubusercontent.com//vakhov/fresh-proxy-list/master/proxylist.txt",
+      "added_at": "2026-06-14T00:01:15.911216",
+      "total_scrapes": 5,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "414": {
+      "url": "https://raw.githubusercontent.com//lagzian/SS-Collector/main/vmess_tvc_clash.yaml",
+      "added_at": "2026-06-14T00:01:15.911441",
+      "total_scrapes": 5,
+      "success_count": 1,
+      "last_yield": 21
+    },
+    "415": {
+      "url": "https://www.google.com/webhp?hl=ru&sa=X&ved=0ahUKEwiH0MLY8tOVAxWtKxAIHT4zApMQPAgI",
+      "added_at": "2026-07-15T08:04:13.512297",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "416": {
+      "url": "https://www.google.com/webhp?hl=ru&ictx=0&sa=X&ved=0ahUKEwiH0MLY8tOVAxWtKxAIHT4zApMQpYkNCAo",
+      "added_at": "2026-07-15T08:04:13.512364",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "417": {
+      "url": "https://maps.google.com/maps?sca_esv=59f6b41efde9dea6&output=search&q=https://raw.githubusercontent.com//lagzian/SS-Collector/main/vmess_tvc_clash.yaml&source=lnms&fbs=ABfTbFUVRotal8u_hFe4V8gDu8X0S64ASxLDb8c96M1iP3Qikxs2uy11go7XvYmTGpdXqmfUMg3vCWx_PYOxjy8_tsuOWeDyzzzGmRnX7sHA9EX-vFC_iqb7YLiBHgqqrl2YTKW6rETxIiXL1VmRIIIiBkXBiarF7yvME-Ggg7OJPAi5GTSlaVc769WRtv5Qs2TF-MostUICwS1zDjQQu6SbFydG-pnlge8MwQS1TWCa5GV_3DrHXSnTLyNP-FyWkQPhIIStFir-cXV28s63vIB3iVrJESygDA&entry=mc&ved=1t:200715&ictx=111",
+      "added_at": "2026-07-15T08:04:13.512422",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    },
+    "418": {
+      "url": "https://www.google.com/travel/flights?sca_esv=59f6b41efde9dea6&output=search&q=https://raw.githubusercontent.com//lagzian/SS-Collector/main/vmess_tvc_clash.yaml&source=lnms&fbs=ABfTbFUVRotal8u_hFe4V8gDu8X0S64ASxLDb8c96M1iP3Qikxs2uy11go7XvYmTGpdXqmfUMg3vCWx_PYOxjy8_tsuOWeDyzzzGmRnX7sHA9EX-vFC_iqb7YLiBHgqqrl2YTKW6rETxIiXL1VmRIIIiBkXBiarF7yvME-Ggg7OJPAi5GTSlaVc769WRtv5Qs2TF-MostUICwS1zDjQQu6SbFydG-pnlge8MwQS1TWCa5GV_3DrHXSnTLyNP-FyWkQPhIIStFir-cXV28s63vIB3iVrJESygDA&ved=1t:200715&ictx=111",
+      "added_at": "2026-07-15T08:04:13.512475",
+      "total_scrapes": 1,
+      "success_count": 0,
+      "last_yield": 0
+    }
+  }
+}

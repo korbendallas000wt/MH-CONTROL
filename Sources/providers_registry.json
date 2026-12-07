@@ -1,0 +1,46 @@
+{
+  "providers": {
+    "clash": {
+      "type": "http",
+      "initial_source": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml",
+      "final_source": "./providers/clash.yml",
+      "interval": 300,
+      "added_at": "2026-05-09T23:00:19.617965"
+    },
+    "free-list": {
+      "type": "file",
+      "initial_source": "/home/lin/Документы/Proxy/free-list.yaml",
+      "final_source": "./providers/free-list.yaml",
+      "interval": 21600,
+      "added_at": "2026-05-10T19:20:17.154251"
+    },
+    "mihomo-pool": {
+      "type": "file",
+      "initial_source": "/home/lin/Scripts/MH-CONTROL/generated/mihomo-pool.yaml",
+      "final_source": "./providers/mihomo-pool.yaml",
+      "interval": 10800,
+      "added_at": "2026-05-10T19:15:26.866453"
+    },
+    "cleaned-proxies": {
+      "type": "file",
+      "initial_source": "/home/lin/Документы/Proxy/cleaned-proxies.yaml",
+      "final_source": "./providers/cleaned-proxies.yaml",
+      "interval": 7200,
+      "added_at": "2026-05-12T02:00:29.542512"
+    },
+    "ermaozi": {
+      "type": "file",
+      "initial_source": "/home/lin/Документы/Proxy/ermaozi.yaml",
+      "final_source": "./providers/ermaozi.yaml",
+      "interval": 7200,
+      "added_at": "2026-05-12T02:01:08.352438"
+    },
+    "proxies-auto": {
+      "type": "file",
+      "initial_source": "/home/lin/Документы/Proxy/proxies-auto.yaml",
+      "final_source": "./providers/proxies-auto.yaml",
+      "interval": 54000,
+      "added_at": "2026-05-12T02:02:42.208065"
+    }
+  }
+}

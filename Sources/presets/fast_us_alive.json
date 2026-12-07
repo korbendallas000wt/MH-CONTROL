@@ -1,0 +1,24 @@
+{
+  "name": "fast_us_alive",
+  "description": "Топ-10 быстрых живых прокси из США",
+  "created_at": "2026-06-28T10:00:00",
+  "updated_at": "2026-06-28T10:00:00",
+
+  "filter_cfg": {
+    "status": ["alive"],
+    "geo_country": ["US"],
+    "latency_range": [0, 100],
+    "sort_by": "latency"
+  },
+
+  "row_range": [0, 10],
+
+  "purpose": "provider",
+
+  "provider_options": {
+    "create_provider": true,
+    "provider_name": "us_fast_top10",
+    "health_check_url": "http://www.gstatic.com/generate_204",
+    "health_check_interval": 300
+  }
+}
