@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""proxy_selector.py v1.0.9 | Stack Validation Column & Manual Control"""
+"""proxy_selector.py v1.1.0 | Preset Integration"""
 import sys, json, re, threading, yaml
 from pathlib import Path
 from typing import Dict, List, Optional, Union, Tuple, Set
@@ -13,7 +13,7 @@ from PyQt6.QtGui import QColor, QBrush, QPalette
 
 try:
     from core.db_proxy import load_master_db, update_proxy, batch_update_proxy, reset_cache, get_proxy
-    from core.gui_utils import ColumnFilterDialog, apply_column_filter
+    from core.gui_utils import ColumnFilterDialog, apply_column_filter, PresetBuilderDialog
     from core.test_runner import TestWorker
     from core.proxy_exporter import export_to_mihomo_yaml
 except ImportError:
@@ -29,6 +29,10 @@ except ImportError:
         def __init__(self, *a, **k): self.reset_requested = False
         def exec(self): return 0
         def get_selected(self): return set()
+    class PresetBuilderDialog:
+        def __init__(self, *a, **k): pass
+        def exec(self): return 0
+        def get_result(self): return None
 
 BASE_DIR = Path(__file__).resolve().parent
 DIR_GEN = BASE_DIR / "generated"; DIR_GEN.mkdir(parents=True, exist_ok=True)
@@ -77,19 +81,22 @@ class ProxySelectorWidget(QWidget):
         self.btn_refresh.setToolTip("Сбросить все активные фильтры и перезагрузить данные из БД")
         self.btn_select_all = QPushButton("⭐ Все")
         self.btn_clear_sel = QPushButton("🗑️ Снять")
+
+        # ✅ НОВАЯ КНОПКА: Пресет
+        self.btn_preset = QPushButton("📐 Пресет")
+        self.btn_preset.setToolTip("Сохранить текущие фильтры и выделение как пресет выборки")
+
         self.btn_export = QPushButton("💾 Экспорт YAML")
-        self.top_ctrl_buttons = [self.btn_refresh, self.btn_select_all, self.btn_clear_sel, self.btn_export]
+        self.top_ctrl_buttons = [self.btn_refresh, self.btn_select_all, self.btn_clear_sel, self.btn_preset, self.btn_export]
         for b in self.top_ctrl_buttons:
             b.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             top_btns.addWidget(b)
         lay.addLayout(top_btns)
 
         self.tbl = QTableWidget()
-        # ✅ ОБНОВЛЁННЫЕ КОЛОНКИ: добавлен "Стек" (индекс 11)
         cols = ["Статус", "Имя/Slug", "Тип", "Страна", "Город", "Регион", "Организация", "ASN", "Пинг", "Среднее", "Источник", "Стек", "Опции", "Порт", "IPv4", "📅 Дата"]
         self.tbl.setColumnCount(len(cols))
         self.tbl.setHorizontalHeaderLabels(cols)
-        # ✅ ОБНОВЛЁННЫЕ ШИРИНЫ: добавлено 60 для "Стек", остальные сдвинуты
         widths = [80, 150, 65, 80, 90, 90, 100, 70, 60, 70, 110, 60, 85, 55, 110, 110]
         for i, w in enumerate(widths): self.tbl.setColumnWidth(i, w)
 
@@ -113,7 +120,7 @@ class ProxySelectorWidget(QWidget):
         self.btn_fill_type = QPushButton("🔧 Проверить Тип")
         self.btn_geo = QPushButton("🌍 Проверить ГЕО")
         self.btn_ping = QPushButton("⚡ Проверить Пинг")
-        self.btn_stack_valid = QPushButton("🛡️ Валидация Mihomo")  # ✅ НОВАЯ КНОПКА
+        self.btn_stack_valid = QPushButton("🛡️ Валидация Mihomo")
         self.btn_stop = QPushButton("🛑 Стоп"); self.btn_stop.setEnabled(False)
 
         self.bottom_ctrl_buttons = [self.btn_verify, self.btn_fill_type, self.btn_geo, self.btn_ping, self.btn_stack_valid]
@@ -133,17 +140,17 @@ class ProxySelectorWidget(QWidget):
         self.btn_refresh.clicked.connect(self._refresh)
         self.btn_select_all.clicked.connect(self.tbl.selectAll)
         self.btn_clear_sel.clicked.connect(self.tbl.clearSelection)
+        self.btn_preset.clicked.connect(self._open_preset_builder)  # ✅ ПРИВЯЗКА КНОПКИ ПРЕСЕТА
         self.btn_export.clicked.connect(self._export)
         self.btn_verify.clicked.connect(lambda: self._start_verification("status"))
         self.btn_fill_type.clicked.connect(lambda: self._start_verification("type"))
         self.btn_geo.clicked.connect(lambda: self._start_verification("geo"))
         self.btn_ping.clicked.connect(lambda: self._start_verification("ping"))
-        self.btn_stack_valid.clicked.connect(lambda: self._start_verification("mihomo_validation"))  # ✅ ПРИВЯЗКА
+        self.btn_stack_valid.clicked.connect(lambda: self._start_verification("mihomo_validation"))
         self.btn_stop.clicked.connect(self._stop_verification)
 
     def _on_header_context_menu(self, pos):
         col = self.tbl.horizontalHeader().logicalIndexAt(pos)
-        # ✅ ОБНОВЛЁННЫЙ СПИСОК ДОПУСТИМЫХ КОЛОНОК ДЛЯ ФИЛЬТРАЦИИ
         if col == -1 or col not in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15): return
         self._show_column_filter(col)
 
@@ -170,7 +177,6 @@ class ProxySelectorWidget(QWidget):
                 values.add(avg if avg is not None else "—")
             elif col_idx == 10: values.add(d.get("provider") or "—")
             elif col_idx == 11:
-                # ✅ ОБРАБОТКА НОВОЙ КОЛОНКИ "СТЕК"
                 stack = d.get("stack_valid")
                 values.add("✅" if stack is True else "❌" if stack is False else "—")
             elif col_idx == 12:
@@ -188,7 +194,6 @@ class ProxySelectorWidget(QWidget):
             else:
                 return
 
-        # ✅ ОБНОВЛЁННЫЕ ИМЕНА И КОНФИГУРАЦИЯ ДИАПАЗОНОВ
         names = {0: "Статус", 2: "Тип", 3: "Страна", 4: "Город", 5: "Регион", 6: "Организация",
                  7: "ASN", 8: "Пинг", 9: "Среднее", 10: "Источник", 11: "Стек", 12: "Опции", 13: "Порт", 14: "IPv4", 15: "Дата"}
         range_config = {
@@ -252,7 +257,6 @@ class ProxySelectorWidget(QWidget):
             geo = d.get("geo", {})
             skip_col = False
 
-            # ✅ ОБНОВЛЁННЫЙ COL_MAP С УЧЁТОМ СДВИГА ИНДЕКСОВ
             col_map = {
                 0: d.get("status", "unknown"),
                 2: d.get("type") or "—",
@@ -304,7 +308,6 @@ class ProxySelectorWidget(QWidget):
 
             self.tbl.setItem(row, 10, SortableItem(d.get("provider") or "—"))
 
-            # ✅ ОТРИСОВКА КОЛОНКИ "СТЕК" С ЦВЕТОВОЙ ИНДИКАЦИЕЙ
             stack_val = col_map[11]
             stack_color = "#27ae60" if d.get("stack_valid") is True else "#c0392b" if d.get("stack_valid") is False else None
             stack_item = SortableItem(stack_val)
@@ -381,7 +384,6 @@ class ProxySelectorWidget(QWidget):
         self.lbl.setText(f"⚠️ Обработано: {current} из {total}. Данные актуализируются по завершении.")
 
     def _on_test_finished(self, slug: str, success: bool):
-        # НАМЕРЕННО ОТПУЩЕНО: никаких вызовов self.tbl.setItem()
         pass
 
     def _flush_db(self):
@@ -428,7 +430,6 @@ class ProxySelectorWidget(QWidget):
             if slug_item:
                 slug = slug_item.text()
                 proxy = self.db.get(slug)
-                # ✅ СТРОГАЯ ПРОВЕРКА ТОЛЬКО НА ВАЛИДНЫЙ ТИП. НИКАКОЙ АВТО-ФИЛЬТРАЦИИ ПО stack_valid!
                 if proxy and proxy.get("type") in VALID_MIHOMO_TYPES:
                     valid_slugs.append(slug)
 
@@ -442,6 +443,23 @@ class ProxySelectorWidget(QWidget):
         else:
             QMessageBox.critical(self, "Ошибка", "Не удалось экспортировать прокси. Проверьте права доступа или наличие данных.")
 
+    # ========================================================================
+    # ✅ НОВЫЙ МЕТОД: ИНТЕГРАЦИЯ С PRESET BUILDER
+    # ========================================================================
+    def _open_preset_builder(self):
+        """Открывает диалог создания пресета на основе текущих фильтров и выделения."""
+        selected_rows_count = len(self.tbl.selectionModel().selectedRows())
+
+        # Инициализируем диалог, передавая текущий контекст Селектора
+        dlg = PresetBuilderDialog(self.column_filters, selected_rows_count, self)
+
+        # Если пользователь нажал "💾 Сохранить" или "✅ Применить" (диалог вернул accept)
+        if dlg.exec():
+            result = dlg.get_result()
+            if result:
+                preset_name = result.get("name", "unknown")
+                self.lbl.setText(f"✅ Пресет '{preset_name}' сохранён в Sources/presets/")
+
     def closeEvent(self, event):
         self.stop_flag.set()
         if self.test_worker and self.test_worker.isRunning():
@@ -451,7 +469,7 @@ class ProxySelectorWidget(QWidget):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     w = ProxySelectorWidget()
-    w.resize(1150, 600) # Немного расширил окно для новой колонки
-    w.setWindowTitle("MH-CONTROL Selector v1.0.9 (Stack Validation)")
+    w.resize(1150, 600)
+    w.setWindowTitle("MH-CONTROL Selector v1.1.0 (Preset Integration)")
     w.show()
     sys.exit(app.exec())

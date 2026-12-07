@@ -418,12 +418,107 @@ def _try_decode_vmess_json(s: str) -> Optional[dict]:
         pass
     return None
 
+
+
+# ============================================================================
+# 🟢 SIMPLE PROXY PARSER (ip:port, ip:port:user:pass)
+# ============================================================================
+
+class SimpleProxyParser(BaseParser):
+    """Парсер для простых форматов без схемы (ip:port, ip:port:user:pass)."""
+    
+    def parse(self, line: str) -> Optional[Dict[str, Any]]:
+        try:
+            line = line.strip()
+            if not line or line.startswith('#'):
+                return None
+            
+            # Формат: ip:port или ip:port:user:pass
+            parts = line.split(':')
+            if len(parts) < 2:
+                return None
+            
+            ip = parts[0]
+            try:
+                port = int(parts[1])
+            except (ValueError, IndexError):
+                return None
+            
+            username = None
+            password = None
+            if len(parts) >= 4:
+                username = parts[2]
+                password = parts[3]
+            
+            # Генерируем имя из IP и порта
+            name = f"{ip.replace('.', '_')}_{port}"
+            
+            res = {
+                "name": name,
+                "type": "socks5",  # По умолчанию SOCKS5
+                "server": ip,
+                "port": port,
+                "udp": True
+            }
+            
+            if username and password:
+                res["username"] = username
+                res["password"] = password
+            
+            return _clean_dict(res)
+        except Exception:
+            return None
+
+
+
+# ============================================================================
+# 🟠 SOCKS5 PARSER (socks5://user:pass@ip:port)
+# ============================================================================
+
+class Socks5Parser(BaseParser):
+    """Парсер для URI-формата socks5://[user:pass@]ip:port"""
+    
+    def parse(self, uri: str) -> Optional[Dict[str, Any]]:
+        try:
+            parsed = urlparse(uri)
+            server = parsed.hostname
+            port = parsed.port
+            name = unquote(parsed.fragment) if parsed.fragment else None
+
+            if not server or not port:
+                return None
+
+            # Генерируем имя из IP и порта, если не указано
+            if not name:
+                name = f"{server.replace('.', '_')}_{port}"
+
+            res = {
+                "name": name,
+                "type": "socks5",
+                "server": server,
+                "port": int(port),
+                "udp": True
+            }
+
+            # Если есть авторизация
+            if parsed.username:
+                res["username"] = unquote(parsed.username)
+            if parsed.password:
+                res["password"] = unquote(parsed.password)
+
+            return _clean_dict(res)
+        except Exception:
+            return None
+
 class ParserFactory:
     """Фабрика парсеров с защитой от аномалий URI."""
 
     @staticmethod
     def get_parser(uri: str) -> Optional[BaseParser]:
         if not uri or "://" not in uri:
+            # Простой формат ip:port или ip:port:user:pass
+            if uri and ':' in uri and uri.count(':') >= 1:
+                return SimpleProxyParser()
             return None
 
         scheme = uri.split("://", 1)[0].lower()
@@ -449,6 +544,8 @@ class ParserFactory:
             "hysteria2": HysteriaParser,
             "hy2": HysteriaParser,
             "hysteria": HysteriaParser,
+            "socks5": Socks5Parser,
+            "socks": Socks5Parser,
         }
 
         parser_cls = parsers.get(scheme)

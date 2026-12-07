@@ -12,7 +12,8 @@ from PyQt6.QtWidgets import (
     QDialog, QListWidget, QAbstractItemView,
     QPushButton, QLabel, QVBoxLayout, QHBoxLayout,
     QListWidgetItem, QLineEdit, QTreeWidget, QTreeWidgetItem,
-    QGroupBox
+    QGroupBox, QFormLayout, QPlainTextEdit, QSpinBox,
+    QRadioButton, QButtonGroup, QMessageBox
 )
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QIcon
@@ -273,17 +274,15 @@ def apply_column_filter(raw_val: Any, allowed_vals: Union[Set[Any], List[Any]]) 
 class SchemaKeySelectorDialog(QDialog):
     """
     Чистый UI-компонент для управления списком активных ключей конфигурации.
-    Работает в модели "массив пар": принимает schema и pairs (результат parse_config_to_pairs),
-    автоматически извлекает активные id из пар и позволяет пользователю изменить выбор.
-    НЕ работает с файлами напрямую — только возвращает результат через get_result_ids().
+    🆕 v0.8.0: Работает с config.yaml напрямую.
+    Галочки расставляются по наличию ключа в current_config (источник истины).
+    Возвращает список ключей через get_result_keys().
     """
-
-    def __init__(self, schema: list, pairs: List[Dict], parent=None):
+    def __init__(self, schema: list, current_config: Dict, parent=None):
         super().__init__(parent)
         self.schema = schema
-        self.current_active_ids = {p["id"] for p in pairs if "id" in p}
-        self.result_ids = []
-
+        self.current_config = current_config
+        self.result_keys = []
         self.setWindowTitle("Выбор активных настроек")
         self.resize(450, 550)
 
@@ -310,22 +309,57 @@ class SchemaKeySelectorDialog(QDialog):
 
         self.btn_apply.clicked.connect(self._apply_and_accept)
         self.btn_cancel.clicked.connect(self.reject)
+
+        # 🆕 v0.8.0: Определяем активные ключи по наличию в config.yaml
+        self.current_active_keys = set()
+        for item in schema:
+            key_path = item.get("key")
+            if not key_path:
+                continue
+            # Проверяем наличие ключа в current_config через точечный путь
+            if self._key_exists_in_config(key_path):
+                self.current_active_keys.add(key_path)
+
         self._build_tree()
 
+    def _key_exists_in_config(self, key_path: str) -> bool:
+        """
+        Проверяет наличие ключа в current_config по точечному пути.
+        Например: "tun.enable" → current_config["tun"]["enable"]
+        """
+        keys = key_path.split('.')
+        current = self.current_config
+        for k in keys:
+            if isinstance(current, dict) and k in current:
+                current = current[k]
+            else:
+                return False
+        return True
+
     def _build_tree(self):
-        """Строит дерево с группировкой по секциям и чекбоксами на основе извлечённых ID."""
+        """
+        Строит дерево с группировкой по секциям и чекбоксами на основе config.yaml.
+        🆕 v0.8.1: Секции свёрнуты по умолчанию. Section_marker пропускаются (не чекбоксы).
+        """
         self.tree.clear()
         groups = {}
         for item in self.schema:
+            # 🆕 v0.8.1: Пропускаем section_marker на уровне группировки
+            if item.get("type") == "section_marker":
+                continue
             g = item.get("group", "🌐 Основные")
             if g not in groups:
                 groups[g] = []
             groups[g].append(item)
 
         for group_name, items in groups.items():
+            # 🆕 v0.8.1: Пропускаем пустые группы (если все item'ы были section_marker)
+            if not items:
+                continue
+
             parent = QTreeWidgetItem(self.tree, [group_name])
             parent.setFlags(parent.flags() & ~Qt.ItemFlag.ItemIsUserCheckable)
-            parent.setExpanded(True)
+            parent.setExpanded(False)  # 🆕 v0.8.1: Свёрнуты по умолчанию
 
             for item in items:
                 child = QTreeWidgetItem(parent, [item.get("label", item.get("key"))])
@@ -334,7 +368,8 @@ class SchemaKeySelectorDialog(QDialog):
                     "key": item.get("key", "")
                 })
                 child.setFlags(child.flags() | Qt.ItemFlag.ItemIsUserCheckable)
-                if item.get("id") in self.current_active_ids:
+                # 🆕 v0.8.0: Галочка по наличию ключа в config.yaml
+                if item.get("key") in self.current_active_keys:
                     child.setCheckState(0, Qt.CheckState.Checked)
                 else:
                     child.setCheckState(0, Qt.CheckState.Unchecked)
@@ -357,16 +392,403 @@ class SchemaKeySelectorDialog(QDialog):
             parent.setHidden(not parent_visible)
 
     def _apply_and_accept(self):
-        self.result_ids = []
+        self.result_keys = []
         for i in range(self.tree.topLevelItemCount()):
             parent = self.tree.topLevelItem(i)
             for j in range(parent.childCount()):
                 child = parent.child(j)
                 if child.checkState(0) == Qt.CheckState.Checked:
                     user_data = child.data(0, Qt.ItemDataRole.UserRole)
-                    if isinstance(user_data, dict) and "id" in user_data:
-                        self.result_ids.append(user_data["id"])
+                    if isinstance(user_data, dict) and "key" in user_data:
+                        self.result_keys.append(user_data["key"])
         self.accept()
 
-    def get_result_ids(self) -> list:
-        return self.result_ids
+    def get_result_keys(self) -> list:
+        """Возвращает список ключей (строк), выбранных пользователем."""
+        return self.result_keys
+
+
+# ============================================================================
+# 🆕 v0.7.0: ДИАЛОГ СОЗДАНИЯ ПРЕСЕТА (PRESET BUILDER)
+# ============================================================================
+
+class PresetBuilderDialog(QDialog):
+    """
+    🆕 v0.7.0: Диалог создания пресета выборки нод.
+    Собирает текущие фильтры Селектора и формирует JSON-пресет для preset_manager.
+
+    Входные параметры:
+    - column_filters: dict {col_idx: set/list} — текущие фильтры Селектора
+    - selected_rows: int — количество выделенных строк (для дефолта диапазона)
+    - parent: QWidget
+
+    Возвращает:
+    - get_result() → dict с полным пресетом (после accept())
+    """
+
+    # Маппинг индексов колонок Селектора → ключей filter_cfg
+    _COL_TO_FILTER_KEY = {
+        0: "status",        # Статус
+        2: "type",          # Тип
+        3: "geo_country",   # Страна
+        8: "latency_range", # Пинг (числовой диапазон)
+        9: "avg_latency_range",  # Средний пинг
+        10: "provider",     # Источник
+    }
+
+    def __init__(self, column_filters: dict, selected_rows: int, parent=None):
+        super().__init__(parent)
+        self.column_filters = column_filters or {}
+        self.selected_rows = max(0, selected_rows)
+        self.result_preset = None
+
+        self.setWindowTitle("📐 Создание пресета выборки")
+        self.resize(520, 620)
+        self.setModal(True)
+
+        self._init_ui()
+        self._populate_from_filters()
+        self._connect_signals()
+
+    def _init_ui(self):
+        """Инициализация UI-компонентов."""
+        from PyQt6.QtWidgets import (
+            QVBoxLayout, QFormLayout, QLineEdit, QPlainTextEdit,
+            QSpinBox, QRadioButton, QButtonGroup, QDialogButtonBox
+        )
+        from PyQt6.QtCore import Qt
+
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(12, 12, 12, 12)
+        lay.setSpacing(10)
+
+        # === Блок 1: Основные поля ===
+        grp_main = QGroupBox("📝 Основные параметры")
+        grp_main.setStyleSheet("QGroupBox { font-weight: bold; margin-top: 8px; padding-top: 16px; }")
+        form = QFormLayout(grp_main)
+        form.setLabelAlignment(Qt.AlignmentFlag.AlignRight)
+
+        self.inp_name = QLineEdit()
+        self.inp_name.setPlaceholderText("Автогенерируется из фильтров...")
+        self.inp_name.setToolTip("Имя пресета (без расширения). Допустимы: a-z, 0-9, _, -")
+        form.addRow("Имя пресета:", self.inp_name)
+
+        self.inp_desc = QLineEdit()
+        self.inp_desc.setPlaceholderText("Опциональное описание...")
+        form.addRow("Описание:", self.inp_desc)
+
+        lay.addWidget(grp_main)
+
+        # === Блок 2: Текущие фильтры (read-only) ===
+        grp_filters = QGroupBox("🔍 Текущие фильтры (автоматически)")
+        grp_filters.setStyleSheet("QGroupBox { font-weight: bold; margin-top: 8px; padding-top: 16px; }")
+        filters_lay = QVBoxLayout(grp_filters)
+
+        self.txt_filters = QPlainTextEdit()
+        self.txt_filters.setReadOnly(True)
+        self.txt_filters.setMaximumHeight(100)
+        self.txt_filters.setStyleSheet("QPlainTextEdit { background: #2b2b2b; color: #a9b7c6; font-family: Consolas; }")
+        filters_lay.addWidget(self.txt_filters)
+
+        lay.addWidget(grp_filters)
+
+        # === Блок 3: Диапазон строк ===
+        grp_range = QGroupBox("📊 Диапазон строк (после сортировки)")
+        grp_range.setStyleSheet("QGroupBox { font-weight: bold; margin-top: 8px; padding-top: 16px; }")
+        range_form = QFormLayout(grp_range)
+
+        default_end = max(10, self.selected_rows) if self.selected_rows > 0 else 10
+
+        self.spn_start = QSpinBox()
+        self.spn_start.setRange(0, 999999)
+        self.spn_start.setValue(0)
+        self.spn_start.setToolTip("Начальный индекс (0 = первая строка)")
+        range_form.addRow("Start:", self.spn_start)
+
+        self.spn_end = QSpinBox()
+        self.spn_end.setRange(1, 999999)
+        self.spn_end.setValue(default_end)
+        self.spn_end.setToolTip("Конечный индекс (не включительно). 10 = первые 10 строк")
+        range_form.addRow("End:", self.spn_end)
+
+        lay.addWidget(grp_range)
+
+        # === Блок 4: Назначение ===
+        grp_purpose = QGroupBox("🎯 Назначение пресета")
+        grp_purpose.setStyleSheet("QGroupBox { font-weight: bold; margin-top: 8px; padding-top: 16px; }")
+        purpose_lay = QVBoxLayout(grp_purpose)
+
+        self.radio_selector = QRadioButton("🔍 Только для выборки (показать в Селекторе)")
+        self.radio_selector.setChecked(True)
+        self.radio_provider = QRadioButton("📦 Для создания провайдера (дополнительные настройки)")
+
+        self.purpose_group = QButtonGroup(self)
+        self.purpose_group.addButton(self.radio_selector, 1)
+        self.purpose_group.addButton(self.radio_provider, 2)
+
+        purpose_lay.addWidget(self.radio_selector)
+        purpose_lay.addWidget(self.radio_provider)
+
+        lay.addWidget(grp_purpose)
+
+        # === Блок 5: Опции провайдера (скрыт по умолчанию) ===
+        self.grp_provider_opts = QGroupBox("⚙️ Опции провайдера")
+        self.grp_provider_opts.setStyleSheet("QGroupBox { font-weight: bold; margin-top: 8px; padding-top: 16px; }")
+        self.grp_provider_opts.setVisible(False)  # Скрыт по умолчанию
+        prov_form = QFormLayout(self.grp_provider_opts)
+
+        self.inp_provider_name = QLineEdit()
+        self.inp_provider_name.setPlaceholderText("Совпадает с именем пресета")
+        self.inp_provider_name.setToolTip("Имя провайдера в config.yaml (латиница, _, -)")
+        prov_form.addRow("Имя провайдера:", self.inp_provider_name)
+
+        self.inp_hc_url = QLineEdit()
+        self.inp_hc_url.setText("http://www.gstatic.com/generate_204")
+        self.inp_hc_url.setToolTip("URL для health-check запросов")
+        prov_form.addRow("Health-check URL:", self.inp_hc_url)
+
+        self.spn_hc_interval = QSpinBox()
+        self.spn_hc_interval.setRange(0, 86400)
+        self.spn_hc_interval.setValue(300)
+        self.spn_hc_interval.setSuffix(" сек")
+        self.spn_hc_interval.setToolTip("Интервал health-check (0 = отключить)")
+        prov_form.addRow("Интервал HC:", self.spn_hc_interval)
+
+        lay.addWidget(self.grp_provider_opts)
+
+        # === Кнопки ===
+        self.btn_save = QPushButton("💾 Сохранить")
+        self.btn_apply = QPushButton("✅ Применить и закрыть")
+        self.btn_cancel = QPushButton("❌ Отмена")
+
+        for btn in [self.btn_save, self.btn_apply, self.btn_cancel]:
+            btn.setMinimumHeight(32)
+
+        btn_lay = QHBoxLayout()
+        btn_lay.addWidget(self.btn_save)
+        btn_lay.addWidget(self.btn_apply)
+        btn_lay.addWidget(self.btn_cancel)
+        lay.addLayout(btn_lay)
+
+    def _connect_signals(self):
+        """Подключение сигналов."""
+        self.radio_selector.toggled.connect(self._on_purpose_changed)
+        self.btn_save.clicked.connect(self._on_save)
+        self.btn_apply.clicked.connect(self._on_apply)
+        self.btn_cancel.clicked.connect(self.reject)
+        self.inp_name.textChanged.connect(self._sync_provider_name)
+
+    def _on_purpose_changed(self, is_selector: bool):
+        """Показ/скрытие блока опций провайдера."""
+        self.grp_provider_opts.setVisible(not is_selector)
+
+    def _sync_provider_name(self, text: str):
+        """Синхронизация имени провайдера с именем пресета (если поле пустое)."""
+        if not self.inp_provider_name.text():
+            self.inp_provider_name.setPlaceholderText(text or "Совпадает с именем пресета")
+
+    def _populate_from_filters(self):
+        """Заполнение UI из текущих column_filters."""
+        # 1. Конвертация column_filters → filter_cfg
+        filter_cfg = self._convert_filters_to_cfg()
+
+        # 2. Генерация имени пресета
+        try:
+            from core.preset_manager import generate_preset_filename
+            suggested_name = generate_preset_filename(filter_cfg)
+        except Exception:
+            suggested_name = f"preset_{len(self.column_filters)}filters"
+
+        self.inp_name.setText(suggested_name)
+
+        # 3. Формирование читаемого текста фильтров
+        self.txt_filters.setPlainText(self._format_filters_text())
+
+        # 4. Установка диапазона строк
+        if self.selected_rows > 0:
+            self.spn_end.setValue(self.selected_rows)
+
+    def _convert_filters_to_cfg(self) -> dict:
+        """
+        Конвертация column_filters (UI) → filter_cfg (preset_manager).
+        Поддерживает текстовые списки и числовые диапазоны.
+        """
+        cfg = {}
+
+        for col_idx, values in self.column_filters.items():
+            key = self._COL_TO_FILTER_KEY.get(col_idx)
+            if not key:
+                continue
+
+            # Числовые диапазоны (latency_range, avg_latency_range)
+            if key in ("latency_range", "avg_latency_range"):
+                min_val, max_val = self._extract_numeric_bounds(values)
+                if min_val is not None and max_val is not None:
+                    cfg[key] = [min_val, max_val]
+                continue
+
+            # Текстовые списки (status, type, geo_country, provider)
+            clean_values = self._extract_text_values(values)
+            if clean_values:
+                cfg[key] = clean_values
+
+        return cfg
+
+    def _extract_numeric_bounds(self, values) -> tuple:
+        """Извлекает общие min/max из списка кортежей (диапазонов)."""
+        min_val = float('inf')
+        max_val = float('-inf')
+
+        for v in values:
+            if isinstance(v, (tuple, list)) and len(v) == 2:
+                try:
+                    a, b = float(v[0]), float(v[1])
+                    min_val = min(min_val, a)
+                    max_val = max(max_val, b)
+                except (ValueError, TypeError):
+                    continue
+
+        if min_val == float('inf') or max_val == float('-inf'):
+            return None, None
+        return int(min_val), int(max_val)
+
+    def _extract_text_values(self, values) -> list:
+        """Извлекает текстовые значения, исключая плейсхолдеры."""
+        result = []
+        for v in values:
+            if isinstance(v, str) and v not in ("—", "-", "None", "null", ""):
+                result.append(v)
+        return result
+
+    def _format_filters_text(self) -> str:
+        """Формирует читаемое представление текущих фильтров."""
+        if not self.column_filters:
+            return "⚠️ Фильтры не заданы. Пресет будет применяться ко всем нодам."
+
+        lines = []
+        col_names = {
+            0: "Статус", 2: "Тип", 3: "Страна", 4: "Город",
+            5: "Регион", 6: "Организация", 7: "ASN",
+            8: "Пинг", 9: "Средний пинг", 10: "Источник",
+            11: "Стек", 12: "Опции", 13: "Порт", 14: "IPv4", 15: "Дата"
+        }
+
+        for col_idx, values in sorted(self.column_filters.items()):
+            name = col_names.get(col_idx, f"Колонка {col_idx}")
+
+            # Числовые диапазоны
+            if any(isinstance(v, (tuple, list)) for v in values):
+                ranges = []
+                for v in values:
+                    if isinstance(v, (tuple, list)) and len(v) == 2:
+                        ranges.append(f"{v[0]}-{v[1]}")
+                lines.append(f"• {name}: {', '.join(ranges)}")
+            else:
+                # Текстовые значения (показываем максимум 5)
+                clean = [str(v) for v in values if v not in ("—", "-", None)]
+                if len(clean) > 5:
+                    preview = ", ".join(clean[:5]) + f" ... (+{len(clean)-5})"
+                else:
+                    preview = ", ".join(clean)
+                lines.append(f"• {name}: {preview}")
+
+        return "\n".join(lines)
+
+    def _collect_preset(self) -> dict:
+        """Собирает полный dict пресета из UI."""
+        filter_cfg = self._convert_filters_to_cfg()
+
+        preset = {
+            "name": self.inp_name.text().strip(),
+            "description": self.inp_desc.text().strip(),
+            "filter_cfg": filter_cfg,
+            "row_range": [self.spn_start.value(), self.spn_end.value()],
+            "purpose": "provider" if self.radio_provider.isChecked() else "selector",
+        }
+
+        # Добавляем опции провайдера, если выбрано
+        if preset["purpose"] == "provider":
+            provider_name = self.inp_provider_name.text().strip() or preset["name"]
+            preset["provider_options"] = {
+                "create_provider": True,
+                "provider_name": provider_name,
+                "health_check_url": self.inp_hc_url.text().strip(),
+                "health_check_interval": self.spn_hc_interval.value(),
+            }
+
+        return preset
+
+    def _on_save(self):
+        """Обработчик кнопки '💾 Сохранить'."""
+        preset = self._collect_preset()
+
+        # Валидация
+        try:
+            from core.preset_manager import validate_preset, save_preset
+        except ImportError:
+            from PyQt6.QtWidgets import QMessageBox
+            QMessageBox.critical(self, "Ошибка", "❌ Не удалось загрузить preset_manager")
+            return
+
+        is_valid, errors = validate_preset(preset)
+        if not is_valid:
+            from PyQt6.QtWidgets import QMessageBox
+            QMessageBox.warning(
+                self, "⚠️ Ошибки валидации",
+                "Исправьте ошибки перед сохранением:\n\n• " + "\n• ".join(errors)
+            )
+            return
+
+        # Сохранение
+        ok, msg = save_preset(preset)
+        if not ok:
+            from PyQt6.QtWidgets import QMessageBox
+            QMessageBox.critical(self, "❌ Ошибка сохранения", msg)
+            return
+
+        self.result_preset = preset
+        from PyQt6.QtWidgets import QMessageBox
+        QMessageBox.information(self, "✅ Готово", f"{msg}\n\nФайл: Sources/presets/{preset['name']}.json")
+        self.accept()
+
+    def _on_apply(self):
+        """Обработчик кнопки '✅ Применить и закрыть'."""
+        preset = self._collect_preset()
+
+        try:
+            from core.preset_manager import validate_preset, save_preset, apply_preset
+        except ImportError:
+            from PyQt6.QtWidgets import QMessageBox
+            QMessageBox.critical(self, "Ошибка", "❌ Не удалось загрузить preset_manager")
+            return
+
+        is_valid, errors = validate_preset(preset)
+        if not is_valid:
+            from PyQt6.QtWidgets import QMessageBox
+            QMessageBox.warning(
+                self, "⚠️ Ошибки валидации",
+                "Исправьте ошибки:\n\n• " + "\n• ".join(errors)
+            )
+            return
+
+        ok, msg = save_preset(preset)
+        if not ok:
+            from PyQt6.QtWidgets import QMessageBox
+            QMessageBox.critical(self, "❌ Ошибка сохранения", msg)
+            return
+
+        # Применение (пока просто уведомление — интеграция с таблицей в следующем шаге)
+        slugs = apply_preset(preset["name"])
+
+        self.result_preset = preset
+        from PyQt6.QtWidgets import QMessageBox
+        QMessageBox.information(
+            self, "✅ Пресет применён",
+            f"{msg}\n\n🎯 Нод по пресету: {len(slugs)}\n\n"
+            f"⚠️ Интеграция с таблицей Селектора — в следующем шаге."
+        )
+        self.accept()
+
+    def get_result(self) -> dict:
+        """Возвращает сохранённый пресет (после accept())."""
+        return self.result_preset

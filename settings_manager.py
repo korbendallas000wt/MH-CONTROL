@@ -42,12 +42,11 @@ DIR_PROXY.mkdir(parents=True, exist_ok=True)
 POLL_INTERVAL = 3000  # ms для live-поллинга
 
 # === 🆕 ИМПОРТ ЯДРА ===
+from core.schema_manager import load_schema  # 🆕 v2.2.0: схема теперь здесь
 from core.config_manager import (
     get_config, validate_config,
     parse_config_to_pairs, generate_yaml_from_pairs, save_config_from_pairs,
-    load_schema, get_keys_for_group,
-    save_ui_settings,
-    create_virtual_pairs_for_missing_keys,
+    get_keys_for_group,
     generate_preview_yaml,
     _set_nested_value
 )
@@ -103,7 +102,6 @@ class SettingsManagerWidget(QWidget):
         self.all_pairs: List[Dict] = []
         self.active_pairs: List[Dict] = []
         self.original_config: Dict = {}
-        self.active_setting_ids: set = set()
 
         # Подсветка
         self.active_keys: set = set()
@@ -234,7 +232,8 @@ class SettingsManagerWidget(QWidget):
         self.lbl.setText("⏳ Загрузка config.yaml...")
         self.original_config = get_config()
         self.all_pairs = parse_config_to_pairs()
-        self.active_setting_ids = {p["id"] for p in self.all_pairs if "id" in p}
+        # 🆕 v1.1.0: Источник истины — config.yaml. Активны только те, что есть в файле.
+        self.active_pairs = list(self.all_pairs)
         self.active_keys.clear()
         self.modified_keys.clear()
         self.saved_keys.clear()
@@ -242,17 +241,10 @@ class SettingsManagerWidget(QWidget):
         self._build_dynamic_sections()
         self._update_yaml_preview()
         self._update_unsaved_indicator()
-        self.lbl.setText(f"🟢 Готово. Пар в файле: {len(self.all_pairs)}, активных: {len(self.active_pairs)}")
+        self.lbl.setText(f"🟢 Готово. Пар в файле: {len(self.all_pairs)}")
 
     def _filter_active_pairs(self):
-        """Фильтрует all_pairs по active_setting_ids и добавляет виртуальные пары."""
-        real_pairs = [p for p in self.all_pairs if p.get("id") in self.active_setting_ids]
-        virtual_pairs = create_virtual_pairs_for_missing_keys(
-            self.active_setting_ids,
-            self.all_pairs,
-            self.schema
-        )
-        self.active_pairs = real_pairs + virtual_pairs
+        """Сортирует active_pairs и помечает section_marker."""
         self.active_pairs.sort(key=lambda p: p.get("id", 9999))
         for pair in self.active_pairs:
             schema_item = self.schema_by_id.get(pair.get("id"))
@@ -459,12 +451,33 @@ class SettingsManagerWidget(QWidget):
     # ⚙️ ПРОДВИНУТЫЕ НАСТРОЙКИ
     # =========================================================================
     def _open_advanced_settings(self):
-        """Открывает диалог выбора активных настроек."""
-        dlg = SchemaKeySelectorDialog(self.schema, self.all_pairs, self)
+        """
+        Открывает диалог выбора активных настроек.
+        🆕 v1.1.0: Работает с config.yaml как источником истины.
+        Добавление/удаление ключей происходит в active_pairs (в памяти).
+        Физическая запись в config.yaml — при нажатии "💾 В YAML".
+        """
+        dlg = SchemaKeySelectorDialog(self.schema, self.original_config, self)
         if dlg.exec() == 1:
-            new_ids = dlg.get_result_ids()
-            save_ui_settings({"active_setting_ids": new_ids})
-            self.active_setting_ids = set(new_ids)
+            new_keys = dlg.get_result_keys()
+            current_keys = {p["key"] for p in self.active_pairs}
+
+            # Добавляем новые ключи (с дефолтами из схемы)
+            for key in new_keys:
+                if key not in current_keys:
+                    schema_item = next((s for s in self.schema if s.get("key") == key), None)
+                    if schema_item:
+                        self.active_pairs.append({
+                            "id": schema_item["id"],
+                            "key": key,
+                            "value": schema_item.get("default"),
+                            "group": schema_item.get("group", "")
+                        })
+
+            # Удаляем снятые ключи
+            new_keys_set = set(new_keys)
+            self.active_pairs = [p for p in self.active_pairs if p.get("key") in new_keys_set]
+
             self._filter_active_pairs()
             self._build_dynamic_sections()
             self._update_yaml_preview()
