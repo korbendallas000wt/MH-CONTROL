@@ -28,3 +28,15 @@ venv/
 .DS_Store
 Thumbs.db
 proxy/
+
+# Runtime-артефакты
+generated/
+
+# Staging релизной ветки main
+Repo/
+
+# Внутренние документы (не публикуются)
+WORK/
+
+# Исторические снимки
+Backup/
