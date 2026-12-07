@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# gui/main_window.py v1.0.9 (Settings Manager Integration)
+# gui/main_window.py v1.1.0 (Settings Manager Integration)
 import sys, webbrowser, subprocess
 from pathlib import Path
 from PyQt6.QtWidgets import (QApplication, QMainWindow, QTabWidget, QStatusBar,
@@ -168,24 +168,44 @@ class MainWindow(QMainWindow):
         self._check_mihomo_status()
 
     def _run_systemctl(self, action: str):
-        cmd = ["systemctl", "--user", action, "mihomo"]
+        """Единый владелец процесса — systemd --user. Прямой запуск запрещён."""
+        labels = {"start": "запуск", "stop": "остановка", "restart": "перезапуск"}
+        label = labels.get(action, action)
         try:
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
-            if result.returncode == 0:
-                self.status.showMessage(f"⚙️ Mihomo {action}-ed", 2000)
-                QTimer.singleShot(1000, self._check_mihomo_status)
-                return
-        except Exception:
-            pass
+            result = subprocess.run(
+                ["systemctl", "--user", action, "mihomo"],
+                capture_output=True, text=True, timeout=10
+            )
+        except FileNotFoundError:
+            self.status.showMessage("❌ systemctl не найден — управление невозможно", 8000)
+            return
+        except subprocess.TimeoutExpired:
+            self.status.showMessage(f"❌ systemctl: таймаут ({label})", 8000)
+            return
+        except Exception as exc:
+            self.status.showMessage(f"❌ systemctl: {exc}", 8000)
+            return
 
-        self.status.showMessage("⚠️ systemctl недоступен, пробую прямой запуск...", 3000)
-        proc = QProcess()
-        if action == "start":
-            proc.start("/usr/bin/mihomo", ["-d", str(Path.home() / ".config" / "mihomo")])
-        elif action in ("stop", "restart"):
-            proc.start("pkill", ["-x", "mihomo"])
-        proc.waitForFinished(3000)
-        QTimer.singleShot(1000, self._check_mihomo_status)
+        if result.returncode != 0:
+            lines = (result.stderr or result.stdout or "").strip().splitlines()
+            reason = lines[0] if lines else f"код возврата {result.returncode}"
+            self.status.showMessage(f"❌ Mihomo {label}: {reason}", 10000)
+        else:
+            self.status.showMessage(f"⚙ Mihomo: {label} выполнен", 3000)
+
+        self._status_tick = 0
+        QTimer.singleShot(1200, self._check_mihomo_status)
+
+    def _unit_main_pid(self) -> int:
+        """MainPID юнита: >0 — процесс под systemd, 0 — юнит не активен, -1 — неизвестно."""
+        try:
+            res = subprocess.run(
+                ["systemctl", "--user", "show", "mihomo", "-p", "MainPID", "--value"],
+                capture_output=True, text=True, timeout=3
+            )
+            return int((res.stdout or "").strip() or 0)
+        except Exception:
+            return -1
 
     def _check_mihomo_status(self):
         try:
@@ -194,13 +214,34 @@ class MainWindow(QMainWindow):
         except Exception:
             alive = False
 
-        if alive:
-            self.indicator.setStyleSheet("background: #27ae60; border: 2px solid #ffdf00; border-radius: 12px;")
+        tick = getattr(self, "_status_tick", 0) + 1
+        self._status_tick = tick
+        was_alive = getattr(self, "_prev_alive", None)
+        self._prev_alive = alive
+        refresh = alive and (tick % 5 == 1 or alive != was_alive)
+        if refresh:
+            self._owner_pid = self._unit_main_pid()
+        owner = getattr(self, "_owner_pid", -1)
+
+        green = "background: #27ae60; border: 2px solid #ffdf00; border-radius: 12px;"
+        red = "background: #c0392b; border: 2px solid #ffdf00; border-radius: 12px;"
+        orange = "background: #e67e22; border: 2px solid #ffdf00; border-radius: 12px;"
+
+        if alive and owner == 0:
+            self.indicator.setStyleSheet(orange)
+            self.btn_start.setEnabled(True)
+            self.btn_stop.setEnabled(False)
+            self.btn_restart.setEnabled(False)
+            if refresh:
+                self.status.showMessage(
+                    "⚠ Порт 9090 держит сторонний процесс, не systemd. Останови его: pkill -x mihomo", 8000)
+        elif alive:
+            self.indicator.setStyleSheet(green)
             self.btn_start.setEnabled(False)
             self.btn_stop.setEnabled(True)
             self.btn_restart.setEnabled(True)
         else:
-            self.indicator.setStyleSheet("background: #c0392b; border: 2px solid #ffdf00; border-radius: 12px;")
+            self.indicator.setStyleSheet(red)
             self.btn_start.setEnabled(True)
             self.btn_stop.setEnabled(False)
             self.btn_restart.setEnabled(False)
