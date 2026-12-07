@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 26.2.3.2 (Linux)"/>
+	<meta name="created" content="2026-06-17T22:24:35.871737150"/>
+	<meta name="changed" content="2026-06-17T23:13:38.645105772"/>
+	<style type="text/css">
+		@page { size: 21cm 29.7cm; margin: 2cm }
+		p { margin-bottom: 0.25cm; line-height: 115%; background: transparent }
+		h1 { margin-bottom: 0.21cm; background: transparent; page-break-after: avoid }
+		h1.western { font-weight: bold; font-size: 18pt; font-family: "Liberation Sans", sans-serif }
+		h1.cjk { font-weight: bold; font-size: 18pt; font-family: "Noto Sans CJK SC" }
+		h1.ctl { font-weight: bold; font-family: "Noto Sans Devanagari"; font-size: 18pt }
+		h2 { margin-top: 0.35cm; margin-bottom: 0.21cm; background: transparent; page-break-after: avoid }
+		h2.western { font-weight: bold; font-size: 16pt; font-family: "Liberation Sans", sans-serif }
+		h2.cjk { font-weight: bold; font-size: 16pt; font-family: "Noto Sans CJK SC" }
+		h2.ctl { font-weight: bold; font-family: "Noto Sans Devanagari"; font-size: 16pt }
+		h3 { margin-top: 0.25cm; margin-bottom: 0.21cm; background: transparent; page-break-after: avoid }
+		h3.western { font-weight: bold; font-size: 14pt; font-family: "Liberation Sans", sans-serif }
+		h3.cjk { font-weight: bold; font-size: 14pt; font-family: "Noto Sans CJK SC" }
+		h3.ctl { font-weight: bold; font-family: "Noto Sans Devanagari"; font-size: 14pt }
+		h4 { margin-top: 0.21cm; margin-bottom: 0.21cm; background: transparent; page-break-after: avoid }
+		h4.western { font-weight: bold; font-style: italic; font-size: 13pt; font-family: "Liberation Sans", sans-serif }
+		h4.cjk { font-weight: bold; font-style: italic; font-size: 13pt; font-family: "Noto Sans CJK SC" }
+		h4.ctl { font-weight: bold; font-style: italic; font-family: "Noto Sans Devanagari"; font-size: 13pt }
+		pre { background: transparent }
+		pre.western { font-family: "Liberation Mono", monospace; font-size: 10pt }
+		pre.cjk { font-family: "Noto Sans Mono CJK SC", monospace; font-size: 10pt }
+		pre.ctl { font-family: "Liberation Mono", monospace; font-size: 10pt }
+		a:link { color: #000080; text-decoration: underline }
+		a:visited { color: #800000; text-decoration: underline }
+	</style>
+</head>
+<body lang="ru-RU" link="#000080" vlink="#800000" dir="ltr">
+<div id="Оглавление1" dir="ltr">
+	<div id="Оглавление1_Head" dir="ltr"><p style="line-height: 100%; margin-top: 0.42cm; margin-bottom: 0.21cm; page-break-after: avoid">
+		<font face="Liberation Sans, sans-serif"><font size="4" style="font-size: 16pt"><b>Оглавление</b></font></font></p>
+	</div>
+	<p style="line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc767_3526393429" name=" 📘 MH-CONTROL: Полное руководство по настройкам Mihomo">
+	📘 MH-CONTROL: Полное руководство по настройкам
+	Mihomo	3</a></p>
+	<p style="margin-left: 0.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc769_3526393429" name="🎯 Часть 1: Минимальная конфигурация (обязательно)">🎯
+	Часть 1: Минимальная конфигурация
+	(обязательно)	3</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc771_3526393429" name="🌐 ОСНОВНЫЕ НАСТРОЙКИ">🌐
+	ОСНОВНЫЕ НАСТРОЙКИ	3</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc773_3526393429" name="1. mode [MIN] ⭐">1.
+	mode [MIN] ⭐	3</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc775_3526393429" name="2. log-level [MIN] ⭐">2.
+	log-level [MIN] ⭐	3</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc777_3526393429" name="3. allow-lan [MIN] ⭐">3.
+	allow-lan [MIN] ⭐	4</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc779_3526393429" name="4. ipv6">4. ipv6	4</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc781_3526393429" name="5. find-process-mode">5.
+	find-process-mode	4</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc783_3526393429" name="6. interface-name">6.
+	interface-name	5</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc785_3526393429" name="7. routing-mark">7.
+	routing-mark	5</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc787_3526393429" name="🔌 СЕТЬ И ПОРТЫ">🔌
+	СЕТЬ И ПОРТЫ	5</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc789_3526393429" name="8. mixed-port [MIN] ⭐">8.
+	mixed-port [MIN] ⭐	5</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc791_3526393429" name="9. port">9. port	6</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc793_3526393429" name="10. socks-port">10.
+	socks-port	6</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc795_3526393429" name="11. redir-port">11.
+	redir-port	6</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc797_3526393429" name="12. tproxy-port">12.
+	tproxy-port	7</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc799_3526393429" name="13. authentication">13.
+	authentication	7</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc801_3526393429" name="14. bind-address">14.
+	bind-address	7</a></p>
+	<p style="margin-left: 0.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc803_3526393429" name="🎯 Итоговая минимальная конфигурация">🎯
+	Итоговая минимальная конфигурация	8</a></p>
+	<p style="line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc805_3526393429" name="📘 MH-CONTROL: Полное руководство по настройкам Mihomo">📘
+	MH-CONTROL: Полное руководство по настройкам
+	Mihomo	8</a></p>
+	<p style="margin-left: 0.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc807_3526393429" name="🎯 Часть 2: TUN Адаптер и DNS">🎯
+	Часть 2: TUN Адаптер и DNS	8</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc809_3526393429" name="🛡️ TUN АДАПТЕР">🛡️
+	TUN АДАПТЕР	8</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc811_3526393429" name="30. tun.enable [MIN] ⭐">30.
+	tun.enable [MIN] ⭐	8</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc813_3526393429" name="31. tun.stack">31.
+	tun.stack	9</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc815_3526393429" name="32. tun.auto-route">32.
+	tun.auto-route	9</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc817_3526393429" name="33. tun.auto-detect-interface">33.
+	tun.auto-detect-interface	9</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc819_3526393429" name="34. tun.dns-hijack">34.
+	tun.dns-hijack	10</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc821_3526393429" name="35. tun.strict-route">35.
+	tun.strict-route	10</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc823_3526393429" name="36. tun.mtu">36.
+	tun.mtu	10</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc825_3526393429" name="37. tun.inet4-address">37.
+	tun.inet4-address	11</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc827_3526393429" name="38. tun.inet6-address">38.
+	tun.inet6-address	11</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc829_3526393429" name="39. tun.endpoint-independent-nat">39.
+	tun.endpoint-independent-nat	12</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc831_3526393429" name="🔍 DNS">🔍
+	DNS	12</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc833_3526393429" name="40. dns.enable [MIN] ⭐">40.
+	dns.enable [MIN] ⭐	12</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc835_3526393429" name="41. dns.ipv6">41.
+	dns.ipv6	12</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc837_3526393429" name="42. dns.enhanced-mode [MIN] ⭐">42.
+	dns.enhanced-mode [MIN] ⭐	13</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc839_3526393429" name="43. dns.fake-ip-range">43.
+	dns.fake-ip-range	13</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc841_3526393429" name="44. dns.fake-ip-filter">44.
+	dns.fake-ip-filter	13</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc843_3526393429" name="45. dns.nameserver [MIN] ⭐">45.
+	dns.nameserver [MIN] ⭐	14</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc845_3526393429" name="46. dns.fallback">46.
+	dns.fallback	14</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc847_3526393429" name="47. dns.default-nameserver">47.
+	dns.default-nameserver	15</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc849_3526393429" name="48. dns.proxy-server-nameserver">48.
+	dns.proxy-server-nameserver	15</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc851_3526393429" name="49. dns.listen">49.
+	dns.listen	15</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc853_3526393429" name="50. dns.respect-rules">50.
+	dns.respect-rules	16</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc855_3526393429" name="51. dns.use-hosts">51.
+	dns.use-hosts	16</a></p>
+	<p style="line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc857_3526393429" name="📘 MH-CONTROL: Полное руководство по настройкам Mihomo">📘
+	MH-CONTROL: Полное руководство по настройкам
+	Mihomo	16</a></p>
+	<p style="margin-left: 0.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc859_3526393429" name="🎯 Часть 3: Сниффер, GEO-базы и Производительность">🎯
+	Часть 3: Сниффер, GEO-базы и Производительность	16</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc861_3526393429" name="👃 СНИФФЕР (SNIFFER)">👃
+	СНИФФЕР (SNIFFER)	17</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc863_3526393429" name="60. sniffer.enable [MIN] ⭐">60.
+	sniffer.enable [MIN] ⭐	17</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc865_3526393429" name="61. sniffer.parse-pure-ip">61.
+	sniffer.parse-pure-ip	17</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc867_3526393429" name="62. sniffer.override-destination">62.
+	sniffer.override-destination	17</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc869_3526393429" name="63. sniffer.force-dns-mapping">63.
+	sniffer.force-dns-mapping	18</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc871_3526393429" name="64. sniffer.force-domain">64.
+	sniffer.force-domain	18</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc873_3526393429" name="65. sniffer.skip-domain">65.
+	sniffer.skip-domain	18</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc875_3526393429" name="📦 ПРОВАЙДЕРЫ И GEO-БАЗЫ">📦
+	ПРОВАЙДЕРЫ И GEO-БАЗЫ	19</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc877_3526393429" name="70. geodata-mode">70.
+	geodata-mode	19</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc879_3526393429" name="71. geox-url.geoip">71.
+	geox-url.geoip	19</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc881_3526393429" name="72. geox-url.geosite">72.
+	geox-url.geosite	20</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc883_3526393429" name="73. geox-url.mmdb">73.
+	geox-url.mmdb	20</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc885_3526393429" name="74. geox-url.asn">74.
+	geox-url.asn	20</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc887_3526393429" name="75. geo-auto-update">75.
+	geo-auto-update	21</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc889_3526393429" name="76. geo-update-interval">76.
+	geo-update-interval	21</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc891_3526393429" name="🚀 ПРОИЗВОДИТЕЛЬНОСТЬ">🚀
+	ПРОИЗВОДИТЕЛЬНОСТЬ	21</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc893_3526393429" name="80. tcp-concurrent">80.
+	tcp-concurrent	21</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc895_3526393429" name="81. unified-delay">81.
+	unified-delay	22</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc897_3526393429" name="82. global-client-fingerprint">82.
+	global-client-fingerprint	22</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc899_3526393429" name="83. ebpf.redirect-to-tun">83.
+	ebpf.redirect-to-tun	22</a></p>
+	<p style="line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc901_3526393429" name="📘 MH-CONTROL: Полное руководство по настройкам Mihomo">📘
+	MH-CONTROL: Полное руководство по настройкам
+	Mihomo	23</a></p>
+	<p style="margin-left: 0.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc903_3526393429" name="🎯 Часть 4: API, TLS и Сертификаты">🎯
+	Часть 4: API, TLS и Сертификаты	23</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc905_3526393429" name="🖥️ API И UI">🖥️
+	API И UI	23</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc907_3526393429" name="90. external-controller [MIN] ⭐">90.
+	external-controller [MIN] ⭐	23</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc909_3526393429" name="91. secret">91.
+	secret	23</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc911_3526393429" name="92. external-ui">92.
+	external-ui	24</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc913_3526393429" name="93. external-ui-name">93.
+	external-ui-name	24</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc915_3526393429" name="94. external-ui-url">94.
+	external-ui-url	24</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc917_3526393429" name="95. external-controller-tls.cert">95.
+	external-controller-tls.cert	25</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc919_3526393429" name="96. external-controller-tls.key">96.
+	external-controller-tls.key	25</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc921_3526393429" name="🔐 TLS И СЕРТИФИКАТЫ">🔐
+	TLS И СЕРТИФИКАТЫ	25</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc923_3526393429" name="100. tls.fingerprint">100.
+	tls.fingerprint	25</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc925_3526393429" name="101. tls.skip-cert-verify">101.
+	tls.skip-cert-verify	26</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc927_3526393429" name="102. tls.cipher-suites">102.
+	tls.cipher-suites	26</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc929_3526393429" name="103. tls.alpn">103.
+	tls.alpn	26</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc931_3526393429" name="104. tls.servername">104.
+	tls.servername	27</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc933_3526393429" name="105. tls.client-cert">105.
+	tls.client-cert	27</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc935_3526393429" name="106. tls.client-key">106.
+	tls.client-key	27</a></p>
+	<p style="line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc937_3526393429" name="📘 MH-CONTROL: Полное руководство по настройкам Mihomo">📘
+	MH-CONTROL: Полное руководство по настройкам
+	Mihomo	28</a></p>
+	<p style="margin-left: 0.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc939_3526393429" name="🎯 Часть 5: Профили, Хосты и Системные настройки">🎯
+	Часть 5: Профили, Хосты и Системные
+	настройки	28</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc941_3526393429" name="📋 ПРОФИЛИ (PROFILES)">📋
+	ПРОФИЛИ (PROFILES)	28</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc943_3526393429" name="110. profiles.store-selected">110.
+	profiles.store-selected	28</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc945_3526393429" name="111. profiles.store-fake-ip">111.
+	profiles.store-fake-ip	28</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc947_3526393429" name="🌐 ХОСТЫ (HOSTS)">🌐
+	ХОСТЫ (HOSTS)	29</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc949_3526393429" name="120. hosts">120.
+	hosts	29</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc951_3526393429" name="⚙️ СИСТЕМНЫЕ НАСТРОЙКИ (SYSTEM)">⚙️
+	СИСТЕМНЫЕ НАСТРОЙКИ (SYSTEM)	29</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc953_3526393429" name="130. system.inbound-interface">130.
+	system.inbound-interface	29</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc955_3526393429" name="131. system.tcp-keep-alive-idle">131.
+	system.tcp-keep-alive-idle	30</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc957_3526393429" name="132. system.tcp-keep-alive-interval">132.
+	system.tcp-keep-alive-interval	30</a></p>
+	<p style="margin-left: 1.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc959_3526393429" name="133. system.tcp-keep-alive-count">133.
+	system.tcp-keep-alive-count	30</a></p>
+	<p style="margin-left: 0.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc961_3526393429" name="🎯 ИТОГОВОЕ РЕЗЮМЕ">🎯
+	ИТОГОВОЕ РЕЗЮМЕ	31</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc963_3526393429" name="Минимальная конфигурация для запуска (обязательно):">Минимальная
+	конфигурация для запуска (обязательно):	31</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc965_3526393429" name="Рекомендуемые настройки для повседневного использования:">Рекомендуемые
+	настройки для повседневного
+	использования:	31</a></p>
+	<p style="margin-left: 1cm; line-height: 100%; margin-bottom: 0cm"><a href="#__RefHeading___Toc967_3526393429" name="Продвинутые настройки (по необходимости):">Продвинутые
+	настройки (по необходимости):	31</a></p>
+	<p style="margin-left: 0.5cm; line-height: 100%; margin-bottom: 0cm">
+	<a href="#__RefHeading___Toc969_3526393429" name="📊 ТАБЛИЦА ID ДЛЯ БЫСТРОГО ВЫБОРА">📊
+	ТАБЛИЦА ID ДЛЯ БЫСТРОГО ВЫБОРА	32</a></p>
+</div>
+<p><br/>
+<br/>
+
+</p>
+<h1 class="western"><a name="__RefHeading___Toc767_3526393429"></a><br/>
+<br/>
+📘
+MH-CONTROL: Полное руководство по настройкам
+Mihomo</h1>
+<h2 class="western"><a name="__RefHeading___Toc769_3526393429"></a>🎯
+Часть 1: Минимальная конфигурация
+(обязательно)</h2>
+<p>Эти настройки нужны для базовой работы.
+Без них прокси либо не запустится, либо
+будет работать некорректно.</p>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc771_3526393429"></a>🌐
+ОСНОВНЫЕ НАСТРОЙКИ</h3>
+<h4 class="western"><a name="__RefHeading___Toc773_3526393429"></a>1.
+mode [MIN] ⭐</h4>
+<p><b>Режим проксирования</b> — определяет,
+как Mihomo обрабатывает трафик.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">rule</font> —
+	трафик идёт по правилам из <font face="Liberation Mono, monospace">rules:</font>
+	(рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">global</font> —
+	весь трафик идёт через выбранный прокси</p></li>
+	<li><p><font face="Liberation Mono, monospace">direct</font> —
+	весь трафик идёт напрямую, без прокси</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">rule</font>
+для повседневной работы. Переключайся
+на <font face="Liberation Mono, monospace">global</font> только
+если нужно пропустить весь трафик через
+один прокси (например, для тестов).</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">mode: rule</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc775_3526393429"></a><b>2.
+log-level</b> [MIN] ⭐</h4>
+<p><b>Уровень логирования</b> — насколько
+подробно Mihomo пишет в лог.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">silent</font> —
+	ничего не писать</p></li>
+	<li><p><font face="Liberation Mono, monospace">error</font> —
+	только ошибки</p></li>
+	<li><p><font face="Liberation Mono, monospace">warning</font> —
+	предупреждения и ошибки</p></li>
+	<li><p><font face="Liberation Mono, monospace">info</font> —
+	информационные сообщения (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">debug</font> —
+	отладочная информация (очень много)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">info</font>
+для обычной работы. Переключайся на
+<font face="Liberation Mono, monospace">debug</font> только
+если нужно разобраться в проблеме.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">log-level: info</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc777_3526393429"></a><b>3.
+allow-lan</b> [MIN] ⭐</h4>
+<p><b>Разрешить подключения из локальной
+сети</b> — могут ли другие устройства в
+твоей сети использовать этот прокси.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	другие устройства могут подключаться</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	только локальная машина (рекомендуется)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">false</font>,
+если не планируешь расшаривать прокси
+на другие устройства (телефон, планшет,
+виртуалки).</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">allow-lan: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc779_3526393429"></a><b>4.
+ipv6</b></h4>
+<p><b>Глобальная поддержка IPv6</b> — включать
+ли IPv6 для всех соединений.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	использовать IPv6, если доступен</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	только IPv4 (рекомендуется для большинства)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">false</font>,
+если у тебя нет IPv6-провайдеров или ты
+не уверен, что он работает корректно.
+Это избавит от лишних попыток подключиться
+по IPv6 и таймаутов.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">ipv6: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc781_3526393429"></a><b>5.
+find-process-mode</b></h4>
+<p><b>Режим поиска процесса</b> — как Mihomo
+определяет, какое приложение инициировало
+соединение.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">strict</font> —
+	только для локальных процессов
+	(рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">always</font> — для
+	всех соединений (включая удалённые)</p></li>
+	<li><p><font face="Liberation Mono, monospace">off</font> —
+	отключено</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">strict</font>.
+Это позволяет показывать имя процесса
+в мониторе соединений, но не тратит
+ресурсы на анализ удалённых соединений.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">find-process-mode: strict</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc783_3526393429"></a><b>6.
+interface-name</b></h4>
+<p><b>Сетевой интерфейс</b> — к какому
+интерфейсу привязывать исходящие
+соединения.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p>Пустая строка <font face="Liberation Mono, monospace">&quot;&quot;</font>
+	— автоопределение (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">eth0</font> —
+	конкретный интерфейс (например, Ethernet)</p></li>
+	<li><p><font face="Liberation Mono, monospace">wlan0</font> —
+	Wi-Fi интерфейс</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым, если
+у тебя один активный интерфейс. Заполняй
+только если нужно жёстко привязать к
+конкретному интерфейсу (например, при
+использовании VPN + прокси одновременно).</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">interface-name: &quot;&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc785_3526393429"></a><b>7.
+routing-mark</b></h4>
+<p><b>Routing Mark (для Linux)</b> — метка для
+маршрутизации через policy routing.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">0</font> —
+	отключено (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">1-9999</font> —
+	номер метки</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">0</font>,
+если не используешь сложные схемы
+маршрутизации с <font face="Liberation Mono, monospace">ip
+rule</font>. Это продвинутая настройка для
+специфичных сценариев.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">routing-mark: 0</pre>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc787_3526393429"></a>🔌
+СЕТЬ И ПОРТЫ</h3>
+<h4 class="western"><a name="__RefHeading___Toc789_3526393429"></a><b>8.
+mixed-port</b> [MIN] ⭐</h4>
+<p><b>Mixed Port (SOCKS/HTTP)</b> — единый порт для
+обоих протоколов.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">1-65535</font> —
+	номер порта</p></li>
+	<li><p>Рекомендуется: <font face="Liberation Mono, monospace">7890</font>
+	(стандарт для Mihomo/Clash)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">7890</font>,
+если нет конфликтов с другими приложениями.
+Это самый распространённый порт для
+прокси.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">mixed-port: 7890</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc791_3526393429"></a><b>9.
+port</b></h4>
+<p><b>HTTP Port</b> — отдельный порт для
+HTTP-прокси.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">1-65535</font> —
+	номер порта</p></li>
+	<li><p><font face="Liberation Mono, monospace">0</font> —
+	отключено</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">0</font>
+или равным <font face="Liberation Mono, monospace">mixed-port</font>,
+если используешь <font face="Liberation Mono, monospace">mixed-port</font>.
+Отдельный HTTP-порт нужен только для
+специфичных приложений, которые не
+поддерживают SOCKS5.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">port: 0</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc793_3526393429"></a><b>10.
+socks-port</b></h4>
+<p><b>SOCKS5 Port</b> — отдельный порт для
+SOCKS5-прокси.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">1-65535</font> —
+	номер порта</p></li>
+	<li><p><font face="Liberation Mono, monospace">0</font> —
+	отключено</p></li>
+</ul>
+<p><b>Рекомендация:</b> Аналогично <font face="Liberation Mono, monospace">port</font>.
+Оставь <font face="Liberation Mono, monospace">0</font> или
+равным <font face="Liberation Mono, monospace">mixed-port</font>.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">socks-port: 0</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc795_3526393429"></a><b>11.
+redir-port</b></h4>
+<p><b>Redir Port (Transparent Proxy)</b> — порт для
+прозрачного проксирования через
+iptables/nftables.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">0</font> —
+	отключено (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">1-65535</font> —
+	номер порта</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">0</font>,
+если не настраиваешь прозрачный прокси
+на уровне системы. Это продвинутая
+настройка для роутеров или систем, где
+нужно проксировать весь трафик без
+настройки клиентов.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">redir-port: 0</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc797_3526393429"></a><b>12.
+tproxy-port</b></h4>
+<p><b>TProxy Port</b> — порт для прозрачного
+проксирования через TProxy (Linux).</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">0</font> —
+	отключено (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">1-65535</font> —
+	номер порта</p></li>
+</ul>
+<p><b>Рекомендация:</b> Аналогично <font face="Liberation Mono, monospace">redir-port</font>.
+Оставь <font face="Liberation Mono, monospace">0</font>, если
+не используешь TProxy.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tproxy-port: 0</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc799_3526393429"></a><b>13.
+authentication</b></h4>
+<p><b>Аутентификация прокси (user:pass)</b> —
+список пользователей для доступа к
+прокси.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p>Пустой список <font face="Liberation Mono, monospace">[]</font>
+	— без аутентификации (рекомендуется
+	для локального использования)</p></li>
+	<li><p><font face="Liberation Mono, monospace">[&quot;user1:pass1&quot;,
+	&quot;user2:pass2&quot;]</font> — список пользователей</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым, если
+прокси используется только локально.
+Заполняй, если расшариваешь на другие
+устройства и хочешь ограничить доступ.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">authentication: []</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc801_3526393429"></a><b>14.
+bind-address</b></h4>
+<p><b>Адрес привязки портов</b> — на каком
+IP слушать порты.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;*&quot;</font>
+	или <font face="Liberation Mono, monospace">&quot;0.0.0.0&quot;</font>
+	— все интерфейсы (рекомендуется, если
+	<font face="Liberation Mono, monospace">allow-lan: true</font>)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;127.0.0.1&quot;</font>
+	— только localhost (рекомендуется, если
+	<font face="Liberation Mono, monospace">allow-lan: false</font>)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">&quot;*&quot;</font>
+вместе с <font face="Liberation Mono, monospace">allow-lan:
+true</font>, если хочешь расшарить прокси.
+Или <font face="Liberation Mono, monospace">&quot;127.0.0.1&quot;</font>
+с <font face="Liberation Mono, monospace">allow-lan: false</font>
+для локального использования.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">bind-address: &quot;*&quot;</pre>
+<hr/>
+
+<h2 class="western"><a name="__RefHeading___Toc803_3526393429"></a>🎯
+Итоговая минимальная конфигурация</h2>
+<p>Вот что обязательно нужно настроить
+для базовой работы:</p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1"># 🌐 Основные<br/>
+mode: rule<br/>
+log-level: info<br/>
+allow-lan: false<br/>
+ipv6: false<br/>
+<br/>
+# 🔌 Сеть и Порты<br/>
+mixed-port: 7890</pre><p>
+Это <b>минимум</b>, с которым Mihomo запустится
+и будет работать. Остальные настройки
+можно оставить по умолчанию или
+настраивать по мере необходимости.</p>
+<hr/>
+
+<h1 class="western"><a name="__RefHeading___Toc805_3526393429"></a>📘
+MH-CONTROL: Полное руководство по настройкам
+Mihomo</h1>
+<h2 class="western"><a name="__RefHeading___Toc807_3526393429"></a>🎯
+Часть 2: TUN Адаптер и DNS</h2>
+<p>Эти настройки критичны для полноценной
+работы прокси на уровне системы. TUN
+позволяет перехватывать весь трафик,
+а DNS — управлять разрешением имён.</p>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc809_3526393429"></a>🛡️
+TUN АДАПТЕР</h3>
+<h4 class="western"><a name="__RefHeading___Toc811_3526393429"></a><b>30.
+tun.enable</b> [MIN] ⭐</h4>
+<p><b>Включить виртуальный адаптер (TUN)</b>
+— создаёт виртуальный сетевой интерфейс
+для перехвата всего трафика системы.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	включить TUN (рекомендуется для полного
+	перехвата)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	отключить (только HTTP/SOCKS прокси)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Включай <font face="Liberation Mono, monospace">true</font>,
+если хочешь, чтобы <b>весь</b> трафик
+системы (включая приложения, не
+поддерживающие прокси) шёл через Mihomo.
+Это особенно полезно для игр, торрентов
+и приложений без настроек прокси.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  enable: true</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc813_3526393429"></a><b>31.
+tun.stack</b></h4>
+<p><b>Стек обработки пакетов</b> — определяет,
+как TUN обрабатывает сетевые пакеты.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">mixed</font> —
+	автовыбор между gvisor и system (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">gvisor</font> —
+	пользовательский стек (безопаснее, но
+	медленнее)</p></li>
+	<li><p><font face="Liberation Mono, monospace">system</font> —
+	системный стек ядра (быстрее, но требует
+	root)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">mixed</font>.
+Mihomo сам выберет оптимальный вариант.
+Переключайся на <font face="Liberation Mono, monospace">system</font>
+только если нужна максимальная
+производительность и у тебя есть права
+root.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  stack: mixed</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc815_3526393429"></a><b>32.
+tun.auto-route</b></h4>
+<p><b>Автоматическая маршрутизация</b> —
+автоматически настраивает системные
+маршруты для перехвата всего трафика.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	автоматически настраивать маршруты
+	(рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> — не
+	трогать системные маршруты</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">true</font>.
+Это избавит тебя от ручной настройки
+<font face="Liberation Mono, monospace">ip route</font> и
+гарантирует, что весь трафик пойдёт
+через TUN.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  auto-route: true</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc817_3526393429"></a><b>33.
+tun.auto-detect-interface</b></h4>
+<p><b>Автоопределение сетевого интерфейса</b>
+— автоматически определяет, через какой
+интерфейс выходить в интернет.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	автоопределение (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	использовать интерфейс по умолчанию</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">true</font>.
+Это полезно, если у тебя несколько
+сетевых интерфейсов (например, Wi-Fi +
+Ethernet) и ты хочешь, чтобы Mihomo сам выбрал
+активный.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  auto-detect-interface: true</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc819_3526393429"></a><b>34.
+tun.dns-hijack</b></h4>
+<p><b>Перехват DNS (DNS Hijack)</b> — перехватывает
+DNS-запросы на уровне TUN и направляет их
+через встроенный DNS-сервер Mihomo.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[&quot;any:53&quot;,
+	&quot;tcp://any:53&quot;]</font> — перехватывать все
+	DNS-запросы (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">[]</font> — не
+	перехватывать</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">[&quot;any:53&quot;,
+&quot;tcp://any:53&quot;]</font>. Это гарантирует, что
+все DNS-запросы будут обработаны Mihomo, что
+критично для корректной работы правил
+и fake-ip.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  dns-hijack:<br/>
+    - any:53<br/>
+    - tcp://any:53</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc821_3526393429"></a><b>35.
+tun.strict-route</b></h4>
+<p><b>Строгая маршрутизация</b> — запрещает
+соединения, не проходящие через TUN.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	строгий режим (опасно, может сломать
+	сеть)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	обычный режим (рекомендуется)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">false</font>.
+Строгий режим может заблокировать
+локальные соединения (например, к роутеру
+или принтеру). Включай только если точно
+знаешь, что делаешь.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  strict-route: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc823_3526393429"></a><b>36.
+tun.mtu</b></h4>
+<p><b>MTU TUN-интерфейса</b> — максимальный
+размер пакета для TUN.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">1280-9000</font> —
+	размер в байтах</p></li>
+	<li><p>Рекомендуется: <font face="Liberation Mono, monospace">9000</font>
+	(для максимальной производительности)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">9000</font>.
+Это значение оптимально для большинства
+сценариев. Уменьшай до <font face="Liberation Mono, monospace">1500</font>
+только если возникают проблемы с
+фрагментацией пакетов.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  mtu: 9000</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc825_3526393429"></a><b>37.
+tun.inet4-address</b></h4>
+<p><b>IPv4 адрес TUN</b> — IP-адрес, который будет
+назначен виртуальному TUN-интерфейсу.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;198.18.0.1/30&quot;</font>
+	— стандартный диапазон (рекомендуется)</p></li>
+	<li><p>Любой другой CIDR-блок</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">198.18.0.1/30</font>.
+Этот диапазон зарезервирован для
+тестирования и не конфликтует с реальными
+сетями.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  inet4-address: 198.18.0.1/30</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc827_3526393429"></a><b>38.
+tun.inet6-address</b></h4>
+<p><b>IPv6 адрес TUN</b> — IPv6-адрес для
+TUN-интерфейса.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;fdfe:dcba:9876::1/126&quot;</font>
+	— стандартный диапазон (рекомендуется)</p></li>
+	<li><p>Любой другой IPv6 CIDR-блок</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь как есть,
+если используешь IPv6. Если <font face="Liberation Mono, monospace">ipv6:
+false</font> в основных настройках, этот
+параметр игнорируется.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  inet6-address: fdfe:dcba:9876::1/126</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc829_3526393429"></a><b>39.
+tun.endpoint-independent-nat</b></h4>
+<p><b>Независимый от конечной точки NAT</b>
+— улучшает совместимость с P2P-протоколами
+и некоторыми играми.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	включить (полезно для игр и торрентов)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	отключить (рекомендуется для обычного
+	использования)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Включай <font face="Liberation Mono, monospace">true</font>,
+если используешь торренты или играешь
+в онлайн-игры с P2P-соединениями. Для
+обычного веб-сёрфинга оставь <font face="Liberation Mono, monospace">false</font>.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tun:<br/>
+  endpoint-independent-nat: false</pre>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc831_3526393429"></a>🔍
+DNS</h3>
+<h4 class="western"><a name="__RefHeading___Toc833_3526393429"></a><b>40.
+dns.enable</b> [MIN] ⭐</h4>
+<p><b>Включить встроенный DNS-сервер</b> —
+активирует DNS-сервер Mihomo для обработки
+всех DNS-запросов.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	включить (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	отключить</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">true</font>.
+Это критично для корректной работы
+fake-ip, правил маршрутизации и перехвата
+DNS через TUN.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  enable: true</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc835_3526393429"></a><b>41.
+dns.ipv6</b></h4>
+<p><b>Разрешить DNS-запросы IPv6</b> — позволяет
+DNS-серверу обрабатывать IPv6-запросы.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	разрешить IPv6 DNS</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	только IPv4 (рекомендуется, если <font face="Liberation Mono, monospace">ipv6:
+	false</font>)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">false</font>,
+если у тебя отключён IPv6 в основных
+настройках. Это избавит от лишних
+запросов и таймаутов.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  ipv6: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc837_3526393429"></a><b>42.
+dns.enhanced-mode</b> [MIN] ⭐</h4>
+<p><b>Режим улучшения DNS</b> — определяет,
+как Mihomo обрабатывает DNS-запросы.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">fake-ip</font> —
+	возвращает поддельные IP-адреса
+	(рекомендуется, быстрее)</p></li>
+	<li><p><font face="Liberation Mono, monospace">redir-host</font> —
+	возвращает реальные IP (выше совместимость)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">fake-ip</font>.
+Это значительно ускоряет работу и
+снижает утечки DNS. Переключайся на
+<font face="Liberation Mono, monospace">redir-host</font> только
+если возникают проблемы с совместимостью
+(например, некоторые сайты не открываются).</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  enhanced-mode: fake-ip</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc839_3526393429"></a><b>43.
+dns.fake-ip-range</b></h4>
+<p><b>Диапазон Fake-IP</b> — диапазон IP-адресов,
+которые будут возвращаться для fake-ip
+запросов.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;198.18.0.1/16&quot;</font>
+	— стандартный диапазон (рекомендуется)</p></li>
+	<li><p>Любой другой CIDR-блок</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">198.18.0.1/16</font>.
+Этот диапазон зарезервирован для
+тестирования и не конфликтует с реальными
+сетями.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  fake-ip-range: 198.18.0.1/16</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc841_3526393429"></a><b>44.
+dns.fake-ip-filter</b></h4>
+<p><b>Исключения для Fake-IP</b> — домены, для
+которых будет возвращаться реальный
+IP вместо fake-ip.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[&quot;*.lan&quot;,
+	&quot;localhost.ptlogin2.qq.com&quot;]</font> — список
+	доменов (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">[]</font> — без
+	исключений</p></li>
+</ul>
+<p><b>Рекомендация:</b> Добавь локальные
+домены (<font face="Liberation Mono, monospace">.lan</font>,
+<font face="Liberation Mono, monospace">.local</font>) и специфичные
+сервисы, которые требуют реальных IP.
+Это избавит от проблем с доступом к
+локальным ресурсам.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  fake-ip-filter:<br/>
+    - &quot;*.lan&quot;<br/>
+    - &quot;*.local&quot;<br/>
+    - &quot;localhost.ptlogin2.qq.com&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc843_3526393429"></a><b>45.
+dns.nameserver</b> [MIN] ⭐</h4>
+<p><b>Основные DNS-серверы</b> — список
+DNS-серверов для обработки запросов.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[&quot;223.5.5.5&quot;,
+	&quot;119.29.29.29&quot;, &quot;8.8.8.8&quot;]</font> — список
+	DNS (рекомендуется)</p></li>
+	<li><p>Любой другой список DNS-серверов</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй быстрые
+и надёжные DNS. Для России: <font face="Liberation Mono, monospace">223.5.5.5</font>
+(AliDNS), <font face="Liberation Mono, monospace">119.29.29.29</font>
+(DNSPod). Для международных: <font face="Liberation Mono, monospace">8.8.8.8</font>
+(Google), <font face="Liberation Mono, monospace">1.1.1.1</font>
+(Cloudflare).</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  nameserver:<br/>
+    - 223.5.5.5<br/>
+    - 119.29.29.29<br/>
+    - 8.8.8.8</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc845_3526393429"></a><b>46.
+dns.fallback</b></h4>
+<p><b>Резервные DNS-серверы (Fallback)</b> —
+DNS-серверы, которые используются, если
+основные не отвечают или возвращают
+неправильные результаты.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[&quot;tls://8.8.4.4&quot;,
+	&quot;tls://1.0.0.1&quot;]</font> — список DNS с TLS
+	(рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">[]</font> — без
+	резервных DNS</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй DNS с TLS для
+повышения безопасности. <font face="Liberation Mono, monospace">tls://8.8.4.4</font>
+(Google) и <font face="Liberation Mono, monospace">tls://1.0.0.1</font>
+(Cloudflare) — отличный выбор.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  fallback:<br/>
+    - tls://8.8.4.4<br/>
+    - tls://1.0.0.1</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc847_3526393429"></a><b>47.
+dns.default-nameserver</b></h4>
+<p><b>DNS для резолва самих серверов</b> —
+DNS-серверы, которые используются только
+для разрешения доменов из <font face="Liberation Mono, monospace">nameserver</font>
+и <font face="Liberation Mono, monospace">fallback</font>.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[&quot;223.5.5.5&quot;,
+	&quot;119.29.29.29&quot;]</font> — список DNS
+	(рекомендуется)</p></li>
+	<li><p>Любой другой список</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй обычные
+DNS (без TLS/HTTPS), так как эти серверы
+используются для разрешения доменов
+самих DNS-серверов. Это предотвращает
+циклические зависимости.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  default-nameserver:<br/>
+    - 223.5.5.5<br/>
+    - 119.29.29.29</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc849_3526393429"></a><b>48.
+dns.proxy-server-nameserver</b></h4>
+<p><b>DNS для прокси-серверов</b> — DNS-серверы
+для разрешения доменов самих
+прокси-серверов.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[]</font> —
+	использовать <font face="Liberation Mono, monospace">default-nameserver</font>
+	(рекомендуется)</p></li>
+	<li><p>Любой другой список DNS</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым, если
+не используешь прокси-серверы с доменными
+именами. Это упрощает конфигурацию.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  proxy-server-nameserver: []</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc851_3526393429"></a><b>49.
+dns.listen</b></h4>
+<p><b>Адрес прослушивания DNS</b> — на каком
+IP и порту слушать DNS-запросы.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;0.0.0.0:53&quot;</font>
+	— все интерфейсы, порт 53 (рекомендуется
+	для TUN)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;127.0.0.1:53&quot;</font>
+	— только localhost</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">0.0.0.0:53</font>,
+если включён TUN. Это позволяет перехватывать
+все DNS-запросы. Для обычного HTTP/SOCKS прокси
+достаточно <font face="Liberation Mono, monospace">127.0.0.1:53</font>.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  listen: 0.0.0.0:53</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc853_3526393429"></a><b>50.
+dns.respect-rules</b></h4>
+<p><b>Уважать правила маршрутизации для
+DNS</b> — если true, DNS-запросы будут проходить
+через правила (rules).</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> — DNS
+	идёт через правила</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> — DNS
+	обрабатывается отдельно (рекомендуется)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">false</font>.
+Это упрощает конфигурацию и ускоряет
+работу. Включай <font face="Liberation Mono, monospace">true</font>
+только если тебе нужно маршрутизировать
+DNS-запросы по разным прокси в зависимости
+от домена.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  respect-rules: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc855_3526393429"></a><b>51.
+dns.use-hosts</b></h4>
+<p><b>Использовать локальные Hosts</b> —
+учитывает ли Mihomo файл <font face="Liberation Mono, monospace">/etc/hosts</font>
+при разрешении доменов.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	учитывать hosts (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	игнорировать hosts</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">true</font>.
+Это позволяет использовать локальные
+переопределения доменов из <font face="Liberation Mono, monospace">/etc/hosts</font>,
+что полезно для разработки и тестирования.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">dns:<br/>
+  use-hosts: true</pre>
+<hr/>
+
+<h1 class="western"><a name="__RefHeading___Toc857_3526393429"></a>📘
+MH-CONTROL: Полное руководство по настройкам
+Mihomo</h1>
+<h2 class="western"><a name="__RefHeading___Toc859_3526393429"></a>🎯
+Часть 3: Сниффер, GEO-базы и Производительность</h2>
+<p>Эти настройки влияют на качество
+работы прокси: корректность маршрутизации,
+скорость и обход блокировок.</p>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc861_3526393429"></a>👃
+СНИФФЕР (SNIFFER)</h3>
+<h4 class="western"><a name="__RefHeading___Toc863_3526393429"></a><b>60.
+sniffer.enable</b> [MIN] ⭐</h4>
+<p><b>Включить сниффер</b> — анализирует
+трафик для определения реального домена
+(через SNI/Host), даже если приложение
+подключается по IP.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	включить (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	отключить</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">true</font>.
+Это критично для корректной работы
+правил по доменам (<font face="Liberation Mono, monospace">DOMAIN</font>,
+<font face="Liberation Mono, monospace">DOMAIN-SUFFIX</font>),
+особенно если приложение резолвит DNS
+само и подключается по IP.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">sniffer:<br/>
+  enable: true</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc865_3526393429"></a><b>61.
+sniffer.parse-pure-ip</b></h4>
+<p><b>Анализировать чистые IP-адреса</b> —
+применять ли сниффинг к соединениям,
+где нет доменного имени.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	анализировать все IP</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	только если есть домен (рекомендуется)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">false</font>.
+Включение может замедлить работу и
+вызвать ложные срабатывания. Полезно
+только для специфичных сценариев с
+P2P-трафиком.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">sniffer:<br/>
+  parse-pure-ip: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc867_3526393429"></a><b>62.
+sniffer.override-destination</b></h4>
+<p><b>Подменять целевой IP</b> — заменять
+IP-адрес назначения на реальный домен
+после сниффинга.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	подменять (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> — не
+	подменять</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">true</font>.
+Это позволяет правилам по доменам
+работать корректно, даже если приложение
+изначально подключалось по IP.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">sniffer:<br/>
+  override-destination: true</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc869_3526393429"></a><b>63.
+sniffer.force-dns-mapping</b></h4>
+<p><b>Принудительное сопоставление DNS</b>
+— использовать DNS-кэш для сопоставления
+IP с доменами.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	включить (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	отключить</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">true</font>.
+Это ускоряет сниффинг и повышает точность
+определения доменов.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">sniffer:<br/>
+  force-dns-mapping: true</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc871_3526393429"></a><b>64.
+sniffer.force-domain</b></h4>
+<p><b>Принудительный сниффинг доменов</b>
+— список доменов, для которых сниффинг
+будет применён всегда.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[]</font> — пустой
+	список (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">[&quot;example.com&quot;,
+	&quot;*.google.com&quot;]</font> — список доменов</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым, если
+нет специфичных требований. Заполняй
+только для доменов, которые требуют
+особого анализа.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">sniffer:<br/>
+  force-domain: []</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc873_3526393429"></a><b>65.
+sniffer.skip-domain</b></h4>
+<p><b>Пропуск сниффинга для доменов</b> —
+список доменов, которые сниффер будет
+игнорировать.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[&quot;+
+	.push.apple.com&quot;, &quot;Mijia Cloud&quot;]</font> — список
+	доменов (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">[]</font> — без
+	исключений</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь дефолтные
+значения. Apple Push и Xiaomi Cloud известны
+проблемами с сниффингом.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">sniffer:<br/>
+  skip-domain:<br/>
+    - &quot;+ .push.apple.com&quot;<br/>
+    - &quot;Mijia Cloud&quot;</pre>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc875_3526393429"></a>📦
+ПРОВАЙДЕРЫ И GEO-БАЗЫ</h3>
+<h4 class="western"><a name="__RefHeading___Toc877_3526393429"></a><b>70.
+geodata-mode</b></h4>
+<p><b>Использовать формат .dat вместо .mmdb</b>
+— переключает формат GEO-баз.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	использовать <font face="Liberation Mono, monospace">.dat</font>
+	(быстрее, меньше размер)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	использовать <font face="Liberation Mono, monospace">.mmdb</font>
+	(рекомендуется, стандарт)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">false</font>.
+Формат <font face="Liberation Mono, monospace">.mmdb</font>
+более распространён и лучше поддерживается.
+Переключайся на <font face="Liberation Mono, monospace">.dat</font>
+только если нужна максимальная скорость.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">geodata-mode: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc879_3526393429"></a><b>71.
+geox-url.geoip</b></h4>
+<p><b>URL для обновления GeoIP</b> — откуда
+скачивать базу GeoIP.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat&quot;</font>
+	(рекомендуется)</p></li>
+	<li><p>Любой другой URL</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь дефолтное
+значение. Это официальный репозиторий
+MetaCubeX с актуальными базами.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">geox-url:<br/>
+  geoip: &quot;https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc881_3526393429"></a><b>72.
+geox-url.geosite</b></h4>
+<p><b>URL для обновления GeoSite</b> — откуда
+скачивать базу GeoSite (правила по доменам).</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat&quot;</font>
+	(рекомендуется)</p></li>
+	<li><p>Любой другой URL</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь дефолтное
+значение.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">geox-url:<br/>
+  geosite: &quot;https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc883_3526393429"></a><b>73.
+geox-url.mmdb</b></h4>
+<p><b>URL для обновления Country.mmdb</b> — откуда
+скачивать базу стран.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb&quot;</font>
+	(рекомендуется)</p></li>
+	<li><p>Любой другой URL</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь дефолтное
+значение.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">geox-url:<br/>
+  mmdb: &quot;https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc885_3526393429"></a><b>74.
+geox-url.asn</b></h4>
+<p><b>URL для обновления ASN.mmdb</b> — откуда
+скачивать базу ASN (автономные системы).</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb&quot;</font>
+	(рекомендуется)</p></li>
+	<li><p>Любой другой URL</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь дефолтное
+значение. GeoLite2 — это бесплатная база
+от MaxMind.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">geox-url:<br/>
+  asn: &quot;https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc887_3526393429"></a><b>75.
+geo-auto-update</b></h4>
+<p><b>Автообновление GEO-баз</b> — автоматически
+скачивать новые версии GEO-баз.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	включить автообновление</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	отключить (рекомендуется для стабильности)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">false</font>,
+если не хочешь неожиданных изменений
+в маршрутизации. Включай <font face="Liberation Mono, monospace">true</font>,
+если хочешь всегда иметь актуальные
+базы.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">geo-auto-update: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc889_3526393429"></a><b>76.
+geo-update-interval</b></h4>
+<p><b>Интервал обновления GEO (часы)</b> —
+как часто проверять обновления GEO-баз.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">1-168</font> —
+	интервал в часах</p></li>
+	<li><p>Рекомендуется: <font face="Liberation Mono, monospace">24</font>
+	(раз в сутки)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">24</font>,
+если включил <font face="Liberation Mono, monospace">geo-auto-update</font>.
+Это баланс между актуальностью и
+нагрузкой на сеть.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">geo-update-interval: 24</pre>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc891_3526393429"></a>🚀
+ПРОИЗВОДИТЕЛЬНОСТЬ</h3>
+<h4 class="western"><a name="__RefHeading___Toc893_3526393429"></a><b>80.
+tcp-concurrent</b></h4>
+<p><b>Одновременные TCP-подключения</b> —
+использовать несколько TCP-соединений
+для одного потока данных.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	включить (может ускорить загрузку)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	отключить (рекомендуется для стабильности)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">false</font>.
+Включение может улучшить скорость, но
+увеличивает нагрузку на CPU и прокси-сервер.
+Тестируй на своих провайдерах.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tcp-concurrent: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc895_3526393429"></a><b>81.
+unified-delay</b></h4>
+<p><b>Единая задержка (Unified Delay)</b> —
+использовать унифицированный алгоритм
+расчёта задержки.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	включить</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	отключить (рекомендуется)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">false</font>.
+Это экспериментальная функция, которая
+может работать нестабильно с некоторыми
+протоколами.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">unified-delay: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc897_3526393429"></a><b>82.
+global-client-fingerprint</b></h4>
+<p><b>Глобальный отпечаток клиента</b> —
+подделывает TLS fingerprint для обхода блокировок
+(UTLS).</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	отключить (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;chrome&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;firefox&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;safari&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;ios&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;android&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;edge&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;360&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;qq&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;random&quot;</font></p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">&quot;chrome&quot;</font>
+или <font face="Liberation Mono, monospace">&quot;random&quot;</font>,
+если провайдер блокирует по TLS fingerprint.
+Для большинства случаев оставь пустым.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">global-client-fingerprint: &quot;chrome&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc899_3526393429"></a><b>83.
+ebpf.redirect-to-tun</b></h4>
+<p><b>eBPF: Перенаправление в TUN</b> —
+использовать eBPF для перенаправления
+трафика в TUN вместо iptables.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	включить (требует root и поддержки ядром)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	отключить (рекомендуется)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">false</font>.
+Это продвинутая настройка для специфичных
+сценариев. Требует ядра Linux с поддержкой
+eBPF и прав root.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">ebpf:<br/>
+  redirect-to-tun: false</pre>
+<hr/>
+
+<h1 class="western"><a name="__RefHeading___Toc901_3526393429"></a>📘
+MH-CONTROL: Полное руководство по настройкам
+Mihomo</h1>
+<h2 class="western"><a name="__RefHeading___Toc903_3526393429"></a>🎯
+Часть 4: API, TLS и Сертификаты</h2>
+<p>Эти настройки управляют внешним
+доступом к Mihomo и безопасностью соединений.</p>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc905_3526393429"></a>🖥️
+API И UI</h3>
+<h4 class="western"><a name="__RefHeading___Toc907_3526393429"></a><b>90.
+external-controller</b> [MIN] ⭐</h4>
+<p><b>Адрес API-контроллера</b> — на каком
+IP и порту слушать REST API для управления
+Mihomo.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;127.0.0.1:9090&quot;</font>
+	— только localhost (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;0.0.0.0:9090&quot;</font>
+	— все интерфейсы (опасно без <font face="Liberation Mono, monospace">secret</font>)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	отключить API</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй
+<font face="Liberation Mono, monospace">&quot;127.0.0.1:9090&quot;</font>.
+Это позволяет MH-CONTROL и другим локальным
+приложениям управлять Mihomo, но блокирует
+доступ извне. Открывай на <font face="Liberation Mono, monospace">0.0.0.0</font>
+только если точно знаешь, что делаешь,
+и обязательно установи <font face="Liberation Mono, monospace">secret</font>.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">external-controller: 127.0.0.1:9090</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc909_3526393429"></a><b>91.
+secret</b></h4>
+<p><b>Секретный ключ API</b> — пароль для
+аутентификации запросов к API.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	без пароля (рекомендуется только для
+	<font face="Liberation Mono, monospace">127.0.0.1</font>)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;your-secret-key&quot;</font>
+	— любой строковый пароль</p></li>
+</ul>
+<p><b>Рекомендация:</b> Установи пароль,
+если <font face="Liberation Mono, monospace">external-controller</font>
+слушает на <font face="Liberation Mono, monospace">0.0.0.0</font>.
+Для локального доступа (<font face="Liberation Mono, monospace">127.0.0.1</font>)
+можно оставить пустым. MH-CONTROL автоматически
+подхватит этот ключ.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">secret: &quot;my-secret-password-123&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc911_3526393429"></a><b>92.
+external-ui</b></h4>
+<p><b>Путь к веб-интерфейсу</b> — директория
+с файлами веб-панели управления (Yacd,
+Metacubexd и т.д.).</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	отключить веб-интерфейс (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;/path/to/ui&quot;</font>
+	— путь к папке с <font face="Liberation Mono, monospace">index.html</font></p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым, если
+используешь MH-CONTROL как основной интерфейс.
+Заполняй только если хочешь использовать
+альтернативную веб-панель через браузер.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">external-ui: &quot;&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc913_3526393429"></a><b>93.
+external-ui-name</b></h4>
+<p><b>Название веб-интерфейса</b> — имя
+панели для отображения в API.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;metacubexd&quot;</font>
+	— Metacubexd (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;yacd&quot;</font>
+	— Yacd</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	не указывать</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">&quot;metacubexd&quot;</font>,
+если загружаешь веб-панель. Это современный
+и функциональный интерфейс.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">external-ui-name: &quot;metacubexd&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc915_3526393429"></a><b>94.
+external-ui-url</b></h4>
+<p><b>URL для скачивания веб-интерфейса</b>
+— откуда автоматически загружать файлы
+веб-панели.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip&quot;</font>
+	(рекомендуется)</p></li>
+	<li><p>Любой другой URL</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь дефолтное
+значение. Это официальный репозиторий
+Metacubexd.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">external-ui-url: &quot;https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc917_3526393429"></a><b>95.
+external-controller-tls.cert</b></h4>
+<p><b>TLS сертификат для API</b> — путь к
+сертификату для HTTPS API.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	отключить TLS (рекомендуется для localhost)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;/path/to/cert.pem&quot;</font>
+	— путь к сертификату</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым для
+локального использования. Включай TLS
+только если API доступен извне и требуется
+шифрование.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">external-controller-tls:<br/>
+  cert: &quot;&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc919_3526393429"></a><b>96.
+external-controller-tls.key</b></h4>
+<p><b>TLS ключ для API</b> — путь к приватному
+ключу для HTTPS API.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	отключить TLS (рекомендуется для localhost)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;/path/to/key.pem&quot;</font>
+	— путь к ключу</p></li>
+</ul>
+<p><b>Рекомендация:</b> Аналогично <font face="Liberation Mono, monospace">cert</font>.
+Оставь пустым для локального использования.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">external-controller-tls:<br/>
+  key: &quot;&quot;</pre>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc921_3526393429"></a>🔐
+TLS И СЕРТИФИКАТЫ</h3>
+<h4 class="western"><a name="__RefHeading___Toc923_3526393429"></a><b>100.
+tls.fingerprint</b></h4>
+<p><b>TLS Fingerprint (UTLS)</b> — подделка отпечатка
+TLS-клиента для обхода блокировок.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	использовать системный fingerprint</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;chrome&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;firefox&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;safari&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;ios&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;android&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;edge&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;360&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;qq&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;random&quot;</font></p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">&quot;chrome&quot;</font>
+или <font face="Liberation Mono, monospace">&quot;random&quot;</font>,
+если провайдер блокирует по TLS fingerprint.
+Для большинства случаев оставь пустым.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tls:<br/>
+  fingerprint: &quot;chrome&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc925_3526393429"></a><b>101.
+tls.skip-cert-verify</b></h4>
+<p><b>Пропуск проверки сертификата</b> —
+игнорировать ошибки SSL/TLS сертификатов.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	пропускать проверку (НЕБЕЗОПАСНО)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	проверять сертификаты (рекомендуется)</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">false</font>.
+Включение делает соединения уязвимыми
+к MITM-атакам. Включай только для тестирования
+с самоподписанными сертификатами.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tls:<br/>
+  skip-cert-verify: false</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc927_3526393429"></a><b>102.
+tls.cipher-suites</b></h4>
+<p><b>Наборы шифров TLS</b> — список разрешённых
+шифров для TLS-соединений.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[]</font> —
+	использовать системные по умолчанию
+	(рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">[&quot;TLS_AES_128_GCM_SHA256&quot;,
+	&quot;TLS_AES_256_GCM_SHA384&quot;]</font> — конкретные
+	шифры</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым. Mihomo
+автоматически выберет оптимальные
+шифры. Заполняй только для специфичных
+требований безопасности.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tls:<br/>
+  cipher-suites: []</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc929_3526393429"></a><b>103.
+tls.alpn</b></h4>
+<p><b>ALPN (Application-Layer Protocol Negotiation)</b> — протоколы
+для согласования при TLS-рукопожатии.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">[&quot;h2&quot;,
+	&quot;http/1.1&quot;]</font> — HTTP/2 и HTTP/1.1 (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">[&quot;h2&quot;]</font>
+	— только HTTP/2</p></li>
+	<li><p><font face="Liberation Mono, monospace">[]</font> — не
+	указывать</p></li>
+</ul>
+<p><b>Рекомендация:</b> Используй <font face="Liberation Mono, monospace">[&quot;h2&quot;,
+&quot;http/1.1&quot;]</font>. Это обеспечивает
+максимальную совместимость и
+производительность.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tls:<br/>
+  alpn:<br/>
+    - h2<br/>
+    - http/1.1</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc931_3526393429"></a><b>104.
+tls.servername</b></h4>
+<p><b>TLS Server Name (SNI)</b> — имя сервера для
+TLS-соединений (используется для SNI).</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	использовать домен из URL (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;example.com&quot;</font>
+	— конкретное имя сервера</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым. Mihomo
+автоматически извлечёт SNI из домена
+прокси-сервера. Заполняй только для
+специфичных сценариев с CDN.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tls:<br/>
+  servername: &quot;&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc933_3526393429"></a><b>105.
+tls.client-cert</b></h4>
+<p><b>Клиентский TLS сертификат</b> — путь
+к сертификату для взаимной аутентификации
+(mTLS).</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	отключить (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;/path/to/client.crt&quot;</font>
+	— путь к сертификату</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым, если
+провайдер не требует клиентских
+сертификатов. Это продвинутая настройка
+для корпоративных прокси.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tls:<br/>
+  client-cert: &quot;&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc935_3526393429"></a><b>106.
+tls.client-key</b></h4>
+<p><b>Клиентский TLS ключ</b> — путь к
+приватному ключу для mTLS.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	отключить (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;/path/to/client.key&quot;</font>
+	— путь к ключу</p></li>
+</ul>
+<p><b>Рекомендация:</b> Аналогично <font face="Liberation Mono, monospace">client-cert</font>.
+Оставь пустым, если не требуется.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">tls:<br/>
+  client-key: &quot;&quot;</pre>
+<hr/>
+
+<h1 class="western"><a name="__RefHeading___Toc937_3526393429"></a>📘
+MH-CONTROL: Полное руководство по настройкам
+Mihomo</h1>
+<h2 class="western"><a name="__RefHeading___Toc939_3526393429"></a>🎯
+Часть 5: Профили, Хосты и Системные
+настройки</h2>
+<p>Финальные настройки для управления
+конфигурациями, локальными переопределениями
+и системными параметрами.</p>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc941_3526393429"></a>📋
+ПРОФИЛИ (PROFILES)</h3>
+<h4 class="western"><a name="__RefHeading___Toc943_3526393429"></a><b>110.
+profiles.store-selected</b></h4>
+<p><b>Сохранять выбранные прокси</b> —
+запоминать ли выбранные прокси и политики
+при перезапуске.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	сохранять выбор (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	сбрасывать при каждом запуске</p></li>
+</ul>
+<p><b>Рекомендация:</b> Ставь <font face="Liberation Mono, monospace">true</font>.
+Это избавит тебя от необходимости каждый
+раз заново выбирать прокси после
+перезапуска Mihomo.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">profiles:<br/>
+  store-selected: true</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc945_3526393429"></a><b>111.
+profiles.store-fake-ip</b></h4>
+<p><b>Сохранять Fake-IP кэш</b> — сохранять ли
+кэш fake-ip между перезапусками.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">true</font> —
+	сохранять кэш (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">false</font> —
+	очищать при каждом запуске</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">true</font>.
+Это ускоряет повторные подключения к
+тем же доменам и снижает нагрузку на
+DNS.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">profiles:<br/>
+  store-fake-ip: true</pre>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc947_3526393429"></a>🌐
+ХОСТЫ (HOSTS)</h3>
+<h4 class="western"><a name="__RefHeading___Toc949_3526393429"></a><b>120.
+hosts</b></h4>
+<p><b>Локальные переопределения доменов</b>
+— словарь для ручного сопоставления
+доменов с IP-адресами (аналог <font face="Liberation Mono, monospace">/etc/hosts</font>).</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">{}</font> — пустой
+	словарь (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">{&quot;example.com&quot;:
+	&quot;1.2.3.4&quot;, &quot;*.local&quot;: &quot;192.168.1.1&quot;}</font>
+	— словарь переопределений</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым, если
+не нужно переопределять домены. Заполняй
+для локальной разработки, тестирования
+или обхода блокировок на уровне DNS.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">hosts:<br/>
+  example.com: 1.2.3.4<br/>
+  &quot;*.local&quot;: 192.168.1.1</pre>
+<hr/>
+
+<h3 class="western"><a name="__RefHeading___Toc951_3526393429"></a>⚙️
+СИСТЕМНЫЕ НАСТРОЙКИ (SYSTEM)</h3>
+<h4 class="western"><a name="__RefHeading___Toc953_3526393429"></a><b>130.
+system.inbound-interface</b></h4>
+<p><b>Входящий интерфейс</b> — на каком
+сетевом интерфейсе принимать входящие
+соединения.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">&quot;&quot;</font> —
+	все интерфейсы (рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">&quot;eth0&quot;</font>,
+	<font face="Liberation Mono, monospace">&quot;wlan0&quot;</font> —
+	конкретный интерфейс</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь пустым, если
+не нужно ограничивать входящие соединения
+конкретным интерфейсом. Полезно для
+многохомовых систем.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">system:<br/>
+  inbound-interface: &quot;&quot;</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc955_3526393429"></a><b>131.
+system.tcp-keep-alive-idle</b></h4>
+<p><b>TCP Keep-Alive: время простоя</b> — через
+сколько секунд простоя отправлять
+keep-alive пакеты.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">0</font> —
+	использовать системные настройки
+	(рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">1-7200</font> —
+	время в секундах</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">0</font>.
+Системные настройки обычно оптимальны.
+Изменяй только если возникают проблемы
+с разрывом длительных соединений.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">system:<br/>
+  tcp-keep-alive-idle: 0</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc957_3526393429"></a><b>132.
+system.tcp-keep-alive-interval</b></h4>
+<p><b>TCP Keep-Alive: интервал</b> — интервал между
+keep-alive пакетами.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">0</font> —
+	использовать системные настройки
+	(рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">1-7200</font> —
+	время в секундах</p></li>
+</ul>
+<p><b>Рекомендация:</b> Аналогично
+<font face="Liberation Mono, monospace">tcp-keep-alive-idle</font>.
+Оставь <font face="Liberation Mono, monospace">0</font>.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">system:<br/>
+  tcp-keep-alive-interval: 0</pre>
+<hr/>
+
+<h4 class="western"><a name="__RefHeading___Toc959_3526393429"></a><b>133.
+system.tcp-keep-alive-count</b></h4>
+<p><b>TCP Keep-Alive: количество попыток</b> —
+сколько keep-alive пакетов отправлять перед
+разрывом соединения.</p>
+<p><b>Возможные значения:</b></p>
+<ul>
+	<li><p><font face="Liberation Mono, monospace">0</font> —
+	использовать системные настройки
+	(рекомендуется)</p></li>
+	<li><p><font face="Liberation Mono, monospace">1-9</font> —
+	количество попыток</p></li>
+</ul>
+<p><b>Рекомендация:</b> Оставь <font face="Liberation Mono, monospace">0</font>.
+Системные настройки обычно оптимальны.</p>
+<p><b>Пример:</b></p>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1">system:<br/>
+  tcp-keep-alive-count: 0</pre>
+<hr/>
+
+<h2 class="western"><a name="__RefHeading___Toc961_3526393429"></a>🎯
+ИТОГОВОЕ РЕЗЮМЕ</h2>
+<h3 class="western"><a name="__RefHeading___Toc963_3526393429"></a>Минимальная
+конфигурация для запуска (обязательно):</h3>
+<pre class="western" style="margin-bottom: 0.5cm; background: #e1e1e1"># 🌐 Основные<br/>
+mode: rule<br/>
+log-level: info<br/>
+allow-lan: false<br/>
+ipv6: false<br/>
+<br/>
+# 🔌 Сеть и Порты<br/>
+mixed-port: 7890<br/>
+<br/>
+# 🛡️ TUN Адаптер<br/>
+tun:<br/>
+  enable: true<br/>
+  stack: mixed<br/>
+  auto-route: true<br/>
+  dns-hijack:<br/>
+    - any:53<br/>
+    - tcp://any:53<br/>
+<br/>
+# 🔍 DNS<br/>
+dns:<br/>
+  enable: true<br/>
+  enhanced-mode: fake-ip<br/>
+  nameserver:<br/>
+    - 223.5.5.5<br/>
+    - 119.29.29.29<br/>
+<br/>
+# 👃 Сниффер<br/>
+sniffer:<br/>
+  enable: true<br/>
+  override-destination: true<br/>
+<br/>
+# 🖥️ API и UI<br/>
+external-controller: 127.0.0.1:9090</pre><h3 class="western">
+<a name="__RefHeading___Toc965_3526393429"></a>Рекомендуемые
+настройки для повседневного использования:</h3>
+<ol>
+	<li><p><b>Режим</b>: <font face="Liberation Mono, monospace">rule</font>
+	— для гибкой маршрутизации</p></li>
+	<li><p><b>TUN</b>: Включить с <font face="Liberation Mono, monospace">auto-route:
+	true</font> — для полного перехвата трафика</p></li>
+	<li><p><b>DNS</b>: <font face="Liberation Mono, monospace">fake-ip</font>
+	с надёжными серверами — для скорости
+	и безопасности</p></li>
+	<li><p><b>Сниффер</b>: Включить — для корректной
+	работы правил по доменам</p></li>
+	<li><p><b>API</b>: <font face="Liberation Mono, monospace">127.0.0.1:9090</font>
+	— для управления через MH-CONTROL</p></li>
+</ol>
+<h3 class="western"><a name="__RefHeading___Toc967_3526393429"></a>Продвинутые
+настройки (по необходимости):</h3>
+<ul>
+	<li><p><b>TLS Fingerprint</b>: <font face="Liberation Mono, monospace">&quot;chrome&quot;</font>
+	или <font face="Liberation Mono, monospace">&quot;random&quot;</font>
+	— для обхода блокировок</p></li>
+	<li><p><b>Global Client Fingerprint</b>: <font face="Liberation Mono, monospace">&quot;chrome&quot;</font>
+	— для подделки отпечатка</p></li>
+	<li><p><b>Fake-IP Filter</b>: Добавить локальные
+	домены — для доступа к локальным
+	ресурсам</p></li>
+	<li><p><b>Authentication</b>: Установить пароль —
+	если расшариваешь прокси на другие
+	устройства</p></li>
+</ul>
+<hr/>
+
+<h2 class="western"><a name="__RefHeading___Toc969_3526393429"></a>📊
+ТАБЛИЦА ID ДЛЯ БЫСТРОГО ВЫБОРА</h2>
+<p>Вот все ID из <font face="Liberation Mono, monospace">mihomo_schema.json</font>
+для быстрого выбора в диалоге &quot;Продвинутые
+настройки&quot;:</p>
+<p><b>Минимальная конфигурация (обязательно):</b></p>
+<ul>
+	<li><p>10 (mode), 11 (log-level), 12 (allow-lan), 20 (mixed-port),
+	30 (tun.enable), 40 (dns.enable), 42 (dns.enhanced-mode), 45
+	(dns.nameserver), 60 (sniffer.enable), 90 (external-controller)</p></li>
+</ul>
+<p><b>Рекомендуемые дополнительные
+настройки:</b></p>
+<ul>
+	<li><p>13 (ipv6), 31 (tun.stack), 32 (tun.auto-route), 34
+	(tun.dns-hijack), 43 (dns.fake-ip-range), 44 (dns.fake-ip-filter),
+	62 (sniffer.override-destination), 91 (secret)</p></li>
+</ul>
+<p><b>Продвинутые настройки:</b></p>
+<ul>
+	<li><p>100 (tls.fingerprint), 82 (global-client-fingerprint), 46
+	(dns.fallback), 47 (dns.default-nameserver), 70-76 (GEO-базы)</p></li>
+</ul>
+<p><b>Системные настройки (редко
+используются):</b></p>
+<ul>
+	<li><p>130-133 (system.*), 83 (ebpf.redirect-to-tun)</p></li>
+</ul>
+<hr/>
+
+<p><br/>
+<br/>
+
+</p>
+</body>
+</html>
