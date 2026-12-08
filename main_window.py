@@ -132,8 +132,8 @@ class MainWindow(QMainWindow):
         self.indicator.setStyleSheet("background: #c0392b; border: 3px solid #ffdf00; border-radius: 12px;")
         ctrl_layout.addWidget(self.indicator)
 
-        self.btn_start = QPushButton("▶ Старт")
-        self.btn_stop = QPushButton("⏹ Стоп")
+        self.btn_start = QPushButton("🟢 Старт")
+        self.btn_stop = QPushButton("🔴 Стоп")
         self.btn_restart = QPushButton("🔄 Рестарт")
         for btn in [self.btn_start, self.btn_stop, self.btn_restart]:
             btn.setMinimumHeight(22)
