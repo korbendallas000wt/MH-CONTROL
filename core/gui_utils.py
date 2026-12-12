@@ -256,13 +256,14 @@ def apply_column_filter(raw_val: Any, allowed_vals: Union[Set[Any], List[Any]]) 
     if has_ranges:
         try:
             num = float(raw_val)
-            return any(
-                min_v <= num <= max_v
-                for min_v, max_val in allowed_vals
-                if isinstance(min_v, (int, float)) and isinstance(max_val, (int, float))
-            )
         except (ValueError, TypeError):
             return False
+        for v in allowed_vals:
+            if isinstance(v, tuple) and len(v) == 2:
+                lo, hi = v
+                if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and lo <= num <= hi:
+                    return True
+        return False
 
     return str(raw_val) in allowed_vals
 

@@ -13,6 +13,7 @@ import os
 import socket
 import time
 import yaml
+import json
 import requests
 from typing import Optional, Dict, List, Set, Tuple
 from pathlib import Path
@@ -356,8 +357,8 @@ class MihomoClient:
     def fetch_geo(cls, ip: str) -> dict:
         """Получение GEO-данных по IP через внешний сервис."""
         try:
-            r = requests.get(f"http://ip-api.com/json/{ip}", timeout=5, proxies={"http": None, "https": None})
-            return r.json() if r.status_code == 200 else {}
+            from core.geo_services import fetch_single
+            return fetch_single(ip) or {}
         except requests.RequestException:
             return {}
 

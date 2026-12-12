@@ -1,0 +1,57 @@
+{
+  "_note": "Шаг 1: только URL из конфига. active=ip-api.com даёт старое поведение. Переключение на сервис без batch (ipinfo/ipapi) требует шага 3: поштучный путь + маппинг полей.",
+  "active": "ip-api.com",
+  "services": [
+    {
+      "name": "ip-api.com",
+      "single": "http://ip-api.com/json/{ip}",
+      "batch": "http://ip-api.com/batch",
+      "batch_size": 45,
+      "pause": 1.4,
+      "timeout": 10,
+      "profile": "ip-api"
+    },
+    {
+      "name": "ipinfo.io",
+      "single": "https://ipinfo.io/{ip}/json",
+      "batch": null,
+      "timeout": 5,
+      "profile": "ipinfo"
+    },
+    {
+      "name": "ipapi.co",
+      "single": "https://ipapi.co/{ip}/json/",
+      "batch": null,
+      "timeout": 5,
+      "profile": "ipapi"
+    }
+  ],
+  "profiles": {
+    "ip-api": {
+      "country": "country",
+      "code": "countryCode",
+      "city": "city",
+      "region": "regionName",
+      "org": "org",
+      "asn": "as"
+    },
+    "ipinfo": {
+      "country": "country",
+      "code": "country",
+      "city": "city",
+      "region": "region",
+      "org": "org",
+      "asn": "org"
+    },
+    "ipapi": {
+      "country": "country_name",
+      "code": "country_code",
+      "city": "city",
+      "region": "region",
+      "org": "org",
+      "asn": "asn"
+    }
+  },
+  "geo_ttl_days": 7,
+  "max_workers": 4
+}

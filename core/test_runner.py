@@ -251,7 +251,11 @@ class TestWorker(QThread):
 
         self.stats = {"checked": total, "success": 0, "failed": 0, "errors": 0}
         processed = 0
-        batch_size = 45
+        from core.geo_services import get_active_service, fetch_single
+        _svc = get_active_service()
+        batch_url = _svc.get("batch")
+        batch_size = int(_svc.get("batch_size") or 45)
+        pause = float(_svc.get("pause") or 0)
 
         for i in range(0, len(ips), batch_size):
             if self.stop_flag.is_set():
@@ -259,17 +263,25 @@ class TestWorker(QThread):
 
             chunk = ips[i:i+batch_size]
             try:
-                r = requests.post(
-                    "http://ip-api.com/batch",
-                    json=chunk,
-                    timeout=10,
-                    proxies={"http": None, "https": None}
-                )
-                r.raise_for_status()
-                results = r.json()
+                if batch_url:
+                    r = requests.post(
+                        batch_url,
+                        json=chunk,
+                        timeout=int(_svc.get("timeout") or 10),
+                        proxies={"http": None, "https": None}
+                    )
+                    r.raise_for_status()
+                    results = r.json()
+                else:
+                    results = []
+                    for _ip in chunk:
+                        if self.stop_flag.is_set():
+                            results.append({"status": "fail"})
+                            continue
+                        results.append(fetch_single(_ip, _svc) or {"status": "fail"})
 
                 for idx, ip in enumerate(chunk):
-                    res = results[idx]
+                    res = results[idx] if idx < len(results) else {"status": "fail"}
                     if res.get("status") == "success":
                         asn_raw = str(res.get("as", "")).split(" ")[0]
                         asn_clean = re.sub(r'^[Aa][Ss]', '', asn_raw).strip()
@@ -310,7 +322,7 @@ class TestWorker(QThread):
             self.progress.emit(processed, total)
 
             if i + batch_size < len(ips):
-                time.sleep(1.4)
+                time.sleep(pause)
 
     def _run_mihomo_validation(self):
         """
