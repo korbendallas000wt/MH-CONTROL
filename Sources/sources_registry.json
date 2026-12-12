@@ -347,7 +347,7 @@
     "50": {
       "url": "https://chromewebstore.google.com/detail/free-vpn-proxy-vpnly/lneaocagcijjdpkcabeanfpdbmapcjjg?hl=ru",
       "added_at": "2026-05-21T21:18:13.164527",
-      "total_scrapes": 20,
+      "total_scrapes": 21,
       "success_count": 5,
       "last_yield": 1
     },
@@ -396,7 +396,7 @@
     "57": {
       "url": "https://toproxylab.com/ru/spisok-besplatnyh-proksi-serverov",
       "added_at": "2026-05-21T21:19:58.735829",
-      "total_scrapes": 21,
+      "total_scrapes": 22,
       "success_count": 5,
       "last_yield": 1
     },
@@ -417,7 +417,7 @@
     "60": {
       "url": "https://htmlweb.ru/analiz/proxy_list.php",
       "added_at": "2026-05-21T21:19:58.735883",
-      "total_scrapes": 20,
+      "total_scrapes": 21,
       "success_count": 15,
       "last_yield": 10
     },
@@ -508,7 +508,7 @@
     "73": {
       "url": "https://github.com/iplocate/free-proxy-list",
       "added_at": "2026-05-21T21:26:35.798748",
-      "total_scrapes": 22,
+      "total_scrapes": 24,
       "success_count": 5,
       "last_yield": 4
     },
@@ -837,7 +837,7 @@
     "120": {
       "url": "https://free-proxy-list.net/",
       "added_at": "2026-05-22T22:08:39.483845",
-      "total_scrapes": 18,
+      "total_scrapes": 20,
       "success_count": 12,
       "last_yield": 41
     },
@@ -893,7 +893,7 @@
     "128": {
       "url": "https://www.proxydb.net/",
       "added_at": "2026-05-22T22:08:39.484069",
-      "total_scrapes": 18,
+      "total_scrapes": 20,
       "success_count": 10,
       "last_yield": 1
     },
@@ -1005,14 +1005,14 @@
     "144": {
       "url": "https://github.com/fyvri/fresh-proxy-list",
       "added_at": "2026-05-26T01:17:03.738951",
-      "total_scrapes": 17,
+      "total_scrapes": 19,
       "success_count": 12,
       "last_yield": 35
     },
     "145": {
       "url": "https://translate.google.com/translate?u=https://github.com/fyvri/fresh-proxy-list&hl=ru&sl=en&tl=ru&client=search",
       "added_at": "2026-05-26T01:17:03.738986",
-      "total_scrapes": 15,
+      "total_scrapes": 17,
       "success_count": 4,
       "last_yield": 40
     },
@@ -1026,7 +1026,7 @@
     "147": {
       "url": "https://translate.google.com/translate?u=https://proxifly.dev/tools/proxy-list&hl=ru&sl=en&tl=ru&client=search",
       "added_at": "2026-05-26T01:17:03.739077",
-      "total_scrapes": 16,
+      "total_scrapes": 18,
       "success_count": 3,
       "last_yield": 1
     },
@@ -1068,14 +1068,14 @@
     "153": {
       "url": "https://github.com/jetkai/proxy-list",
       "added_at": "2026-05-26T01:17:03.739313",
-      "total_scrapes": 17,
+      "total_scrapes": 19,
       "success_count": 5,
       "last_yield": 128
     },
     "154": {
       "url": "https://translate.google.com/translate?u=https://github.com/jetkai/proxy-list&hl=ru&sl=en&tl=ru&client=search",
       "added_at": "2026-05-26T01:17:03.739349",
-      "total_scrapes": 15,
+      "total_scrapes": 17,
       "success_count": 4,
       "last_yield": 128
     },
@@ -1334,7 +1334,7 @@
     "191": {
       "url": "https://free-proxy-list.net/en/socks-proxy.html",
       "added_at": "2026-05-27T01:51:48.674162",
-      "total_scrapes": 16,
+      "total_scrapes": 18,
       "success_count": 9,
       "last_yield": 43
     },
@@ -1635,14 +1635,14 @@
     "234": {
       "url": "https://github.com/Everbridge/go-proxy",
       "added_at": "2026-05-29T17:44:48.710307",
-      "total_scrapes": 15,
+      "total_scrapes": 17,
       "success_count": 4,
       "last_yield": 1
     },
     "235": {
       "url": "https://github.com/buhuipao/anyproxy",
       "added_at": "2026-05-29T17:44:48.710340",
-      "total_scrapes": 15,
+      "total_scrapes": 17,
       "success_count": 4,
       "last_yield": 1
     },
@@ -1656,7 +1656,7 @@
     "237": {
       "url": "https://pkg.go.dev/github.com/c2FmZQ/tlsproxy",
       "added_at": "2026-05-29T17:44:48.710408",
-      "total_scrapes": 15,
+      "total_scrapes": 17,
       "success_count": 4,
       "last_yield": 8
     },
@@ -1726,7 +1726,7 @@
     "247": {
       "url": "https://stackoverflow.com/questions/783811/getting-git-to-work-with-a-proxy-server-fails-with-request-timed-out",
       "added_at": "2026-05-29T17:44:48.710740",
-      "total_scrapes": 15,
+      "total_scrapes": 17,
       "success_count": 4,
       "last_yield": 5
     },
@@ -1775,7 +1775,7 @@
     "254": {
       "url": "https://davidisaksson.dev/posts/reverse-proxy/",
       "added_at": "2026-05-29T17:44:48.710978",
-      "total_scrapes": 15,
+      "total_scrapes": 17,
       "success_count": 4,
       "last_yield": 1
     },
@@ -1852,7 +1852,7 @@
     "265": {
       "url": "https://github.com/almroot/proxylist",
       "added_at": "2026-05-29T22:05:42.976101",
-      "total_scrapes": 14,
+      "total_scrapes": 16,
       "success_count": 4,
       "last_yield": 7
     },
@@ -1936,7 +1936,7 @@
     "277": {
       "url": "https://github.com/FreeFolksOn/abc-configs-free-vpn-proxy-list",
       "added_at": "2026-06-09T16:51:49.637192",
-      "total_scrapes": 7,
+      "total_scrapes": 9,
       "success_count": 4,
       "last_yield": 14
     },
@@ -2027,9 +2027,9 @@
     "290": {
       "url": "https://habr.com/en/articles/990542/",
       "added_at": "2026-06-09T16:51:49.637727",
-      "total_scrapes": 7,
-      "success_count": 2,
-      "last_yield": 1
+      "total_scrapes": 9,
+      "success_count": 4,
+      "last_yield": 3
     },
     "291": {
       "url": "https://translate.google.com/translate?u=https://habr.com/en/articles/990542/&hl=ru&sl=en&tl=ru&client=search",
@@ -2286,7 +2286,7 @@
     "327": {
       "url": "https://github.com/gfpcom/free-proxy-list",
       "added_at": "2026-06-09T19:12:08.790907",
-      "total_scrapes": 7,
+      "total_scrapes": 9,
       "success_count": 1,
       "last_yield": 2
     },
@@ -2342,7 +2342,7 @@
     "335": {
       "url": "https://translate.google.com/translate?u=https://proxysocks5.com/product/trojan-proxy/&hl=ru&sl=en&tl=ru&client=search",
       "added_at": "2026-06-09T19:12:08.791430",
-      "total_scrapes": 7,
+      "total_scrapes": 9,
       "success_count": 1,
       "last_yield": 2
     },
@@ -2384,8 +2384,8 @@
     "341": {
       "url": "https://github.com/samuelhbne/proxy-trojan",
       "added_at": "2026-06-09T19:12:08.791798",
-      "total_scrapes": 7,
-      "success_count": 2,
+      "total_scrapes": 9,
+      "success_count": 4,
       "last_yield": 1
     },
     "342": {
@@ -2657,16 +2657,16 @@
     "380": {
       "url": "https://translate.google.com/translate?u=https://github.com/Farid-Karimi/Config-Collector/blob/main/vmess_iran.txt&hl=ru&sl=en&tl=ru&client=search",
       "added_at": "2026-06-13T02:53:51.130727",
-      "total_scrapes": 7,
-      "success_count": 7,
-      "last_yield": 14
+      "total_scrapes": 9,
+      "success_count": 9,
+      "last_yield": 97
     },
     "381": {
       "url": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/sub/splitted/vmess.txt",
       "added_at": "2026-06-13T02:53:51.130794",
-      "total_scrapes": 7,
-      "success_count": 5,
-      "last_yield": 33
+      "total_scrapes": 9,
+      "success_count": 7,
+      "last_yield": 1515
     },
     "382": {
       "url": "https://translate.google.com/translate?u=https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/sub/splitted/vmess.txt&hl=ru&sl=en&tl=ru&client=search",
@@ -2678,9 +2678,9 @@
     "383": {
       "url": "https://huggingface.co/datasets/FarnamTaheri/ConfigStream/commit/d8d44187e1db5de22e2c28a559fc3dec30ffb6b5.diff?file=vmess.txt",
       "added_at": "2026-06-13T02:53:51.130955",
-      "total_scrapes": 7,
-      "success_count": 2,
-      "last_yield": 73
+      "total_scrapes": 9,
+      "success_count": 4,
+      "last_yield": 76
     },
     "384": {
       "url": "https://translate.google.com/translate?u=https://huggingface.co/datasets/FarnamTaheri/ConfigStream/commit/d8d44187e1db5de22e2c28a559fc3dec30ffb6b5.diff?file%3Dvmess.txt&hl=ru&sl=en&tl=ru&client=search",
@@ -2790,44 +2790,44 @@
     "399": {
       "url": "https://raw.githubusercontent.com/Farid-Karimi/Config-Collector/main/vmess_iran.txt",
       "added_at": "2026-06-13T18:42:58.229410",
-      "total_scrapes": 6,
-      "success_count": 5,
-      "last_yield": 14
+      "total_scrapes": 8,
+      "success_count": 7,
+      "last_yield": 97
     },
     "400": {
       "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/vmess_iran.txt",
       "added_at": "2026-06-13T19:13:57.279872",
-      "total_scrapes": 7,
-      "success_count": 4,
-      "last_yield": 14
+      "total_scrapes": 9,
+      "success_count": 6,
+      "last_yield": 97
     },
     "401": {
       "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/vless_iran.txt",
       "added_at": "2026-06-13T19:19:39.985487",
-      "total_scrapes": 9,
-      "success_count": 8,
-      "last_yield": 816
+      "total_scrapes": 11,
+      "success_count": 10,
+      "last_yield": 1670
     },
     "402": {
       "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/trojan_iran.txt",
       "added_at": "2026-06-13T19:19:39.985559",
-      "total_scrapes": 6,
-      "success_count": 5,
-      "last_yield": 31
+      "total_scrapes": 8,
+      "success_count": 7,
+      "last_yield": 211
     },
     "403": {
       "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/ss_iran.txt",
       "added_at": "2026-06-13T19:19:39.985609",
-      "total_scrapes": 7,
-      "success_count": 6,
-      "last_yield": 1338
+      "total_scrapes": 9,
+      "success_count": 8,
+      "last_yield": 3155
     },
     "404": {
       "url": "https://raw.githubusercontent.com//Farid-Karimi/Config-Collector/main/mixed_iran.txt",
       "added_at": "2026-06-13T19:19:39.985658",
-      "total_scrapes": 9,
-      "success_count": 5,
-      "last_yield": 278
+      "total_scrapes": 11,
+      "success_count": 7,
+      "last_yield": 795
     },
     "405": {
       "url": "/home/lin/Scripts/MH-CONTROL/proxy/3.json",
@@ -2867,35 +2867,35 @@
     "410": {
       "url": "https://raw.githubusercontent.com//TheSpeedX/PROXY-List/master/socks5.txt",
       "added_at": "2026-06-14T00:01:15.910810",
-      "total_scrapes": 5,
-      "success_count": 4,
-      "last_yield": 935
+      "total_scrapes": 7,
+      "success_count": 6,
+      "last_yield": 2046
     },
     "411": {
       "url": "https://raw.githubusercontent.com//clarketm/proxy-list/master/proxy-list.txt",
       "added_at": "2026-06-14T00:01:15.910887",
-      "total_scrapes": 5,
-      "success_count": 0,
-      "last_yield": 0
+      "total_scrapes": 7,
+      "success_count": 2,
+      "last_yield": 394
     },
     "412": {
       "url": "https://raw.githubusercontent.com//ironsh/iron-proxy/main/iron-proxy.example.yaml",
       "added_at": "2026-06-14T00:01:15.911119",
-      "total_scrapes": 5,
-      "success_count": 0,
-      "last_yield": 0
+      "total_scrapes": 7,
+      "success_count": 2,
+      "last_yield": 2
     },
     "413": {
       "url": "https://raw.githubusercontent.com//vakhov/fresh-proxy-list/master/proxylist.txt",
       "added_at": "2026-06-14T00:01:15.911216",
-      "total_scrapes": 5,
-      "success_count": 0,
-      "last_yield": 0
+      "total_scrapes": 7,
+      "success_count": 2,
+      "last_yield": 639
     },
     "414": {
       "url": "https://raw.githubusercontent.com//lagzian/SS-Collector/main/vmess_tvc_clash.yaml",
       "added_at": "2026-06-14T00:01:15.911441",
-      "total_scrapes": 5,
+      "total_scrapes": 7,
       "success_count": 1,
       "last_yield": 21
     },
