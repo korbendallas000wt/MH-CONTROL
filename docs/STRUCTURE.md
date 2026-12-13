@@ -71,7 +71,7 @@ MH-CONTROL/
 |------|--------|----------|
 | `config_manager.py` | v2.0.2 | Модель "массив пар", виртуальные пары, валидация, атомарная запись |
 | `db_proxy.py` | v0.2.0 | Потокобезопасный кэш, атомарная запись (.tmp → os.replace), batch-патчи |
-| `test_runner.py` | v1.0.3 | 5 режимов (status/ping/type/geo/mihomo_validation), safe-write, rolling-average |
+| `test_runner.py` | v1.1.0 | 5 режимов (status/ping/type/geo/mihomo_validation), safe-write, rolling-average |
 | `mihomo_api.py` | v1.4.1 | Retry-логика, маппинг провайдеров, физическое удаление из YAML, update_config |
 | `proxy_parsers.py` | v0.1.2 | Фабрика парсеров: VMESS, VLESS (Reality), Trojan, SS, Hysteria2 |
 | `content_extractor.py` | v1.0.1 | Детектор форматов: HTML-мусор, YAML, raw-текст, master_proxy_db.json |

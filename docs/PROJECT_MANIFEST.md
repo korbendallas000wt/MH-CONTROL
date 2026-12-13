@@ -34,7 +34,7 @@
 |--------|--------|-----------|
 | `core/mihomo_api.py` | v1.4.1 | Клиент API Mihomo (127.0.0.1:9090). Retry-логика, маппинг провайдеров, физическое удаление нод из YAML, update_config |
 | `core/source_worker.py` | v1.0.3 | Фоновая обработка источников. Скачивание, парсинг, инкрементальное обогащение БД с защитой PROTECTED-полей |
-| `core/test_runner.py` | v1.0.3 | Универсальный тестовый диспетчер. 5 режимов (status/ping/type/geo/mihomo_validation), rolling-average, batch-запись |
+| `core/test_runner.py` | v1.1.0 | Универсальный тестовый диспетчер. 5 режимов (status/ping/type/geo/mihomo_validation), rolling-average, batch-запись |
 
 ### Обработка прокси
 
@@ -360,7 +360,7 @@ proxies:
 - `settings_manager.py` v1.0.1 (модель "массив пар", 3-уровневая подсветка YAML)
 - `core/config_manager.py` v2.0.2 (единый центр управления конфигами, виртуальные пары)
 - `core/db_proxy.py` v0.2.0 (атомарная запись, кэш, batch)
-- `core/test_runner.py` v1.0.3 (5 режимов, mihomo_validation)
+- `core/test_runner.py` v1.1.0 (5 режимов, mihomo_validation)
 - `core/mihomo_api.py` v1.4.1 (retry, update_config, удаление из YAML)
 - `core/gui_utils.py` v0.7.0 (SchemaKeySelectorDialog, ColumnFilterDialog)
 

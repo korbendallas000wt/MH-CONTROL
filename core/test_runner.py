@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-core/test_runner.py v1.0.3 (Mihomo Validation Mode)
+core/test_runner.py v1.1.0 (Mihomo Validation Mode)
 Единый тестовый диспетчер ядра. Вынесенная логика проверок из inspector и selector.
 ✅ Поддержка режимов: status, ping, type, geo, mihomo_validation
 ✅ Поддержка режимов записи: 0 (только тест), 1 (заполнить пустые), 2 (перезаписать всё)
@@ -326,45 +326,91 @@ class TestWorker(QThread):
 
     def _run_mihomo_validation(self):
         """
-        Проверка полного протокольного стека прокси через API Mihomo.
-        Использует GET /proxies/{slug}/delay с ограниченной параллельностью.
+        E2E-валидация нод (метод E8, подтверждён 2026-12-12/13).
+        socks5/http: GET http://ip-api.com/json/ ЧЕРЕЗ ноду (БЕЗ IP в URL!):
+          200+success => нода рабочая; query = реальный exit-IP; geo = гео ноды.
+        Остальные типы: пропуск без записи (свой валидатор — отдельная задача).
+        Пишет: stack_valid, geo, socks_exit_ip, geo_status/attempts/last_attempt.
+        API Mihomo не используется — движок не дёргаем.
         """
+        import requests
+        from datetime import datetime
+        from core.db_proxy import load_master_db
+
+        db = load_master_db()
         total = len(self.slugs)
         stats_lock = threading.Lock()
+        geo_url = "http://ip-api.com/json/"
+        timeout = (5, 8)
 
         def process_slug(slug: str):
             if self.stop_flag.is_set():
                 return
+            d = db.get(slug) or {}
+            ntype = d.get("type")
+            ip = str(d.get("ip") or "")
 
-            try:
-                delay = MihomoClient.get_delay(slug)
-                is_valid = delay > 0
-                patch = {"stack_valid": is_valid}
-
+            # Пока поддерживаем только socks5/http с валидным IPv4
+            if ntype not in ("socks5", "http") or not ip or ":" in ip or not d.get("port"):
                 with stats_lock:
                     self.stats["checked"] += 1
-                    if is_valid:
-                        self.stats["success"] += 1
-                    else:
-                        self.stats["failed"] += 1
-
-                self.test_finished.emit(slug, is_valid)
-
-                # Записываем независимо от write_mode, как указано в ТЗ
-                self.pending_patches[slug] = patch
-
-                with stats_lock:
+                    self.stats["skipped"] = self.stats.get("skipped", 0) + 1
                     current = self.stats["checked"]
-                self.progress.emit(current, total)
-
-            except Exception:
-                with stats_lock:
-                    self.stats["checked"] += 1
-                    self.stats["errors"] += 1
                 self.test_finished.emit(slug, False)
+                self.progress.emit(current, total)
+                return
 
-        # Жесткое ограничение max_workers=15 для «вежливой» нагрузки на API Mihomo
-        with ThreadPoolExecutor(max_workers=15) as executor:
+            auth = ""
+            if d.get("username"):
+                auth = f"{d['username']}:{d.get('password', '')}@"
+            px_url = f"socks5h://{auth}{ip}:{d['port']}"
+            proxies = {"http": px_url, "https": px_url}
+
+            ok = False
+            geo = None
+            try:
+                r = requests.get(geo_url, proxies=proxies, timeout=timeout)
+                if r.status_code == 200:
+                    j = r.json()
+                    if j.get("status") == "success":
+                        ok = True
+                        asn_raw = str(j.get("as", "")).split()[0].replace("AS", "") if j.get("as") else ""
+                        geo = {
+                            "country": j.get("country"),
+                            "code": j.get("countryCode"),
+                            "region": j.get("regionName"),
+                            "city": j.get("city"),
+                            "org": j.get("org") or j.get("isp"),
+                            "asn": int(asn_raw) if asn_raw.isdigit() else None,
+                            "exit_ip": j.get("query"),
+                        }
+            except Exception:
+                ok = False
+
+            patch = {
+                "stack_valid": ok,
+                "geo_status": "ok" if ok else "failed",
+                "geo_attempts": int(d.get("geo_attempts", 0)) + 1,
+                "geo_last_attempt": datetime.now().isoformat(timespec="seconds"),
+            }
+            if ok and geo:
+                patch["geo"] = geo
+                patch["socks_exit_ip"] = geo.get("exit_ip")
+
+            with stats_lock:
+                self.stats["checked"] += 1
+                if ok:
+                    self.stats["success"] += 1
+                else:
+                    self.stats["failed"] += 1
+                current = self.stats["checked"]
+
+            self.test_finished.emit(slug, ok)
+            self.pending_patches[slug] = patch
+            self.progress.emit(current, total)
+
+        # 12 потоков: наружные прокси, не API Mihomo
+        with ThreadPoolExecutor(max_workers=12) as executor:
             futures = {executor.submit(process_slug, slug): slug for slug in self.slugs}
             for future in as_completed(futures):
                 if self.stop_flag.is_set():
@@ -375,6 +421,5 @@ class TestWorker(QThread):
                     with stats_lock:
                         self.stats["errors"] += 1
 
-        # В конце метода вызываем пакетную запись, если словарь не пуст
         if self.pending_patches:
             batch_update_proxy(self.pending_patches)

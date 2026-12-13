@@ -120,7 +120,7 @@ class ProxySelectorWidget(QWidget):
         self.btn_fill_type = QPushButton("🔧 Проверить Тип")
         self.btn_geo = QPushButton("🌍 Проверить ГЕО")
         self.btn_ping = QPushButton("⚡ Проверить Пинг")
-        self.btn_stack_valid = QPushButton("🛡️ Валидация Mihomo")
+        self.btn_stack_valid = QPushButton("🛡️ Валидация")
         self.btn_stop = QPushButton("🛑 Стоп"); self.btn_stop.setEnabled(False)
 
         self.bottom_ctrl_buttons = [self.btn_verify, self.btn_fill_type, self.btn_geo, self.btn_ping, self.btn_stack_valid]
